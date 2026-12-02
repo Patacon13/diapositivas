@@ -170,13 +170,13 @@
             border: 1px solid #BFDBFE;
         }
 
-        /* Grilla de Clases (2 columnas simétricas) */
+        /* Grilla de Clases y Minijuego (3 columnas simétricas) */
         .classes-grid {
             max-width: 1240px;
             margin: 0 auto 10px auto;
             padding: 0 20px;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
 
@@ -205,6 +205,7 @@
 
         .bar-blue { background: linear-gradient(90deg, var(--utn-blue), var(--cyan-light)); }
         .bar-gold { background: linear-gradient(90deg, var(--utn-gold), #F59E0B); }
+        .bar-game { background: linear-gradient(90deg, #10B981, #059669); }
 
         .card-content {
             padding: 20px 22px 14px 22px;
@@ -361,6 +362,17 @@
 
         .btn-anexo:hover {
             background: #047857;
+            transform: scale(1.02);
+        }
+
+        .btn-game {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-game:hover {
+            background: linear-gradient(135deg, #059669, #047857);
             transform: scale(1.02);
         }
 
@@ -617,6 +629,7 @@
         }
 
         @media (max-width: 1100px) {
+            .classes-grid,
             .videos-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -686,11 +699,11 @@
             </p>
         </section>
 
-        <!-- SECCIÓN 1: CLASES INTERACTIVAS -->
+        <!-- SECCIÓN 1: CLASES INTERACTIVAS & MINIJUEGO -->
         <div class="section-header">
-            <h2><i class="fa-solid fa-chalkboard-user" style="color: var(--cyan-accent);"></i> Clases Interactivas</h2>
+            <h2><i class="fa-solid fa-chalkboard-user" style="color: var(--cyan-accent);"></i> Clases Interactivas y Simulador</h2>
             <div class="section-line"></div>
-            <span class="badge-count">2 Clases</span>
+            <span class="badge-count">2 Clases + Minijuego</span>
         </div>
 
         <section class="classes-grid">
@@ -749,6 +762,35 @@
                 <div class="card-footer">
                     <a href="clase2/index.html" class="action-btn btn-secondary">
                         <span>Iniciar Clase 2</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- TARJETA 3: MINIJUEGO -->
+            <div class="portal-card">
+                <div>
+                    <div class="card-accent-bar bar-game"></div>
+                    <div class="card-content">
+                        <div class="card-icon" style="color: #10B981;">
+                            <i class="fa-solid fa-bomb"></i>
+                        </div>
+                        <h3>Minijuego</h3>
+                        <span class="card-subtitle">Keep Compiling &amp; Nobody Explodes</span>
+                        <p class="card-description">
+                            Desactivador Algorítmico interactivo. Resolvé los 4 módulos de Unidad 1 con el Manual de Campo antes de detonar por errores lógicos o de tiempo.
+                        </p>
+                        <ul class="topics-list">
+                            <li><i class="fa-solid fa-check"></i> <span>Secuenciador: orden, finitud y precisión sin trampas</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Grafo SVG: ruta óptima UTN y trazo del Sobre Abierto</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Aduana JVM: pipeline <code>.java → .class</code> e intérprete</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Cables finales con división entera (<code>/</code>) y módulo (<code>%</code>)</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span>Modo Contrarreloj (03:00) y Modo Práctica Libre</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="juego/index.html" class="action-btn btn-game">
+                        <span>Iniciar Desactivador</span> <i class="fa-solid fa-gamepad"></i>
                     </a>
                 </div>
             </div>

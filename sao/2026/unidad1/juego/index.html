@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Keep Compiling &amp; Nobody Explodes — Desactivador Algorítmico | SAO - UTN FRSF</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --utn-blue: #002B5B;
+            --utn-gold: #FFC107;
+            --cyan: #38BDF8;
+            --danger: #EF4444;
+            --danger-dark: #991B1B;
+            --success: #10B981;
+            --amber: #F59E0B;
+            --slate-950: #060B16;
+            --slate-900: #0F172A;
+            --slate-800: #1E293B;
+            --slate-700: #334155;
+            --text-main: #F8FAFC;
+            --text-dim: #94A3B8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(239, 68, 68, 0.12) 0%, transparent 45%),
+                linear-gradient(160deg, #070D19 0%, #0F172A 55%, #111827 100%);
+            color: var(--text-main);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px;
+            overflow-x: hidden;
+        }
+
+        /* Hazard tape accent */
+        .hazard-bar {
+            width: 100%;
+            max-width: 1120px;
+            height: 6px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--utn-gold),
+                var(--utn-gold) 12px,
+                #111827 12px,
+                #111827 24px
+            );
+            opacity: 0.9;
+        }
+
+        /* HUD Superior */
+        header.hud {
+            width: 100%;
+            max-width: 1120px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 18px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            margin-bottom: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-tag {
+            background: var(--utn-gold);
+            color: var(--utn-blue);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 7px;
+            letter-spacing: 0.8px;
+        }
+
+        .brand-titles h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: #F8FAFC;
+        }
+
+        .brand-titles p {
+            font-size: 11px;
+            color: var(--cyan);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hud-telemetry {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Reloj LED */
+        .timer-box {
+            background: #05080F;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            padding: 5px 14px;
+            text-align: center;
+            min-width: 110px;
+            box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.9);
+        }
+
+        .timer-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            font-weight: 700;
+        }
+
+        .timer-led {
+            font-family: 'Fira Code', monospace;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--danger);
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+            line-height: 1.1;
+        }
+
+        .timer-led.practice {
+            color: var(--cyan);
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+        }
+
+        .timer-led.urgent {
+            animation: pulseRed 0.7s infinite alternate;
+        }
+
+        @keyframes pulseRed {
+            from { opacity: 1; }
+            to { opacity: 0.45; }
+        }
+
+        /* Strikes */
+        .strikes-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 6px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .strike-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .strike-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            background: #1E293B;
+            border: 1px solid #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .strike-dot.active {
+            background: var(--danger);
+            border-color: #FCA5A5;
+            color: #FFF;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+        }
+
+        .hud-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-hud {
+            background: #1E293B;
+            color: #E2E8F0;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+
+        .btn-hud:hover {
+            background: #334155;
+            border-color: var(--cyan);
+            color: #FFF;
+        }
+
+        .btn-hud.manual-btn {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .btn-hud.manual-btn:hover {
+            background: var(--cyan);
+            color: #0F172A;
+        }
+
+        /* Contenedor Principal */
+        main.chassis {
+            width: 100%;
+            max-width: 1120px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Pantalla de Inicio */
+        .intro-card {
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .intro-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #FCA5A5;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .intro-card h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: #FFF;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .intro-card h2 span {
+            color: var(--utn-gold);
+        }
+
+        .intro-desc {
+            font-size: 14px;
+            color: #CBD5E1;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .mode-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-start {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-timed {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: #FFF;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+        }
+
+        .btn-practice {
+            background: linear-gradient(135deg, #38BDF8, #0284C7);
+            color: #0F172A;
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+        }
+
+        .modules-preview {
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modules-preview h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--utn-gold);
+            margin-bottom: 2px;
+        }
+
+        .mod-preview-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            color: #CBD5E1;
+        }
+
+        .mod-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--utn-blue);
+            color: var(--utn-gold);
+            font-weight: 800;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Tabs / Progreso del Artefacto */
+        .bomb-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .mod-tab {
+            background: rgba(15, 23, 42, 0.85);
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: #CBD5E1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.18s ease;
+            text-align: left;
+        }
+
+        .mod-tab:hover {
+            border-color: var(--cyan);
+        }
+
+        .mod-tab.active {
+            background: rgba(30, 41, 59, 0.98);
+            border-color: var(--utn-gold);
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.15);
+        }
+
+        .mod-tab.solved {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.12);
+        }
+
+        .mod-tab-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #F8FAFC;
+            display: block;
+        }
+
+        .mod-tab-sub {
+            font-size: 10.5px;
+            color: var(--text-dim);
+            display: block;
+        }
+
+        .led-status {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--danger);
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+            flex-shrink: 0;
+        }
+
+        .mod-tab.solved .led-status {
+            background: var(--success);
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+        }
+
+        /* Panel del Módulo Activo */
+        .module-panel {
+            background: rgba(30, 41, 59, 0.95);
+            border: 2px solid #334155;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .module-panel.shake {
+            animation: bombShake 0.4s ease;
+            border-color: var(--danger);
+        }
+
+        @keyframes bombShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .module-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #334155;
+        }
+
+        .module-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #FFF;
+        }
+
+        .module-header h2 span {
+            color: var(--cyan);
+        }
+
+        .serial-chip {
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            background: #0F172A;
+            border: 1px solid #475569;
+            color: var(--utn-gold);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .mission-prompt {
+            background: #0F172A;
+            border-left: 4px solid var(--cyan);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            color: #E2E8F0;
+            line-height: 1.45;
+        }
+
+        /* Feedback Bar */
+        .feedback-banner {
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            line-height: 1.4;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feedback-banner.show {
+            display: flex;
+        }
+
+        .feedback-banner.err {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #FECACA;
+        }
+
+        .feedback-banner.ok {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #A7F3D0;
+        }
+
+        /* Módulo 1: Secuenciador */
+        .seq-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .seq-col {
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .seq-col h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--utn-gold);
+        }
+
+        .step-chip {
+            background: #1E293B;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            color: #F8FAFC;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .step-chip:hover {
+            border-color: var(--cyan);
+            background: #273549;
+        }
+
+        .step-slot {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed #475569;
+            border-radius: 9px;
+            min-height: 40px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            color: #94A3B8;
+        }
+
+        .step-slot.filled {
+            border-style: solid;
+            border-color: var(--cyan);
+            background: rgba(56, 189, 248, 0.1);
+            color: #F8FAFC;
+            cursor: pointer;
+        }
+
+        .slot-badge {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #334155;
+            color: #FFF;
+            font-weight: 700;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-slot.filled .slot-badge {
+            background: var(--cyan);
+            color: #0F172A;
+        }
+
+        /* Módulo 2: Grafo SVG */
+        .graph-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .graph-canvas-wrap {
+            background: #0B1220;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .graph-svg {
+            width: 100%;
+            max-height: 280px;
+            user-select: none;
+        }
+
+        .g-node {
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .g-node circle {
+            transition: all 0.15s ease;
+        }
+
+        .g-node:hover circle {
+            stroke: var(--utn-gold);
+            stroke-width: 3.5;
+        }
+
+        .graph-sidebar {
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .path-pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .path-pill {
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            background: #1E293B;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        /* Módulo 3: Pipeline & Traductor */
+        .jvm-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pipeline-slots {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .pipe-slot {
+            background: #0F172A;
+            border: 1.5px dashed #475569;
+            border-radius: 10px;
+            padding: 10px 8px;
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #94A3B8;
+            cursor: pointer;
+        }
+
+        .pipe-slot.filled {
+            border-style: solid;
+            border-color: var(--cyan);
+            background: rgba(56, 189, 248, 0.12);
+            color: #FFF;
+            font-weight: 700;
+        }
+
+        .pipe-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .code-mini {
+            background: #0B101B;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #E2E8F0;
+            overflow-x: auto;
+        }
+
+        .code-err-line {
+            background: rgba(239, 68, 68, 0.22);
+            display: inline-block;
+            width: 100%;
+            border-left: 3px solid var(--danger);
+            padding-left: 6px;
+            color: #FECACA;
+        }
+
+        .diag-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .diag-btn {
+            background: #0F172A;
+            border: 1.5px solid #475569;
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #E2E8F0;
+            font-size: 12.5px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .diag-btn.selected {
+            border-color: var(--utn-gold);
+            background: rgba(255, 193, 7, 0.12);
+            color: #FFF;
+        }
+
+        /* Módulo 4: Desactivador / y % */
+        .bomb-final-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .bomb-screen {
+            background: #05080F;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .bomb-screen-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: var(--utn-gold);
+            text-shadow: 0 0 12px rgba(255, 193, 7, 0.45);
+        }
+
+        .op-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12.5px;
+        }
+
+        .op-select {
+            background: #1E293B;
+            color: var(--cyan);
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .wires-panel {
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .wire-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wire-btn {
+            flex-grow: 1;
+            height: 36px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            font-family: 'Fira Code', monospace;
+            font-weight: 800;
+            font-size: 14px;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            position: relative;
+            transition: transform 0.12s ease, opacity 0.2s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .wire-btn:hover:not(:disabled) {
+            transform: scale(1.02);
+        }
+
+        .wire-btn.cut {
+            opacity: 0.42;
+            cursor: default;
+            background: repeating-linear-gradient(
+                90deg,
+                #1E293B,
+                #1E293B 42%,
+                transparent 42%,
+                transparent 58%,
+                #1E293B 58%
+            ) !important;
+            border-style: dashed;
+        }
+
+        /* Botonera inferior de cada módulo */
+        .module-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #334155;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, var(--utn-gold), #F59E0B);
+            color: #0F172A;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-action:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary-sm {
+            background: #1E293B;
+            color: #CBD5E1;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Pantalla Final (Victoria / Derrota) */
+        .end-card {
+            background: rgba(30, 41, 59, 0.96);
+            border-radius: 20px;
+            padding: 28px;
+            border: 2px solid var(--success);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .end-card.lost {
+            border-color: var(--danger);
+        }
+
+        .end-icon {
+            font-size: 46px;
+        }
+
+        .end-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .end-stat-pill {
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px 18px;
+        }
+
+        .end-stat-pill strong {
+            display: block;
+            font-family: 'Fira Code', monospace;
+            font-size: 20px;
+            color: var(--utn-gold);
+        }
+
+        .end-stat-pill span {
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        /* Manual Nativo <dialog> */
+        dialog#manual-dialog {
+            margin: auto;
+            width: min(94vw, 820px);
+            max-height: 86vh;
+            background: #0F172A;
+            color: #F8FAFC;
+            border: 2px solid var(--cyan);
+            border-radius: 18px;
+            padding: 0;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        dialog#manual-dialog::backdrop {
+            background: rgba(6, 11, 22, 0.78);
+            backdrop-filter: blur(4px);
+        }
+
+        .manual-head {
+            background: #1E293B;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            position: sticky;
+            top: 0;
+        }
+
+        .manual-head h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: var(--utn-gold);
+        }
+
+        .manual-body {
+            padding: 18px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            overflow-y: auto;
+            max-height: calc(86vh - 60px);
+        }
+
+        .manual-sec {
+            background: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #CBD5E1;
+        }
+
+        .manual-sec h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: var(--cyan);
+            margin-bottom: 6px;
+        }
+
+        .manual-sec code {
+            font-family: 'Fira Code', monospace;
+            background: #0F172A;
+            color: var(--utn-gold);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 11.5px;
+        }
+
+        footer.game-footer {
+            width: 100%;
+            max-width: 1120px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #64748B;
+            padding: 4px 6px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .intro-card,
+            .seq-layout,
+            .graph-grid,
+            .bomb-final-grid,
+            .manual-body {
+                grid-template-columns: 1fr;
+            }
+            .bomb-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pipeline-slots {
+                grid-template-columns: 1fr;
+            }
+            .diag-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            header.hud {
+                padding: 10px 12px;
+            }
+            .brand-titles h1 {
+                font-size: 14px;
+            }
+            .bomb-nav {
+                grid-template-columns: 1fr;
+            }
+            .intro-card {
+                padding: 18px;
+            }
+            .intro-card h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hazard-bar"></div>
+
+    <header class="hud">
+        <div class="brand">
+            <span class="brand-tag">SAO / U1</span>
+            <div class="brand-titles">
+                <h1>KEEP COMPILING &amp; NOBODY EXPLODES</h1>
+                <p>Desactivador Algorítmico — UTN FRSF</p>
+            </div>
+        </div>
+
+        <div class="hud-telemetry">
+            <div class="timer-box">
+                <div class="timer-label" id="timer-mode-lbl">Cronómetro</div>
+                <div class="timer-led" id="timer-display">03:00</div>
+            </div>
+
+            <div class="strikes-box">
+                <div class="timer-label">Strikes</div>
+                <div class="strike-dots" id="strike-dots">
+                    <div class="strike-dot">X</div>
+                    <div class="strike-dot">X</div>
+                    <div class="strike-dot">X</div>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button class="btn-hud manual-btn" id="btn-open-manual" type="button">
+                    <i class="fa-solid fa-book-open"></i> <span>Manual</span>
+                </button>
+                <button class="btn-hud" id="btn-mute" type="button" title="Silenciar / Activar Audio">
+                    <i class="fa-solid fa-volume-high" id="mute-icon"></i> <span id="mute-text">Audio</span>
+                </button>
+                <a class="btn-hud" href="../index.html">
+                    <i class="fa-solid fa-house"></i> <span>Hub U1</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="chassis">
+        <!-- PANTALLA DE INICIO -->
+        <section class="intro-card" id="screen-intro">
+            <div>
+                <div class="intro-badge"><i class="fa-solid fa-triangle-exclamation"></i> Simulador Unidad 1</div>
+                <h2>Desactivá los <span>4 módulos</span> antes de que compile con error</h2>
+                <p class="intro-desc">
+                    El laboratorio de SAO activó por accidente un artefacto lógico basado en los ejercicios de la Unidad 1.
+                    Usá el <strong>Manual de Campo</strong>, respetá el orden estricto de los algoritmos, abstraé rutas óptimas y calculá los cables correctos con división entera (<code>/</code>) y módulo (<code>%</code>).
+                </p>
+                <div class="mode-buttons">
+                    <button class="btn-start btn-timed" id="btn-start-timed" type="button">
+                        <i class="fa-solid fa-bomb"></i> Modo Contrarreloj (03:00)
+                    </button>
+                    <button class="btn-start btn-practice" id="btn-start-practice" type="button">
+                        <i class="fa-solid fa-shield-halved"></i> Modo Práctica Libre
+                    </button>
+                </div>
+            </div>
+
+            <div class="modules-preview">
+                <h3>Módulos del Artefacto</h3>
+                <div class="mod-preview-item"><span class="mod-num">1</span> <span><strong>Secuenciador:</strong> Orden, finitud y precisión sin trampas</span></div>
+                <div class="mod-preview-item"><span class="mod-num">2</span> <span><strong>Grafo &amp; Rutas:</strong> Abstracción, eficiencia y sobre abierto</span></div>
+                <div class="mod-preview-item"><span class="mod-num">3</span> <span><strong>Aduana JVM:</strong> Pipeline <code>.java → .class</code> e Intérprete vs Compilador</span></div>
+                <div class="mod-preview-item"><span class="mod-num">4</span> <span><strong>Cables Finales:</strong> Desarmar dígitos en orden inverso con <code>/</code> y <code>%</code></span></div>
+            </div>
+        </section>
+
+        <!-- ARTEFACTO ACTIVO -->
+        <section id="screen-game" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+            <nav class="bomb-nav" aria-label="Módulos de la bomba">
+                <button class="mod-tab active" data-mod="0" type="button">
+                    <div>
+                        <span class="mod-tab-title">MÓDULO 01</span>
+                        <span class="mod-tab-sub">Secuencia Algorítmica</span>
+                    </div>
+                    <span class="led-status" id="led-0"></span>
+                </button>
+                <button class="mod-tab" data-mod="1" type="button">
+                    <div>
+                        <span class="mod-tab-title">MÓDULO 02</span>
+                        <span class="mod-tab-sub">Abstracción &amp; Grafo</span>
+                    </div>
+                    <span class="led-status" id="led-1"></span>
+                </button>
+                <button class="mod-tab" data-mod="2" type="button">
+                    <div>
+                        <span class="mod-tab-title">MÓDULO 03</span>
+                        <span class="mod-tab-sub">Traductor &amp; JVM</span>
+                    </div>
+                    <span class="led-status" id="led-2"></span>
+                </button>
+                <button class="mod-tab" data-mod="3" type="button">
+                    <div>
+                        <span class="mod-tab-title">MÓDULO 04</span>
+                        <span class="mod-tab-sub">Cables ( / y % )</span>
+                    </div>
+                    <span class="led-status" id="led-3"></span>
+                </button>
+            </nav>
+
+            <div class="module-panel" id="module-panel">
+                <div class="module-header">
+                    <h2 id="mod-heading">MÓDULO 01: <span>Secuenciador</span></h2>
+                    <span class="serial-chip" id="mod-serial">UTN-U1-00</span>
+                </div>
+
+                <div class="mission-prompt" id="mod-prompt"></div>
+
+                <div id="mod-workspace"></div>
+
+                <div class="feedback-banner" id="mod-feedback" role="status" aria-live="polite">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span id="mod-feedback-text"></span>
+                </div>
+
+                <div class="module-actions" id="mod-footer-actions"></div>
+            </div>
+        </section>
+
+        <!-- PANTALLA FINAL -->
+        <section class="end-card hidden" id="screen-end">
+            <div class="end-icon" id="end-icon">🛡️</div>
+            <h2 id="end-title" style="font-family:'Poppins',sans-serif; font-size:28px; font-weight:900;">¡BOMBA DESACTIVADA!</h2>
+            <p id="end-desc" style="max-width:620px; font-size:14.5px; color:#CBD5E1; line-height:1.55;"></p>
+
+            <div class="end-stats">
+                <div class="end-stat-pill">
+                    <strong id="stat-solved">4 / 4</strong>
+                    <span>Módulos Resueltos</span>
+                </div>
+                <div class="end-stat-pill">
+                    <strong id="stat-time">01:42</strong>
+                    <span>Tiempo Empleado</span>
+                </div>
+                <div class="end-stat-pill">
+                    <strong id="stat-strikes">0 / 3</strong>
+                    <span>Strikes Cometidos</span>
+                </div>
+            </div>
+
+            <div class="mode-buttons" style="justify-content:center; margin-top:6px;">
+                <button class="btn-start btn-practice" id="btn-replay" type="button">
+                    <i class="fa-solid fa-rotate-right"></i> Jugar Otro Escenario
+                </button>
+                <a class="btn-start" href="../clase2/index.html" style="background:var(--utn-gold); color:#0F172A; text-decoration:none;">
+                    <i class="fa-brands fa-java"></i> Ver Práctica en Clase 2
+                </a>
+                <a class="btn-start" href="../index.html" style="background:#334155; color:#F8FAFC; text-decoration:none;">
+                    <i class="fa-solid fa-house"></i> Volver al Hub
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="game-footer">
+        <span>TUTI — Sistemas de Automatización de Oficinas (SAO 2026)</span>
+        <span>UTN Facultad Regional Santa Fe</span>
+    </footer>
+
+    <!-- MANUAL DE DESACTIVACIÓN (<dialog> nativo) -->
+    <dialog id="manual-dialog" aria-labelledby="manual-title">
+        <div class="manual-head">
+            <h2 id="manual-title"><i class="fa-solid fa-book"></i> MANUAL DE DESACTIVACIÓN — UNIDAD 1</h2>
+            <button class="btn-secondary-sm" id="btn-close-manual" type="button">
+                <i class="fa-solid fa-xmark"></i> Cerrar (Esc)
+            </button>
+        </div>
+        <div class="manual-body">
+            <div class="manual-sec">
+                <h3>1. Cualidades de un Algoritmo</h3>
+                <p>Todo algoritmo válido cumple 4 pilares:</p>
+                <ul style="margin-left:16px; margin-top:4px;">
+                    <li><strong>Ordenado:</strong> cada paso depende del anterior.</li>
+                    <li><strong>Finito:</strong> siempre termina; nunca deja ciclos sin fin.</li>
+                    <li><strong>Preciso:</strong> sin ambigüedades ni valores vagos ("agua caliente").</li>
+                    <li><strong>Eficiente:</strong> logra el resultado consumiendo menos tiempo/pasos.</li>
+                </ul>
+            </div>
+
+            <div class="manual-sec">
+                <h3>2. Abstracción y Grafos</h3>
+                <p><strong>Abstraer</strong> es descartar detalles irrelevantes (paisaje, árboles, comercios) y conservar solo vértices, rutas, distancias y tiempos.</p>
+                <p style="margin-top:6px;">Para trazar un <strong>grafo</strong> de un solo trazo sin repetir aristas, debés empezar en uno de los <strong>vértices de grado impar</strong> (ej. en el sobre abierto, <code>A</code> y <code>B</code> tienen grado 3).</p>
+            </div>
+
+            <div class="manual-sec">
+                <h3>3. Traducción y Modelo Java/JVM</h3>
+                <p><strong>Pipeline oficial:</strong> <code>.java</code> → Compilador <code>javac</code> → Bytecode <code>.class</code> → Intérprete <code>JVM</code> → Ejecución portable.</p>
+                <p style="margin-top:6px;"><strong>Intérprete:</strong> ejecuta línea por línea y se detiene recién al llegar al fallo. <strong>Compilador:</strong> analiza todo antes de ejecutar y bloquea la generación si hay errores de sintaxis.</p>
+            </div>
+
+            <div class="manual-sec">
+                <h3>4. Aislamiento de Dígitos (/ y %)</h3>
+                <p>En Java, dividir enteros trunca los decimales:</p>
+                <ul style="margin-left:16px; margin-top:4px;">
+                    <li><strong>Unidades:</strong> <code>codigo % 10</code></li>
+                    <li><strong>Decenas:</strong> <code>(codigo / 10) % 10</code></li>
+                    <li><strong>Centenas:</strong> <code>codigo / 100</code></li>
+                </ul>
+                <p style="margin-top:6px;">Cortá los cables en <strong>orden inverso</strong>: primero unidades, luego decenas, por último centenas.</p>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        /* =====================================================================
+           BANCO DE ESCENARIOS DE UNIDAD 1
+           ===================================================================== */
+        const SEQ_SCENARIOS = [
+            {
+                id: 'mate',
+                serial: 'ALG-MATE-01',
+                title: 'Algoritmo: Preparar el Mate',
+                prompt: 'Ordená exactamente los 4 pasos válidos para cebar un mate correcto. Cuidado: hay 1 tarjeta trampa (imprecisa o desordenada).',
+                steps: [
+                    { id: 'm1', text: 'Colocar yerba hasta 2/3 del recipiente.' },
+                    { id: 'm2', text: 'Tapar, inclinar a 45° y sacudir para acomodar el polvo.' },
+                    { id: 'm3', text: 'Humedecer la parte baja con agua tibia (40 °C).' },
+                    { id: 'm4', text: 'Insertar la bombilla tapando el pico y cebar a 80 °C.' },
+                    { id: 'mtrap', text: 'Poner agua a temperatura indistinta y repetir por siempre.', trapReason: 'Viola PRECISIÓN ("temperatura indistinta") y FINITUD ("por siempre").' }
+                ],
+                correctOrder: ['m1', 'm2', 'm3', 'm4']
+            },
+            {
+                id: 'cuadratica',
+                serial: 'ALG-CUAD-02',
+                title: 'Diagrama: Raíces de Ecuación Cuadrática',
+                prompt: 'Construí el algoritmo secuencial Entrada → Proceso → Salida para x = (-b ± √(b² - 4ac)) / (2a). Descartá la tarjeta trampa.',
+                steps: [
+                    { id: 'c1', text: '[Inicio / Leer] Obtener los coeficientes reales a, b y c.' },
+                    { id: 'c2', text: '[Proceso] Calcular discriminante d = b*b - 4*a*c.' },
+                    { id: 'c3', text: '[Proceso] Calcular x1 y x2 dividiendo (-b ± √d) por (2*a).' },
+                    { id: 'c4', text: '[Imprimir / Fin] Mostrar por pantalla los valores obtenidos.' },
+                    { id: 'ctrap', text: '[Salida] Imprimir x antes de leer b y c para ahorrar pasos.', trapReason: 'Viola el ORDEN estricto: no podés usar variables sin haberlas leído antes.' }
+                ],
+                correctOrder: ['c1', 'c2', 'c3', 'c4']
+            },
+            {
+                id: 'programa',
+                serial: 'ALG-DEV-03',
+                title: 'Ciclo de Vida de un Programa',
+                prompt: 'Ordená las primeras 4 etapas del desarrollo de software vistas en Clase 2 antes de distribuir al usuario. Dejá afuera la trampa.',
+                steps: [
+                    { id: 'd1', text: 'Análisis: entender qué necesita el cliente y el problema real.' },
+                    { id: 'd2', text: 'Diseño: modelar algoritmo en pseudocódigo o diagrama de flujo.' },
+                    { id: 'd3', text: 'Desarrollo / Codificación: traducir el modelo a código fuente Java.' },
+                    { id: 'd4', text: 'Pruebas y Depuración: validar casos límite y corregir errores.' },
+                    { id: 'dtrap', text: 'Publicar el código fuente directamente sin compilar ni probar.', trapReason: 'Saltar las pruebas viola el control de eficacia y confiabilidad.' }
+                ],
+                correctOrder: ['d1', 'd2', 'd3', 'd4']
+            }
+        ];
+
+        const GRAPH_SCENARIOS = [
+            {
+                type: 'route',
+                serial: 'ABS-SF-01',
+                title: 'Ruta Abstracta: Terminal → UTN Santa Fe',
+                prompt: 'Elegí la secuencia de nodos desde la Terminal (T) hasta UTN FRSF (U) siguiendo la ruta más EFICIENTE (menor tiempo). Ignorá datos irrelevantes.',
+                nodes: {
+                    T:  { x: 75,  y: 195, label: 'Terminal (T)', fill: '#EF4444' },
+                    N1: { x: 75,  y: 65,  label: 'Bv. Gálvez (N1)', fill: '#1E293B' },
+                    N2: { x: 205, y: 120, label: 'Costanera (N2)', fill: '#0284C7' },
+                    N3: { x: 345, y: 195, label: 'Av. Brown (N3)', fill: '#0284C7' },
+                    U:  { x: 345, y: 55,  label: 'UTN FRSF (U)', fill: '#10B981' }
+                },
+                edges: [
+                    { from: 'T', to: 'N1', cost: 8, dist: '2.4 km', labelPos: [50, 130] },
+                    { from: 'N1', to: 'U', cost: 7, dist: '2.4 km', labelPos: [200, 48] },
+                    { from: 'T', to: 'N2', cost: 9, dist: '2.6 km', labelPos: [152, 148] },
+                    { from: 'N2', to: 'U', cost: 6, dist: '2.3 km', labelPos: [275, 102] },
+                    { from: 'T', to: 'N3', cost: 5, dist: '2.1 km', labelPos: [210, 212] },
+                    { from: 'N3', to: 'U', cost: 7, dist: '2.8 km', labelPos: [380, 128] }
+                ],
+                startNode: 'T',
+                targetNode: 'U',
+                optimalCost: 12,
+                optimalPath: ['T', 'N3', 'U']
+            },
+            {
+                type: 'euler',
+                serial: 'GRF-SOBRE-02',
+                title: 'Grafo: Trazar el Sobre Abierto sin Repetir',
+                prompt: 'Recorré las 8 aristas del Sobre Abierto sin repetir ningún trazo. Hacé clic en vértices adyacentes empezando en un vértice de grado impar (A o B).',
+                nodes: {
+                    D: { x: 220, y: 40,  label: 'D', fill: '#1E293B' },
+                    E: { x: 115, y: 105, label: 'E', fill: '#1E293B' },
+                    C: { x: 325, y: 105, label: 'C', fill: '#1E293B' },
+                    A: { x: 115, y: 215, label: 'A (Impar)', fill: '#EF4444' },
+                    B: { x: 325, y: 215, label: 'B (Impar)', fill: '#EF4444' }
+                },
+                edges: [
+                    { from: 'D', to: 'E' },
+                    { from: 'D', to: 'C' },
+                    { from: 'E', to: 'C' },
+                    { from: 'E', to: 'A' },
+                    { from: 'C', to: 'B' },
+                    { from: 'A', to: 'B' },
+                    { from: 'A', to: 'C' },
+                    { from: 'E', to: 'B' }
+                ],
+                totalEdges: 8
+            }
+        ];
+
+        const JVM_STAGES = [
+            { id: 'src', label: 'Código (.java)' },
+            { id: 'javac', label: 'Compilador javac' },
+            { id: 'class', label: 'Bytecode (.class)' },
+            { id: 'jvm', label: 'Intérprete JVM' },
+            { id: 'run', label: 'Ejecución Portable' }
+        ];
+
+        const JVM_CASES = [
+            {
+                serial: 'JVM-INT-01',
+                modeLabel: 'MODO INTÉRPRETE (Línea a Línea)',
+                codeLines: [
+                    '1 | System.out.println("Iniciando módulo...");',
+                    '2 | int x = 10;',
+                    '3 | System.out.println("Valor: " + x);',
+                    '4 | System.out.println("Falta punto y coma")   // ERROR',
+                    '5 | System.out.println("Fin seguro");'
+                ],
+                errLineIdx: 3,
+                options: [
+                    { id: 'int_ok', text: 'Imprime "Iniciando..." y "Valor: 10" (líneas 1–3) y se detiene recién al llegar a la línea 4.' },
+                    { id: 'cmp_blk', text: 'Analiza las 5 líneas antes de arrancar y bloquea todo sin imprimir la línea 1.' }
+                ],
+                correctOpt: 'int_ok',
+                explain: 'Un intérprete puro traduce y ejecuta línea a línea: ejecuta las líneas válidas previas hasta topar con el fallo.'
+            },
+            {
+                serial: 'JVM-CMP-02',
+                modeLabel: 'COMPILADOR PREVIO (javac)',
+                codeLines: [
+                    '1 | int legajo = 45120;',
+                    '2 | System.out.println("Alumno: " + legajo);',
+                    '3 | int resultado = legajo * 2;',
+                    '4 | System.out.println("Listo")   // ERROR DE SINTAXIS',
+                    '5 | return;'
+                ],
+                errLineIdx: 3,
+                options: [
+                    { id: 'cmp_ok', text: 'Rechaza todo el programa en análisis previo y NO genera el archivo .class hasta corregirlo.' },
+                    { id: 'int_run', text: 'Genera igualmente el archivo .class, imprime "Alumno: 45120" y luego falla en línea 4.' }
+                ],
+                correctOpt: 'cmp_ok',
+                explain: 'El compilador javac verifica todo el fuente antes de emitir el bytecode .class: si existe un error de sintaxis, no compila.'
+            }
+        ];
+
+        const BOMB_CODES = [342, 719, 584, 629, 814, 493, 927];
+
+        /* =====================================================================
+           AUDIO SINTETIZADO WEB AUDIO API (Sin archivos externos)
+           ===================================================================== */
+        const SoundFX = (() => {
+            let ctx = null;
+            let muted = false;
+
+            function ensureCtx() {
+                if (muted || typeof window === 'undefined') return null;
+                const AudioCls = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCls) return null;
+                if (!ctx) ctx = new AudioCls();
+                if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+                return ctx;
+            }
+
+            function tone(freq, dur, type = 'sine', gain = 0.08, delay = 0) {
+                const c = ensureCtx();
+                if (!c) return;
+                const now = c.currentTime + delay;
+                const osc = c.createOscillator();
+                const g = c.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                g.gain.setValueAtTime(gain, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                osc.connect(g);
+                g.connect(c.destination);
+                osc.start(now);
+                osc.stop(now + dur + 0.02);
+            }
+
+            return {
+                isMuted: () => muted,
+                toggleMute: () => { muted = !muted; return muted; },
+                tick: () => tone(880, 0.035, 'square', 0.03),
+                click: () => tone(520, 0.05, 'triangle', 0.05),
+                cut: () => tone(240, 0.09, 'sawtooth', 0.07),
+                strike: () => {
+                    tone(150, 0.18, 'sawtooth', 0.12, 0);
+                    tone(110, 0.25, 'sawtooth', 0.12, 0.15);
+                },
+                solve: () => {
+                    tone(523.25, 0.1, 'triangle', 0.09, 0);
+                    tone(659.25, 0.12, 'triangle', 0.09, 0.09);
+                    tone(783.99, 0.18, 'triangle', 0.09, 0.18);
+                },
+                win: () => {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+                        tone(f, 0.22, 'triangle', 0.1, idx * 0.1);
+                    });
+                },
+                boom: () => {
+                    tone(95, 0.45, 'sawtooth', 0.16, 0);
+                    tone(62, 0.55, 'square', 0.14, 0.08);
+                }
+            };
+        })();
+
+        /* =====================================================================
+           MOTOR DE ESTADO DEL JUEGO
+           ===================================================================== */
+        const state = {
+            started: false,
+            ended: false,
+            practiceMode: false,
+            totalSeconds: 180,
+            timeLeft: 180,
+            elapsedSeconds: 0,
+            strikes: 0,
+            maxStrikes: 3,
+            activeMod: 0,
+            solved: [false, false, false, false],
+            timerHandle: null,
+
+            // Datos dinámicos de la partida actual
+            seqScenario: null,
+            seqPool: [],
+            seqPlaced: [null, null, null, null],
+
+            graphScenario: null,
+            graphPath: [],
+            graphUsedEdges: [],
+
+            jvmPool: [],
+            jvmPlaced: [null, null, null, null, null],
+            jvmCase: null,
+            jvmChoice: null,
+
+            bombCode: 342,
+            bombOpsCorrect: false,
+            wireDefinitions: [],
+            wiresCut: [],
+            expectedWireOrder: []
+        };
+
+        function shuffleArr(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function formatClock(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function setupNewRound(practiceMode) {
+            state.started = true;
+            state.ended = false;
+            state.practiceMode = practiceMode;
+            state.timeLeft = 180;
+            state.elapsedSeconds = 0;
+            state.strikes = 0;
+            state.activeMod = 0;
+            state.solved = [false, false, false, false];
+
+            // Mod 1
+            state.seqScenario = SEQ_SCENARIOS[Math.floor(Math.random() * SEQ_SCENARIOS.length)];
+            state.seqPool = shuffleArr(state.seqScenario.steps);
+            state.seqPlaced = [null, null, null, null];
+
+            // Mod 2
+            state.graphScenario = GRAPH_SCENARIOS[Math.floor(Math.random() * GRAPH_SCENARIOS.length)];
+            resetGraphProgress();
+
+            // Mod 3
+            state.jvmPool = shuffleArr(JVM_STAGES);
+            state.jvmPlaced = [null, null, null, null, null];
+            state.jvmCase = JVM_CASES[Math.floor(Math.random() * JVM_CASES.length)];
+            state.jvmChoice = null;
+
+            // Mod 4 (código con 3 dígitos distintos)
+            const code = BOMB_CODES[Math.floor(Math.random() * BOMB_CODES.length)];
+            state.bombCode = code;
+            state.bombOpsCorrect = false;
+            const u = code % 10;
+            const d = Math.floor(code / 10) % 10;
+            const c = Math.floor(code / 100);
+            // Señuelo distinto a u, d, c
+            let decoy = (u + 3) % 10;
+            while (decoy === u || decoy === d || decoy === c) decoy = (decoy + 1) % 10;
+
+            const colors = [
+                { name: 'CABLE ROJO', bg: 'linear-gradient(90deg, #DC2626, #EF4444)' },
+                { name: 'CABLE AZUL', bg: 'linear-gradient(90deg, #0284C7, #38BDF8)' },
+                { name: 'CABLE AMARILLO', bg: 'linear-gradient(90deg, #D97706, #F59E0B)' },
+                { name: 'CABLE VERDE', bg: 'linear-gradient(90deg, #059669, #10B981)' }
+            ];
+            const digits = shuffleArr([u, d, c, decoy]);
+            state.wireDefinitions = digits.map((dig, idx) => ({
+                id: idx,
+                digit: dig,
+                name: colors[idx].name,
+                bg: colors[idx].bg
+            }));
+            state.wiresCut = [];
+            state.expectedWireOrder = [u, d, c];
+
+            startClock();
+            renderAll();
+        }
+
+        function resetGraphProgress() {
+            if (!state.graphScenario) return;
+            if (state.graphScenario.type === 'route') {
+                state.graphPath = [state.graphScenario.startNode];
+                state.graphUsedEdges = [];
+            } else {
+                state.graphPath = [];
+                state.graphUsedEdges = [];
+            }
+        }
+
+        function startClock() {
+            stopClock();
+            state.timerHandle = setInterval(() => {
+                if (!state.started || state.ended) return;
+                state.elapsedSeconds++;
+                if (!state.practiceMode) {
+                    state.timeLeft--;
+                    if (state.timeLeft <= 30 && state.timeLeft > 0) {
+                        SoundFX.tick();
+                    }
+                    if (state.timeLeft <= 0) {
+                        state.timeLeft = 0;
+                        updateHUD();
+                        finishGame(false, '¡Se agotó el tiempo! El compilador perdió la conexión antes de terminar la desactivación.');
+                        return;
+                    }
+                }
+                updateHUD();
+            }, 1000);
+        }
+
+        function stopClock() {
+            if (state.timerHandle) {
+                clearInterval(state.timerHandle);
+                state.timerHandle = null;
+            }
+        }
+
+        function updateHUD() {
+            const tDisp = document.getElementById('timer-display');
+            const tLbl = document.getElementById('timer-mode-lbl');
+            if (state.practiceMode) {
+                tLbl.textContent = 'Práctica';
+                tDisp.textContent = formatClock(state.elapsedSeconds);
+                tDisp.className = 'timer-led practice';
+            } else {
+                tLbl.textContent = 'Cronómetro';
+                tDisp.textContent = formatClock(state.timeLeft);
+                tDisp.className = 'timer-led' + (state.timeLeft <= 30 ? ' urgent' : '');
+            }
+
+            const dots = document.querySelectorAll('#strike-dots .strike-dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx < state.strikes);
+            });
+
+            document.querySelectorAll('.mod-tab').forEach((tab, idx) => {
+                tab.classList.toggle('active', idx === state.activeMod);
+                tab.classList.toggle('solved', state.solved[idx]);
+            });
+        }
+
+        function showFeedback(isOk, msg) {
+            const box = document.getElementById('mod-feedback');
+            const txt = document.getElementById('mod-feedback-text');
+            box.className = 'feedback-banner show ' + (isOk ? 'ok' : 'err');
+            box.querySelector('i').className = isOk ? 'fa-solid fa-circle-check' : 'fa-solid fa-triangle-exclamation';
+            txt.innerHTML = msg;
+        }
+
+        function hideFeedback() {
+            const box = document.getElementById('mod-feedback');
+            box.className = 'feedback-banner';
+        }
+
+        function registerStrike(reason) {
+            state.strikes++;
+            SoundFX.strike();
+            const panel = document.getElementById('module-panel');
+            panel.classList.remove('shake');
+            void panel.offsetWidth;
+            panel.classList.add('shake');
+            updateHUD();
+            showFeedback(false, `<strong>STRIKE ${state.strikes}/${state.maxStrikes}:</strong> ${reason}`);
+            if (state.strikes >= state.maxStrikes) {
+                setTimeout(() => {
+                    finishGame(false, `Cometiste ${state.maxStrikes} errores críticos. Revisá el Manual de Campo de la Unidad 1 e intentá de nuevo.`);
+                }, 450);
+            }
+        }
+
+        function markModuleSolved(idx, message) {
+            state.solved[idx] = true;
+            SoundFX.solve();
+            updateHUD();
+            showFeedback(true, message);
+            const allSolved = state.solved.every(Boolean);
+            if (allSolved) {
+                setTimeout(() => {
+                    finishGame(true, '¡Desactivaste los 4 módulos del artefacto usando algoritmos ordenados, abstracción, pipeline JVM y aritmética entera!');
+                }, 650);
+            }
+        }
+
+        function finishGame(won, message) {
+            state.ended = true;
+            stopClock();
+            if (won) SoundFX.win(); else SoundFX.boom();
+
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+
+            const end = document.getElementById('screen-end');
+            end.classList.remove('hidden');
+            end.classList.toggle('lost', !won);
+
+            document.getElementById('end-icon').textContent = won ? '🏆' : '💥';
+            document.getElementById('end-title').textContent = won ? '¡BOMBA DESACTIVADA CON ÉXITO!' : '¡DETONACIÓN ALGORÍTMICA!';
+            document.getElementById('end-title').style.color = won ? 'var(--success)' : 'var(--danger)';
+            document.getElementById('end-desc').textContent = message;
+
+            const solvedCount = state.solved.filter(Boolean).length;
+            document.getElementById('stat-solved').textContent = `${solvedCount} / 4`;
+            document.getElementById('stat-time').textContent = formatClock(state.elapsedSeconds);
+            document.getElementById('stat-strikes').textContent = `${state.strikes} / ${state.maxStrikes}`;
+        }
+
+        function renderAll() {
+            document.getElementById('screen-intro').classList.toggle('hidden', state.started);
+            document.getElementById('screen-game').classList.toggle('hidden', !state.started || state.ended);
+            document.getElementById('screen-end').classList.toggle('hidden', !state.ended);
+            updateHUD();
+            if (state.started && !state.ended) {
+                renderActiveModule();
+            }
+        }
+
+        function renderActiveModule() {
+            hideFeedback();
+            const m = state.activeMod;
+            if (m === 0) renderModule1();
+            else if (m === 1) renderModule2();
+            else if (m === 2) renderModule3();
+            else renderModule4();
+        }
+
+        /* =====================================================================
+           MÓDULO 1: SECUENCIADOR DE ALGORITMOS
+           ===================================================================== */
+        function renderModule1() {
+            const sc = state.seqScenario;
+            document.getElementById('mod-heading').innerHTML = `MÓDULO 01: <span>${sc.title}</span>`;
+            document.getElementById('mod-serial').textContent = sc.serial;
+            document.getElementById('mod-prompt').textContent = sc.prompt;
+
+            const ws = document.getElementById('mod-workspace');
+            const usedIds = new Set(state.seqPlaced.filter(Boolean));
+            const available = state.seqPool.filter(s => !usedIds.has(s.id));
+
+            ws.innerHTML = `
+                <div class="seq-layout">
+                    <div class="seq-col">
+                        <h3><i class="fa-solid fa-layer-group"></i> Pasos Disponibles (clic para agregar)</h3>
+                        ${available.length === 0 ? '<p style="font-size:12px; color:#64748B;">Todos los pasos válidos fueron asignados (la trampa queda afuera).</p>' : ''}
+                        ${available.map(st => `
+                            <button class="step-chip" type="button" data-pick-seq="${st.id}">
+                                <span>${st.text}</span>
+                                <i class="fa-solid fa-arrow-right" style="color:var(--cyan);"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="seq-col">
+                        <h3><i class="fa-solid fa-list-ol"></i> Secuencia del Algoritmo (clic para quitar)</h3>
+                        ${state.seqPlaced.map((id, slotIdx) => {
+                            if (!id) {
+                                return `<div class="step-slot"><span class="slot-badge">${slotIdx + 1}</span><span>Ranura vacía</span></div>`;
+                            }
+                            const obj = sc.steps.find(x => x.id === id);
+                            return `
+                                <button class="step-slot filled" type="button" data-unpick-seq="${slotIdx}" style="width:100%; text-align:left; font-family:inherit;">
+                                    <span class="slot-badge">${slotIdx + 1}</span>
+                                    <span style="flex-grow:1;">${obj.text}</span>
+                                    <i class="fa-solid fa-xmark" style="color:#94A3B8;"></i>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            ws.querySelectorAll('[data-pick-seq]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (state.solved[0]) return;
+                    const emptySlot = state.seqPlaced.indexOf(null);
+                    if (emptySlot === -1) return;
+                    SoundFX.click();
+                    state.seqPlaced[emptySlot] = btn.dataset.pickSeq;
+                    renderModule1();
+                });
+            });
+
+            ws.querySelectorAll('[data-unpick-seq]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (state.solved[0]) return;
+                    SoundFX.click();
+                    state.seqPlaced[Number(btn.dataset.unpickSeq)] = null;
+                    renderModule1();
+                });
+            });
+
+            const foot = document.getElementById('mod-footer-actions');
+            foot.innerHTML = `
+                <button class="btn-secondary-sm" id="btn-reset-m1" type="button">
+                    <i class="fa-solid fa-eraser"></i> Limpiar Ranuras
+                </button>
+                <button class="btn-action" id="btn-check-m1" type="button" ${state.solved[0] ? 'disabled' : ''}>
+                    <i class="fa-solid fa-check-double"></i> ${state.solved[0] ? 'Módulo Resuelto' : 'Validar Algoritmo'}
+                </button>
+            `;
+
+            document.getElementById('btn-reset-m1').addEventListener('click', () => {
+                if (state.solved[0]) return;
+                state.seqPlaced = [null, null, null, null];
+                renderModule1();
+            });
+
+            document.getElementById('btn-check-m1').addEventListener('click', () => {
+                if (state.solved[0]) return;
+                if (state.seqPlaced.some(x => x === null)) {
+                    showFeedback(false, 'Completá las 4 ranuras antes de validar la secuencia.');
+                    return;
+                }
+                const trap = state.seqPlaced.find(id => id.includes('trap'));
+                if (trap) {
+                    const trapObj = sc.steps.find(x => x.id === trap);
+                    registerStrike(`Incluiste la tarjeta trampa. ${trapObj.trapReason}`);
+                    return;
+                }
+                const matches = state.seqPlaced.every((id, i) => id === sc.correctOrder[i]);
+                if (!matches) {
+                    registerStrike('Los pasos son válidos, pero están desordenados. Revisá la secuencia Entrada → Proceso → Salida.');
+                    return;
+                }
+                markModuleSolved(0, '¡Secuencia algorítmica precisa, ordenada y finita verificada! Podés avanzar al Módulo 02.');
+            });
+        }
+
+        /* =====================================================================
+           MÓDULO 2: ABSTRACCIÓN & GRAFO INTERACTIVO
+           ===================================================================== */
+        function renderModule2() {
+            const gs = state.graphScenario;
+            document.getElementById('mod-heading').innerHTML = `MÓDULO 02: <span>${gs.title}</span>`;
+            document.getElementById('mod-serial').textContent = gs.serial;
+            document.getElementById('mod-prompt').textContent = gs.prompt;
+
+            const ws = document.getElementById('mod-workspace');
+
+            if (gs.type === 'route') {
+                const usedEdgeKeys = new Set();
+                let currentCost = 0;
+                for (let i = 0; i < state.graphPath.length - 1; i++) {
+                    const a = state.graphPath[i], b = state.graphPath[i + 1];
+                    const e = gs.edges.find(ed => (ed.from === a && ed.to === b) || (ed.from === b && ed.to === a));
+                    if (e) {
+                        currentCost += e.cost;
+                        usedEdgeKeys.add(`${e.from}-${e.to}`);
+                    }
+                }
+
+                ws.innerHTML = `
+                    <div class="graph-grid">
+                        <div class="graph-canvas-wrap">
+                            <svg class="graph-svg" viewBox="0 0 430 250" role="img" aria-label="Grafo de rutas Terminal a UTN">
+                                <rect x="4" y="4" width="422" height="242" rx="12" fill="#0B1220" stroke="#1E293B"/>
+                                ${gs.edges.map(e => {
+                                    const n1 = gs.nodes[e.from], n2 = gs.nodes[e.to];
+                                    const active = usedEdgeKeys.has(`${e.from}-${e.to}`);
+                                    return `
+                                        <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}"
+                                              stroke="${active ? '#38BDF8' : '#475569'}"
+                                              stroke-width="${active ? 5 : 3}" stroke-dasharray="${active ? '' : '6 4'}"/>
+                                        <rect x="${e.labelPos[0] - 28}" y="${e.labelPos[1] - 11}" width="56" height="20" rx="5" fill="#0F172A" stroke="${active ? '#38BDF8' : '#334155'}"/>
+                                        <text x="${e.labelPos[0]}" y="${e.labelPos[1] + 3}" text-anchor="middle" fill="#FFC107" font-family="Fira Code" font-size="10.5" font-weight="700">${e.cost}m</text>
+                                    `;
+                                }).join('')}
+                                ${Object.entries(gs.nodes).map(([id, n]) => {
+                                    const inPath = state.graphPath.includes(id);
+                                    return `
+                                        <g class="g-node" data-node="${id}">
+                                            <circle cx="${n.x}" cy="${n.y}" r="18" fill="${n.fill}" stroke="${inPath ? '#FFC107' : '#94A3B8'}" stroke-width="${inPath ? 3.5 : 2}"/>
+                                            <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#FFF" font-family="Poppins" font-size="11.5" font-weight="800">${id}</text>
+                                            <text x="${n.x}" y="${n.y + 32}" text-anchor="middle" fill="#CBD5E1" font-family="Inter" font-size="9.5" font-weight="600">${n.label}</text>
+                                        </g>
+                                    `;
+                                }).join('')}
+                            </svg>
+                        </div>
+                        <div class="graph-sidebar">
+                            <div>
+                                <div style="font-size:11px; color:var(--utn-gold); font-weight:700; text-transform:uppercase;">Ruta Seleccionada</div>
+                                <div class="path-pill-list">
+                                    ${state.graphPath.map(id => `<span class="path-pill">${id}</span>`).join('<span style="color:#64748B;">→</span>')}
+                                </div>
+                                <div style="margin-top:12px; font-size:13px; color:#CBD5E1;">
+                                    Tiempo acumulado: <strong style="color:var(--cyan); font-family:'Fira Code';">${currentCost} min</strong>
+                                </div>
+                                <p style="margin-top:8px; font-size:11.5px; color:#94A3B8;">
+                                    Tip de clase: hacé clic en el siguiente vértice conectado partiendo desde <code>T</code> hasta llegar a <code>U</code> por el camino más rápido.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                ws.querySelectorAll('.g-node').forEach(nodeEl => {
+                    nodeEl.addEventListener('click', () => {
+                        if (state.solved[1]) return;
+                        const targetId = nodeEl.dataset.node;
+                        const last = state.graphPath[state.graphPath.length - 1];
+                        if (targetId === last) return;
+                        const edge = gs.edges.find(e => (e.from === last && e.to === targetId) || (e.from === targetId && e.to === last));
+                        if (!edge) {
+                            showFeedback(false, `No hay arista directa entre <code>${last}</code> y <code>${targetId}</code>.`);
+                            return;
+                        }
+                        if (state.graphPath.includes(targetId)) {
+                            showFeedback(false, `El vértice <code>${targetId}</code> ya fue visitado en tu ruta.`);
+                            return;
+                        }
+                        SoundFX.click();
+                        hideFeedback();
+                        state.graphPath.push(targetId);
+                        renderModule2();
+                    });
+                });
+
+                const foot = document.getElementById('mod-footer-actions');
+                foot.innerHTML = `
+                    <button class="btn-secondary-sm" id="btn-reset-m2" type="button">
+                        <i class="fa-solid fa-rotate-left"></i> Reiniciar Ruta
+                    </button>
+                    <button class="btn-action" id="btn-check-m2" type="button" ${state.solved[1] ? 'disabled' : ''}>
+                        <i class="fa-solid fa-route"></i> ${state.solved[1] ? 'Módulo Resuelto' : 'Validar Eficiencia'}
+                    </button>
+                `;
+
+                document.getElementById('btn-reset-m2').addEventListener('click', () => {
+                    if (state.solved[1]) return;
+                    resetGraphProgress();
+                    renderModule2();
+                });
+
+                document.getElementById('btn-check-m2').addEventListener('click', () => {
+                    if (state.solved[1]) return;
+                    const last = state.graphPath[state.graphPath.length - 1];
+                    if (last !== gs.targetNode) {
+                        showFeedback(false, 'Tu ruta todavía no llegó a UTN FRSF (<code>U</code>).');
+                        return;
+                    }
+                    let cost = 0;
+                    for (let i = 0; i < state.graphPath.length - 1; i++) {
+                        const a = state.graphPath[i], b = state.graphPath[i + 1];
+                        const e = gs.edges.find(ed => (ed.from === a && ed.to === b) || (ed.from === b && ed.to === a));
+                        cost += e.cost;
+                    }
+                    if (cost > gs.optimalCost) {
+                        registerStrike(`Esa ruta tarda ${cost} min: es EFICAZ (llega), pero INEFICIENTE. Existe un camino de ${gs.optimalCost} min.`);
+                        resetGraphProgress();
+                        renderModule2();
+                        return;
+                    }
+                    markModuleSolved(1, `¡Ruta óptima (${state.graphPath.join(' → ')}) en ${cost} minutos confirmada!`);
+                });
+            } else {
+                // Euler Sobre Abierto
+                const usedSet = new Set(state.graphUsedEdges);
+                ws.innerHTML = `
+                    <div class="graph-grid">
+                        <div class="graph-canvas-wrap">
+                            <svg class="graph-svg" viewBox="0 0 430 250" role="img" aria-label="Grafo Sobre Abierto">
+                                <rect x="4" y="4" width="422" height="242" rx="12" fill="#0B1220" stroke="#1E293B"/>
+                                ${gs.edges.map((e, idx) => {
+                                    const n1 = gs.nodes[e.from], n2 = gs.nodes[e.to];
+                                    const active = usedSet.has(idx);
+                                    return `
+                                        <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}"
+                                              stroke="${active ? '#10B981' : '#475569'}"
+                                              stroke-width="${active ? 5.5 : 3.5}"/>
+                                    `;
+                                }).join('')}
+                                ${Object.entries(gs.nodes).map(([id, n]) => {
+                                    const isCur = state.graphPath[state.graphPath.length - 1] === id;
+                                    return `
+                                        <g class="g-node" data-node="${id}">
+                                            <circle cx="${n.x}" cy="${n.y}" r="18" fill="${isCur ? '#FFC107' : n.fill}" stroke="${isCur ? '#FFF' : '#94A3B8'}" stroke-width="2.5"/>
+                                            <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${isCur ? '#0F172A' : '#FFF'}" font-family="Poppins" font-size="12" font-weight="800">${id}</text>
+                                        </g>
+                                    `;
+                                }).join('')}
+                            </svg>
+                        </div>
+                        <div class="graph-sidebar">
+                            <div>
+                                <div style="font-size:11px; color:var(--utn-gold); font-weight:700; text-transform:uppercase;">Trazo Euleriano (${state.graphUsedEdges.length} / ${gs.totalEdges} aristas)</div>
+                                <div class="path-pill-list">
+                                    ${state.graphPath.length === 0 ? '<span style="font-size:12px; color:#94A3B8;">Hacé clic en A o B para comenzar.</span>' : state.graphPath.map(id => `<span class="path-pill">${id}</span>`).join('<span style="color:#64748B;">→</span>')}
+                                </div>
+                                <p style="margin-top:10px; font-size:11.5px; color:#94A3B8;">
+                                    Recordá el teorema del Manual: un grafo con 2 vértices de grado impar solo puede completarse sin repetir aristas si iniciás en uno de ellos (<code>A</code> o <code>B</code>).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                ws.querySelectorAll('.g-node').forEach(nodeEl => {
+                    nodeEl.addEventListener('click', () => {
+                        if (state.solved[1]) return;
+                        const id = nodeEl.dataset.node;
+                        if (state.graphPath.length === 0) {
+                            if (id !== 'A' && id !== 'B') {
+                                registerStrike(`Empezaste en ${id} (grado par). Con dos vértices impares (A y B), iniciar en un par siempre deja aristas sin salida.`);
+                                return;
+                            }
+                            SoundFX.click();
+                            hideFeedback();
+                            state.graphPath.push(id);
+                            renderModule2();
+                            return;
+                        }
+                        const prev = state.graphPath[state.graphPath.length - 1];
+                        const edgeIdx = gs.edges.findIndex((e, idx) =>
+                            !usedSet.has(idx) && ((e.from === prev && e.to === id) || (e.from === id && e.to === prev))
+                        );
+                        if (edgeIdx === -1) {
+                            showFeedback(false, `No queda una arista libre entre <code>${prev}</code> y <code>${id}</code>.`);
+                            return;
+                        }
+                        SoundFX.click();
+                        hideFeedback();
+                        state.graphPath.push(id);
+                        state.graphUsedEdges.push(edgeIdx);
+                        renderModule2();
+                    });
+                });
+
+                const foot = document.getElementById('mod-footer-actions');
+                foot.innerHTML = `
+                    <button class="btn-secondary-sm" id="btn-reset-m2" type="button">
+                        <i class="fa-solid fa-rotate-left"></i> Reiniciar Trazo
+                    </button>
+                    <button class="btn-action" id="btn-check-m2" type="button" ${state.solved[1] ? 'disabled' : ''}>
+                        <i class="fa-solid fa-draw-polygon"></i> ${state.solved[1] ? 'Módulo Resuelto' : 'Validar Trazo'}
+                    </button>
+                `;
+
+                document.getElementById('btn-reset-m2').addEventListener('click', () => {
+                    if (state.solved[1]) return;
+                    resetGraphProgress();
+                    renderModule2();
+                });
+
+                document.getElementById('btn-check-m2').addEventListener('click', () => {
+                    if (state.solved[1]) return;
+                    if (state.graphUsedEdges.length < gs.totalEdges) {
+                        showFeedback(false, `Trazaste ${state.graphUsedEdges.length} de ${gs.totalEdges} aristas. Completá todo el sobre sin levantar el lápiz.`);
+                        return;
+                    }
+                    markModuleSolved(1, `¡Sobre abierto completado en ${gs.totalEdges} trazos exactos (${state.graphPath.join(' → ')})!`);
+                });
+            }
+        }
+
+        /* =====================================================================
+           MÓDULO 3: PIPELINE JVM + INTÉRPRETE VS. COMPILADOR
+           ===================================================================== */
+        function renderModule3() {
+            const jc = state.jvmCase;
+            document.getElementById('mod-heading').innerHTML = `MÓDULO 03: <span>Aduana de Traducción &amp; JVM</span>`;
+            document.getElementById('mod-serial').textContent = jc.serial;
+            document.getElementById('mod-prompt').textContent = '1) Ordená las 5 etapas del modelo híbrido de Java (clic en pieza → cinta). 2) Diagnosticá el comportamiento del traductor en el código.';
+
+            const ws = document.getElementById('mod-workspace');
+            const placedSet = new Set(state.jvmPlaced.filter(Boolean));
+            const avail = state.jvmPool.filter(p => !placedSet.has(p.id));
+
+            ws.innerHTML = `
+                <div class="jvm-section">
+                    <div>
+                        <div style="font-size:11.5px; font-weight:700; color:var(--utn-gold); text-transform:uppercase; margin-bottom:6px;">
+                            Parte A — Pipeline de Portabilidad Java
+                        </div>
+                        <div class="pipeline-slots">
+                            ${state.jvmPlaced.map((id, i) => {
+                                if (!id) {
+                                    return `<div class="pipe-slot"><span style="color:var(--utn-gold);font-weight:700;">Paso ${i + 1}</span><span>Vacío</span></div>`;
+                                }
+                                const st = JVM_STAGES.find(x => x.id === id);
+                                return `<button class="pipe-slot filled" type="button" data-unpick-jvm="${i}"><span>${i + 1}. ${st.label}</span><small style="color:var(--cyan);font-size:10px;">(clic quitar)</small></button>`;
+                            }).join('')}
+                        </div>
+                        <div class="pipe-pool" style="margin-top:8px;">
+                            ${avail.map(st => `
+                                <button class="step-chip" type="button" data-pick-jvm="${st.id}" style="padding:6px 10px;">
+                                    <span>${st.label}</span>
+                                    <i class="fa-solid fa-plus" style="color:var(--cyan);"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="font-size:11.5px; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:6px;">
+                            Parte B — Diagnóstico en ${jc.modeLabel}
+                        </div>
+                        <pre class="code-mini">${jc.codeLines.map((ln, idx) => idx === jc.errLineIdx ? `<span class="code-err-line">${ln}</span>` : ln).join('\n')}</pre>
+                        <div class="diag-options" style="margin-top:8px;">
+                            ${jc.options.map(op => `
+                                <button class="diag-btn ${state.jvmChoice === op.id ? 'selected' : ''}" type="button" data-jvm-opt="${op.id}">
+                                    ${op.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            ws.querySelectorAll('[data-pick-jvm]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (state.solved[2]) return;
+                    const idx = state.jvmPlaced.indexOf(null);
+                    if (idx === -1) return;
+                    SoundFX.click();
+                    state.jvmPlaced[idx] = btn.dataset.pickJvm;
+                    renderModule3();
+                });
+            });
+
+            ws.querySelectorAll('[data-unpick-jvm]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (state.solved[2]) return;
+                    SoundFX.click();
+                    state.jvmPlaced[Number(btn.dataset.unpickJvm)] = null;
+                    renderModule3();
+                });
+            });
+
+            ws.querySelectorAll('[data-jvm-opt]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (state.solved[2]) return;
+                    SoundFX.click();
+                    state.jvmChoice = btn.dataset.jvmOpt;
+                    renderModule3();
+                });
+            });
+
+            const foot = document.getElementById('mod-footer-actions');
+            foot.innerHTML = `
+                <button class="btn-secondary-sm" id="btn-reset-m3" type="button">
+                    <i class="fa-solid fa-eraser"></i> Reiniciar Pipeline
+                </button>
+                <button class="btn-action" id="btn-check-m3" type="button" ${state.solved[2] ? 'disabled' : ''}>
+                    <i class="fa-solid fa-microchip"></i> ${state.solved[2] ? 'Módulo Resuelto' : 'Validar Traducción'}
+                </button>
+            `;
+
+            document.getElementById('btn-reset-m3').addEventListener('click', () => {
+                if (state.solved[2]) return;
+                state.jvmPlaced = [null, null, null, null, null];
+                renderModule3();
+            });
+
+            document.getElementById('btn-check-m3').addEventListener('click', () => {
+                if (state.solved[2]) return;
+                if (state.jvmPlaced.some(x => x === null) || !state.jvmChoice) {
+                    showFeedback(false, 'Completá los 5 pasos del pipeline y seleccioná un diagnóstico para la Parte B.');
+                    return;
+                }
+                const expectedOrder = ['src', 'javac', 'class', 'jvm', 'run'];
+                if (!state.jvmPlaced.every((id, i) => id === expectedOrder[i])) {
+                    registerStrike('El orden del pipeline Java es incorrecto. Recordá: Fuente (.java) → Compilador (javac) → Bytecode (.class) → JVM → Ejecución.');
+                    return;
+                }
+                if (state.jvmChoice !== jc.correctOpt) {
+                    registerStrike(jc.explain);
+                    return;
+                }
+                markModuleSolved(2, '¡Pipeline Java/JVM y comportamiento del traductor validados!');
+            });
+        }
+
+        /* =====================================================================
+           MÓDULO 4: DESACTIVADOR FINAL (/ Y % + CORTAR CABLES)
+           ===================================================================== */
+        function renderModule4() {
+            const code = state.bombCode;
+            const u = code % 10;
+            const d = Math.floor(code / 10) % 10;
+            const c = Math.floor(code / 100);
+
+            document.getElementById('mod-heading').innerHTML = `MÓDULO 04: <span>Desactivador Final (/ y %)</span>`;
+            document.getElementById('mod-serial').textContent = `SCANNER-${code}`;
+            document.getElementById('mod-prompt').textContent = `El Scanner capturó el código ${code}. Paso 1: configurá las expresiones Java que aíslan sus dígitos. Paso 2: cortá los cables en ORDEN INVERSO (unidades → decenas → centenas).`;
+
+            const ws = document.getElementById('mod-workspace');
+
+            const opOptions = [
+                { val: '', text: '-- Elegir operación --' },
+                { val: '%10', text: 'codigo % 10' },
+                { val: '(/10)%10', text: '(codigo / 10) % 10' },
+                { val: '/100', text: 'codigo / 100' },
+                { val: '/10', text: 'codigo / 10' }
+            ];
+
+            ws.innerHTML = `
+                <div class="bomb-final-grid">
+                    <div>
+                        <div class="bomb-screen">
+                            <div style="font-size:10px; color:#94A3B8; text-transform:uppercase; letter-spacing:1.2px;">Entrada Scanner (int codigo)</div>
+                            <div class="bomb-screen-val">${code}</div>
+                        </div>
+
+                        <div class="op-row">
+                            <span>int unidades =</span>
+                            <select class="op-select" id="sel-u" ${state.bombOpsCorrect ? 'disabled' : ''}>
+                                ${opOptions.map(o => `<option value="${o.val}" ${state.bombOpsCorrect && o.val === '%10' ? 'selected' : ''}>${o.text}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="op-row">
+                            <span>int decenas  =</span>
+                            <select class="op-select" id="sel-d" ${state.bombOpsCorrect ? 'disabled' : ''}>
+                                ${opOptions.map(o => `<option value="${o.val}" ${state.bombOpsCorrect && o.val === '(/10)%10' ? 'selected' : ''}>${o.text}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="op-row">
+                            <span>int centenas =</span>
+                            <select class="op-select" id="sel-c" ${state.bombOpsCorrect ? 'disabled' : ''}>
+                                ${opOptions.map(o => `<option value="${o.val}" ${state.bombOpsCorrect && o.val === '/100' ? 'selected' : ''}>${o.text}</option>`).join('')}
+                            </select>
+                        </div>
+
+                        <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+                            <button class="btn-action" id="btn-verify-ops" type="button" ${state.bombOpsCorrect ? 'disabled' : ''}>
+                                <i class="fa-solid fa-terminal"></i> ${state.bombOpsCorrect ? `Habilitado: ${u}-${d}-${c}` : 'Compilar Expresiones'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="wires-panel">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-family:'Poppins',sans-serif; font-size:12.5px; color:var(--utn-gold); text-transform:uppercase;">
+                                Panel de Cables (3 a cortar + 1 señuelo)
+                            </strong>
+                            <span style="font-family:'Fira Code'; font-size:11px; color:var(--cyan);">
+                                ${state.wiresCut.length}/3
+                            </span>
+                        </div>
+                        <p style="font-size:11.5px; color:#94A3B8;">
+                            ${state.bombOpsCorrect
+                                ? `Cables listos. Cortá en orden inverso: primero <strong>unidades (${u})</strong>, luego <strong>decenas (${d})</strong> y al final <strong>centenas (${c})</strong>.`
+                                : 'Primero compilá correctamente las 3 expresiones Java de la izquierda para desbloquear la pinza.'}
+                        </p>
+                        ${state.wireDefinitions.map(w => {
+                            const isCut = state.wiresCut.includes(w.digit);
+                            return `
+                                <div class="wire-row">
+                                    <button class="wire-btn ${isCut ? 'cut' : ''}" type="button"
+                                            data-cut-digit="${w.digit}"
+                                            style="background:${w.bg};"
+                                            ${(!state.bombOpsCorrect || isCut || state.solved[3]) ? 'disabled' : ''}>
+                                        <span>${w.name}</span>
+                                        <span>${isCut ? '✂ CORTADO' : `[ ${w.digit} ]`}</span>
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('btn-verify-ops').addEventListener('click', () => {
+                if (state.bombOpsCorrect) return;
+                const su = document.getElementById('sel-u').value;
+                const sd = document.getElementById('sel-d').value;
+                const sc = document.getElementById('sel-c').value;
+                if (!su || !sd || !sc) {
+                    showFeedback(false, 'Seleccioná las 3 operaciones matemáticas antes de compilar.');
+                    return;
+                }
+                if (su !== '%10' || sd !== '(/10)%10' || sc !== '/100') {
+                    registerStrike(`Operación entera incorrecta para ${code}. Recordá: % 10 extrae unidades, (codigo / 10) % 10 quita unidades y toma la decena, y / 100 aísla la centena.`);
+                    return;
+                }
+                SoundFX.solve();
+                state.bombOpsCorrect = true;
+                renderModule4();
+                showFeedback(true, `¡Compilado! Resultado: ${u}-${d}-${c}. Ahora cortá esos 3 cables en orden.`);
+            });
+
+            ws.querySelectorAll('[data-cut-digit]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!state.bombOpsCorrect || state.solved[3]) return;
+                    const dig = Number(btn.dataset.cutDigit);
+                    const nextExpected = state.expectedWireOrder[state.wiresCut.length];
+                    if (dig !== nextExpected) {
+                        registerStrike(`Cortaste el cable [${dig}], pero correspondía cortar [${nextExpected}] según el orden inverso unidades → decenas → centenas.`);
+                        return;
+                    }
+                    SoundFX.cut();
+                    state.wiresCut.push(dig);
+                    renderModule4();
+                    if (state.wiresCut.length === 3) {
+                        markModuleSolved(3, `¡Secuencia inversa ${u}-${d}-${c} cortada con precisión quirúrgica!`);
+                    } else {
+                        const rem = state.expectedWireOrder[state.wiresCut.length];
+                        showFeedback(true, `Cable [${dig}] neutralizado. Siguiente en la secuencia: [${rem}].`);
+                    }
+                });
+            });
+
+            const foot = document.getElementById('mod-footer-actions');
+            foot.innerHTML = `
+                <span style="font-size:11.5px; color:#94A3B8;">
+                    <i class="fa-solid fa-lightbulb" style="color:var(--utn-gold);"></i> Mismo algoritmo que en la Práctica Guiada de Clase 2.
+                </span>
+                <button class="btn-secondary-sm" id="btn-go-m1" type="button">
+                    <i class="fa-solid fa-arrow-left"></i> Volver al Módulo 01
+                </button>
+            `;
+            document.getElementById('btn-go-m1').addEventListener('click', () => {
+                state.activeMod = 0;
+                renderAll();
+            });
+        }
+
+        /* =====================================================================
+           EVENTOS GLOBALES Y MANUAL
+           ===================================================================== */
+        document.getElementById('btn-start-timed').addEventListener('click', () => setupNewRound(false));
+        document.getElementById('btn-start-practice').addEventListener('click', () => setupNewRound(true));
+        document.getElementById('btn-replay').addEventListener('click', () => setupNewRound(state.practiceMode));
+
+        document.querySelectorAll('.mod-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                if (!state.started || state.ended) return;
+                SoundFX.click();
+                state.activeMod = Number(tab.dataset.mod);
+                renderAll();
+            });
+        });
+
+        const manualDlg = document.getElementById('manual-dialog');
+        document.getElementById('btn-open-manual').addEventListener('click', () => {
+            SoundFX.click();
+            if (typeof manualDlg.showModal === 'function') manualDlg.showModal();
+            else manualDlg.setAttribute('open', 'open');
+        });
+        document.getElementById('btn-close-manual').addEventListener('click', () => {
+            if (typeof manualDlg.close === 'function') manualDlg.close();
+            else manualDlg.removeAttribute('open');
+        });
+        manualDlg.addEventListener('click', (e) => {
+            if (e.target === manualDlg && typeof manualDlg.close === 'function') {
+                manualDlg.close();
+            }
+        });
+
+        document.getElementById('btn-mute').addEventListener('click', () => {
+            const isMuted = SoundFX.toggleMute();
+            document.getElementById('mute-icon').className = isMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+            document.getElementById('mute-text').textContent = isMuted ? 'Mute' : 'Audio';
+        });
+    </script>
+</body>
+</html>
