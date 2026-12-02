@@ -304,7 +304,7 @@
         }
 
         /* Tabla comparativa */
-        .reveal table {
+        .reveal table:not(.hljs-ln) {
             width: 100%;
             border-collapse: collapse;
             font-size: 13.5px;
@@ -314,7 +314,7 @@
             margin: 10px 0;
         }
 
-        .reveal table th {
+        .reveal table:not(.hljs-ln) th {
             background: #002B5B;
             color: white;
             padding: 9px 12px;
@@ -324,14 +324,56 @@
             font-size: 13px;
         }
 
-        .reveal table td {
+        .reveal table:not(.hljs-ln) td {
             padding: 9px 12px;
             border-bottom: 1px solid #E2E8F0;
             color: var(--text-main);
         }
 
-        .reveal table tr:nth-child(even) {
+        .reveal table:not(.hljs-ln) tr:nth-child(even) {
             background-color: #F8FAFC;
+        }
+
+        /* Código Anti-Fantasmeo en Resoluciones */
+        .reveal pre.code-resolucion {
+            margin: 0 !important;
+            padding: 0 !important;
+            position: relative !important;
+            overflow: hidden !important;
+            max-height: 430px !important;
+        }
+
+        .reveal pre.code-resolucion,
+        .reveal pre.code-resolucion code,
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            font-size: 12.5px !important;
+            line-height: 1.28 !important;
+            padding: 12px 16px !important;
+            background: #272822 !important;
+            box-sizing: border-box !important;
+        }
+
+        .reveal pre.code-resolucion code,
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            max-height: 430px !important;
+            overflow-y: auto !important;
+            overflow-x: auto !important;
+            display: block !important;
+            width: 100% !important;
+        }
+
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            height: 100% !important;
+            margin: 0 !important;
+        }
+
+        .reveal pre.code-resolucion table.hljs-ln td {
+            padding-top: 1px !important;
+            padding-bottom: 1px !important;
+            line-height: 1.28 !important;
         }
     </style>
 </head>
@@ -458,7 +500,7 @@
                             </div>
                             <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 10px 16px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 12px; line-height: 1.35;">    public static boolean insertarFinal(int[] arr, int tope, int valor) {
         boolean rta=false;
-        if (tope < arr.length) {
+        if (tope &lt; arr.length) {
             arr[tope] = valor;
             rta=true;
         } 
@@ -477,9 +519,9 @@
                             </div>
                             <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 10px 16px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 12px; line-height: 1.35;">    public static boolean insertarInicio(int[] arr, int tope, int valor) {
         boolean rta=false;
-        if (tope < arr.length) {
+        if (tope &lt; arr.length) {
             // Corrimiento a la derecha (descendente)
-            for (int i = tope; i > 0; i--) {
+            for (int i = tope; i &gt; 0; i--) {
                 arr[i] = arr[i - 1];
             }
             arr[0] = valor;
@@ -612,20 +654,50 @@
             </section>
 
             <!-- =========================================================================
-                 SLIDE 5: PRÁCTICA GUIADA 1: INSERCIÓN CONDICIONADA (PROBLEMA 7)
+                 SLIDE 5: PRÁCTICA GUIADA 1: INSERCIÓN CONDICIONADA (PROBLEMA 7 - 2 Pasos Verticales)
                  ========================================================================= -->
             <section>
-                <h2 class="slide-title">PRÁCTICA GUIADA 1: <span class="slide-subtitle">Inserción de Múltiplos (Prob. 7)</span></h2>
-                <div class="content-area">
-                    <p style="font-size: 14.5px; color: #475569; margin-bottom: 8px; line-height: 1.4;">
-                        <strong>Problema:</strong> Insertar un elemento con valor <code class="code-badge">X + 1</code> inmediatamente detrás de cada elemento que sea múltiplo de 100 (<code class="code-badge">X % 100 == 0</code>). Retornar la cantidad de elementos insertados. <em>(Versión base: asume capacidad física suficiente).</em>
-                    </p>
+                <!-- 5.A Horizontal: Enunciado sin spoilers -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 1: <span class="slide-subtitle">Inserción de Múltiplos (Prob. 7)</span></h2>
+                    <div class="content-area">
+                        <div style="background: #FFFFFF; border: 2px solid #E2E8F0; border-left: 6px solid var(--cyan-accent); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;">
+                            <span style="display: block; text-align: left; font-size: 12.5px; font-weight: 700; color: var(--utn-blue); text-transform: uppercase; margin-bottom: 4px;">
+                                <i class="fa-solid fa-file-lines" style="color: var(--cyan-accent);"></i> Consigna del Problema
+                            </span>
+                            <p style="font-size: 16px; color: var(--text-main); margin: 0; line-height: 1.45;">
+                                Dado un vector y su tamaño lógico <code class="code-badge">cantActual</code>, insertar un elemento con valor <code class="code-badge">X + 1</code> inmediatamente detrás de cada elemento que sea múltiplo de 100 (<code class="code-badge">X % 100 == 0</code>). Retornar la cantidad de elementos insertados. <em>(Versión base: asume capacidad física suficiente).</em>
+                            </p>
+                        </div>
 
-                    <div style="background: #1E293B; border-radius: 10px; overflow: hidden; border: 1px solid #334155; margin-bottom: 8px;">
-                        <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 10px 16px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 12.5px; line-height: 1.35;">public static int insertarDetrasDeMultiplos(int[] arr, int cantActual) {
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px; padding: 14px 18px;">
+                                <strong style="display: block; color: var(--utn-blue); font-size: 14.5px; margin-bottom: 6px;">Ejemplo Esperado</strong>
+                                <p style="font-size: 13.5px; color: #475569; margin: 0; line-height: 1.5;">
+                                    Entrada (<code class="code-badge">cantActual = 3</code>): <code class="code-badge">[100, 25, 200]</code><br>
+                                    Salida (<code class="code-badge">cantActual = 5</code>): <code class="code-badge">[100, 101, 25, 200, 201]</code> &rarr; Retorna <code class="code-badge">2</code>.
+                                </p>
+                            </div>
+                            <div class="callout-box warning" style="margin: 0; border: 1px solid #FDE68A; border-left: 5px solid #D97706;">
+                                <i class="fa-solid fa-triangle-exclamation" style="color: #D97706;"></i>
+                                <div>
+                                    <strong style="color: #92400E;">Análisis previo antes de codificar</strong>
+                                    <p style="color: #78350F;">¿Qué ocurriría si insertamos <code class="code-badge">X + 1</code> en <code class="code-badge">i + 1</code> y en la siguiente vuelta volvemos a evaluar esa celda? ¿Qué debemos hacer con el índice <code class="code-badge">i</code>?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5.B Vertical: Resolución Paso a Paso -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 1: <span class="slide-subtitle">Resolución Paso a Paso</span></h2>
+                    <div class="content-area">
+                        <div style="background: #1E293B; border-radius: 10px; overflow: hidden; border: 1px solid #334155; margin-bottom: 8px;">
+                            <pre class="code-resolucion"><code class="language-java" data-trim data-noescape data-line-numbers="1-4|5-9|10-13|15">public static int insertarDetrasDeMultiplos(int[] arr, int cantActual) {
     int insertados = 0;
     for (int i = 0; i &lt; cantActual; i++) {
-        if (arr[i] != 0 && arr[i] % 100 == 0) {
+        if (arr[i] != 0 &amp;&amp; arr[i] % 100 == 0) {
             // Abrimos espacio desde cantActual hacia la derecha
             for (int k = cantActual; k &gt; i + 1; k--) {
                 arr[k] = arr[k - 1];
@@ -638,26 +710,27 @@
     }
     return insertados;
 }</code></pre>
-                    </div>
-
-                    <div class="two-column" style="gap: 14px; margin-top: 6px; align-items: stretch;">
-                        <div class="callout-box" style="margin-top: 0; padding: 9px 13px; height: 100%; box-sizing: border-box;">
-                            <i class="fa-solid fa-triangle-exclamation" style="font-size: 17px; margin-top: 2px !important;"></i>
-                            <div>
-                                <strong>¡Ojo con el bucle infinito! (<code class="code-badge">i++</code>)</strong>
-                                <p>Al insertar en <code class="code-badge">i + 1</code>, se debe avanzar <code class="code-badge">i++</code> para saltar el valor nuevo y no volver a evaluarlo.</p>
-                            </div>
                         </div>
 
-                        <div class="callout-box warning" style="margin-top: 0; padding: 9px 13px; border: 1px solid #FDE68A; border-left: 5px solid #D97706; height: 100%; box-sizing: border-box;">
-                            <i class="fa-solid fa-laptop-code" style="color: #D97706; font-size: 17px; margin-top: 2px !important;"></i>
-                            <div>
-                                <strong style="color: #92400E;">Desafío: Control de Límites Físicos</strong>
-                                <p style="color: #78350F;">Modificar la función considerando la validación de no exceder los límites físicos del arreglo (<code class="code-badge">cantActual &lt; arr.length</code>) antes de desplazar.</p>
+                        <div class="two-column" style="gap: 14px; margin-top: 6px; align-items: stretch;">
+                            <div class="callout-box" style="margin-top: 0; padding: 9px 13px; height: 100%; box-sizing: border-box;">
+                                <i class="fa-solid fa-triangle-exclamation" style="font-size: 17px; margin-top: 2px !important;"></i>
+                                <div>
+                                    <strong>¡Ojo con el bucle infinito! (<code class="code-badge">i++</code>)</strong>
+                                    <p>Al insertar en <code class="code-badge">i + 1</code>, se debe avanzar <code class="code-badge">i++</code> para saltar el valor nuevo y no volver a evaluarlo.</p>
+                                </div>
+                            </div>
+
+                            <div class="callout-box warning" style="margin-top: 0; padding: 9px 13px; border: 1px solid #FDE68A; border-left: 5px solid #D97706; height: 100%; box-sizing: border-box;">
+                                <i class="fa-solid fa-laptop-code" style="color: #D97706; font-size: 17px; margin-top: 2px !important;"></i>
+                                <div>
+                                    <strong style="color: #92400E;">Desafío: Control de Límites Físicos</strong>
+                                    <p style="color: #78350F;">Modificar la función considerando la validación de no exceder los límites físicos del arreglo (<code class="code-badge">cantActual &lt; arr.length</code>) antes de desplazar.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </section>
             </section>
 
             <!-- VERTICAL SLIDE: ONECOMPILER INSERCIÓN MÚLTIPLOS (Deshabilitado temporalmente)
@@ -787,7 +860,7 @@
                             </div>
                             <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 12px 16px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 12.5px;">    public static boolean eliminarFinal(int[] arr, int tope) {
         boolean rta = false;
-        if (tope > 0) {
+        if (tope &gt; 0) {
             rta = true;
         }
         return rta;
@@ -805,9 +878,9 @@
                             </div>
                             <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 12px 16px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 12.5px;">    public static boolean eliminarInicio(int[] arr, int tope) {
         boolean rta = false;
-        if (tope > 0) {
+        if (tope &gt; 0) {
             // Corrimiento a la izquierda
-            for (int i = 0; i < tope - 1; i++) {
+            for (int i = 0; i &lt; tope - 1; i++) {
                 arr[i] = arr[i + 1];
             }
             rta = true;
@@ -832,45 +905,75 @@
             </section>
 
             <!-- =========================================================================
-                 SLIDE 8: PRÁCTICA GUIADA 2: ELIMINACIÓN DE REPETIDOS (PROBLEMA 8)
+                 SLIDE 8: PRÁCTICA GUIADA 2: ELIMINACIÓN DE REPETIDOS (PROBLEMA 8 - 2 Pasos Verticales)
                  ========================================================================= -->
             <section>
-                <h2 class="slide-title">PRÁCTICA GUIADA 2: <span class="slide-subtitle">Eliminación In Situ (Prob. 8)</span></h2>
-                <div class="content-area">
-                    <p style="font-size: 15px; color: #475569; margin-bottom: 10px;">
-                        <strong>Problema:</strong> Dado un vector <strong>ordenado</strong>, eliminar todos los elementos repetidos *in situ* (sin crear un arreglo auxiliar) y retornar la cantidad de elementos eliminados.
-                    </p>
+                <!-- 8.A Horizontal: Enunciado sin spoilers -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 2: <span class="slide-subtitle">Eliminación In Situ (Prob. 8)</span></h2>
+                    <div class="content-area">
+                        <div style="background: #FFFFFF; border: 2px solid #E2E8F0; border-left: 6px solid #EF4444; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;">
+                            <span style="display: block; text-align: left; font-size: 12.5px; font-weight: 700; color: #B91C1C; text-transform: uppercase; margin-bottom: 4px;">
+                                <i class="fa-solid fa-scissors" style="color: #EF4444;"></i> Consigna del Problema
+                            </span>
+                            <p style="font-size: 16px; color: var(--text-main); margin: 0; line-height: 1.45;">
+                                Dado un vector <strong>ordenado</strong> y su tamaño lógico <code class="code-badge">tope</code>, eliminar todos los elementos repetidos <em>in situ</em> (sin crear un arreglo auxiliar) y retornar la cantidad de elementos eliminados.
+                            </p>
+                        </div>
 
-                    <div style="background: #1E293B; border-radius: 10px; overflow: hidden; border: 1px solid #334155; margin-bottom: 12px;">
-                        <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 12px 16px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 13px;">    public static int eliminarRepetidos(int[] arr, int tope) {
-        int eliminados = 0;
-        int i = 0;
-
-        while (i < tope - 1) {
-            if (arr[i] == arr[i + 1]) {
-                eliminados++;
-                // Corrimiento hacia la izquierda para compactar
-                for (int k = i + 1; k < tope - 1; k++) {
-                    arr[k] = arr[k + 1];
-                }
-                tope--; // Reducimos el tamaño lógico
-                        // No incrementamos i porque el nuevo arr[i+1] podría ser repetido
-            } else {
-                i++;
-            }
-        }
-        return eliminados;
-    }</code></pre>
-                    </div>
-
-                    <div class="callout-box">
-                        <i class="fa-solid fa-code-compare"></i>
-                        <div>
-                            <strong>¿Por qué usar while en lugar de for?</strong>
-                            <p>Si el arreglo tiene <code class="code-badge">{ 2, 2, 2, 5 }</code> y borramos el segundo <code class="code-badge">2</code>, el tercer <code class="code-badge">2</code> cae en la posición actual. Si avanzáramos ciegamente el índice, ese tercer <code class="code-badge">2</code> quedaría sin evaluar.</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px; padding: 14px 18px;">
+                                <strong style="display: block; color: var(--utn-blue); font-size: 14.5px; margin-bottom: 6px;">Ejemplo Esperado</strong>
+                                <p style="font-size: 13.5px; color: #475569; margin: 0; line-height: 1.5;">
+                                    Entrada (<code class="code-badge">tope = 4</code>): <code class="code-badge">{ 2, 2, 2, 5 }</code><br>
+                                    Salida (<code class="code-badge">tope = 2</code>): <code class="code-badge">{ 2, 5 }</code> &rarr; Retorna <code class="code-badge">2</code>.
+                                </p>
+                            </div>
+                            <div class="callout-box" style="margin: 0;">
+                                <i class="fa-solid fa-code-compare"></i>
+                                <div>
+                                    <strong>¿while o for?</strong>
+                                    <p>Si el arreglo tiene tres <code class="code-badge">2</code> seguidos y borramos el segundo, el tercero cae en la misma posición. ¿Conviene incrementar <code class="code-badge">i</code> siempre?</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
+
+                <!-- 8.B Vertical: Resolución Paso a Paso -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 2: <span class="slide-subtitle">Resolución Paso a Paso</span></h2>
+                    <div class="content-area">
+                        <div style="background: #1E293B; border-radius: 10px; overflow: hidden; border: 1px solid #334155; margin-bottom: 12px;">
+                            <pre class="code-resolucion"><code class="language-java" data-trim data-noescape data-line-numbers="1-5|6-13|14-18">public static int eliminarRepetidos(int[] arr, int tope) {
+    int eliminados = 0;
+    int i = 0;
+
+    while (i &lt; tope - 1) {
+        if (arr[i] == arr[i + 1]) {
+            eliminados++;
+            // Corrimiento hacia la izquierda para compactar
+            for (int k = i + 1; k &lt; tope - 1; k++) {
+                arr[k] = arr[k + 1];
+            }
+            tope--; // Reducimos el tamaño lógico (no incrementamos i)
+        } else {
+            i++;
+        }
+    }
+    return eliminados;
+}</code></pre>
+                        </div>
+
+                        <div class="callout-box" style="margin-top: 0;">
+                            <i class="fa-solid fa-code-compare"></i>
+                            <div>
+                                <strong>¿Por qué usar while en lugar de for?</strong>
+                                <p>Si el arreglo tiene <code class="code-badge">{ 2, 2, 2, 5 }</code> y borramos el segundo <code class="code-badge">2</code>, el tercer <code class="code-badge">2</code> cae en la posición actual. Si avanzáramos ciegamente el índice, ese tercer <code class="code-badge">2</code> quedaría sin evaluar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </section>
 
             <!-- VERTICAL SLIDE: ONECOMPILER ELIMINACIÓN REPETIDOS (Deshabilitado temporalmente)

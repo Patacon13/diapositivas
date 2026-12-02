@@ -270,7 +270,7 @@
         }
 
         /* Tablas */
-        .reveal table {
+        .reveal table:not(.hljs-ln) {
             width: 100%;
             border-collapse: collapse;
             font-size: 16px;
@@ -279,7 +279,7 @@
             border: 1px solid #E2E8F0;
         }
 
-        .reveal th {
+        .reveal table:not(.hljs-ln) th {
             background: var(--utn-blue);
             color: white;
             padding: 10px 14px;
@@ -288,14 +288,56 @@
             font-weight: 600;
         }
 
-        .reveal td {
+        .reveal table:not(.hljs-ln) td {
             padding: 9px 14px;
             border-bottom: 1px solid #E2E8F0;
             color: var(--text-main);
         }
 
-        .reveal tr:nth-child(even) {
+        .reveal table:not(.hljs-ln) tr:nth-child(even) {
             background: var(--bg-neutral);
+        }
+
+        /* Código Anti-Fantasmeo en Resoluciones */
+        .reveal pre.code-resolucion {
+            margin: 0 auto !important;
+            padding: 0 !important;
+            position: relative !important;
+            overflow: hidden !important;
+            max-height: 455px !important;
+        }
+
+        .reveal pre.code-resolucion,
+        .reveal pre.code-resolucion code,
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            font-size: 13.5px !important;
+            line-height: 1.26 !important;
+            padding: 10px 14px !important;
+            background: #272822 !important;
+            box-sizing: border-box !important;
+        }
+
+        .reveal pre.code-resolucion code,
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            max-height: 455px !important;
+            overflow-y: auto !important;
+            overflow-x: auto !important;
+            display: block !important;
+            width: 100% !important;
+        }
+
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            height: 100% !important;
+            margin: 0 !important;
+        }
+
+        .reveal pre.code-resolucion table.hljs-ln td {
+            padding-top: 1px !important;
+            padding-bottom: 1px !important;
+            line-height: 1.26 !important;
         }
     </style>
 </head>
@@ -680,7 +722,7 @@ if (haySol) {
                 <section>
                     <h2 class="slide-title">CALIPEL: <span class="slide-subtitle">Solución con if - else if</span></h2>
                     <div class="content-area">
-                        <pre style="margin: 0 auto; max-width: 960px; font-size: 15px;"><code class="java" data-trim data-noescape>
+                        <pre class="code-resolucion" style="max-width: 960px;"><code class="java" data-trim data-noescape data-line-numbers="1-7|9-11|12-21">
 import java.util.Scanner;
 
 public class CalipelIf {
@@ -813,7 +855,7 @@ switch (expresion) {
                 <section>
                     <h2 class="slide-title">CALIPEL REFACTORIZADO: <span class="slide-subtitle">Solución con switch</span></h2>
                     <div class="content-area">
-                        <pre style="margin: 0 auto; max-width: 960px; font-size: 14.5px;"><code class="java" data-trim data-noescape>
+                        <pre class="code-resolucion" style="max-width: 960px;"><code class="java" data-trim data-noescape data-line-numbers="1-7|9-15|16-22|23-28">
 import java.util.Scanner;
 
 public class CalipelSwitch {

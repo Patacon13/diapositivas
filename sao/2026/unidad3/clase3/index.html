@@ -274,7 +274,7 @@
         }
 
         /* Tablas */
-        .reveal table {
+        .reveal table:not(.hljs-ln) {
             width: 100%;
             border-collapse: collapse;
             font-size: 16px;
@@ -283,7 +283,7 @@
             border: 1px solid #E2E8F0;
         }
 
-        .reveal th {
+        .reveal table:not(.hljs-ln) th {
             background: var(--utn-blue);
             color: white;
             padding: 10px 14px;
@@ -292,14 +292,56 @@
             font-weight: 600;
         }
 
-        .reveal td {
+        .reveal table:not(.hljs-ln) td {
             padding: 9px 14px;
             border-bottom: 1px solid #E2E8F0;
             color: var(--text-main);
         }
 
-        .reveal tr:nth-child(even) {
+        .reveal table:not(.hljs-ln) tr:nth-child(even) {
             background: var(--bg-neutral);
+        }
+
+        /* Código Anti-Fantasmeo en Resoluciones */
+        .reveal pre.code-resolucion {
+            margin: 0 auto !important;
+            padding: 0 !important;
+            position: relative !important;
+            overflow: hidden !important;
+            max-height: 455px !important;
+        }
+
+        .reveal pre.code-resolucion,
+        .reveal pre.code-resolucion code,
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            font-size: 13.5px !important;
+            line-height: 1.26 !important;
+            padding: 10px 14px !important;
+            background: #272822 !important;
+            box-sizing: border-box !important;
+        }
+
+        .reveal pre.code-resolucion code,
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            max-height: 455px !important;
+            overflow-y: auto !important;
+            overflow-x: auto !important;
+            display: block !important;
+            width: 100% !important;
+        }
+
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            height: 100% !important;
+            margin: 0 !important;
+        }
+
+        .reveal pre.code-resolucion table.hljs-ln td {
+            padding-top: 1px !important;
+            padding-bottom: 1px !important;
+            line-height: 1.26 !important;
         }
     </style>
 </head>
@@ -513,23 +555,23 @@
                 <section>
                     <h2 class="slide-title">ALGORITMO: <span class="slide-subtitle">Cálculo de Extremos</span></h2>
                     <div class="content-area">
-                        <pre style="margin: 0 auto; max-width: 960px; font-size: 14px;"><code class="java" data-trim data-noescape>
+                        <pre class="code-resolucion" style="max-width: 960px;"><code class="java" data-trim data-noescape data-line-numbers="1-6|8-11|12-19|21-22">
 public class TemperaturasDia {
 
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
         int temp, min, max;
-        final int HORAS=24;
+        final int HORAS = 24;
 
-        // Recorrido de los elementos siguientes
-        temp=entrada.nextInt();
-        min=temp;
-        max=temp;
-        for (int i = 0; i < HORAS-1; i++) {
-            temp=entrada.nextInt();
-            if (temp < min) {
+        // Lectura del primer elemento para inicializar extremos reales
+        temp = entrada.nextInt();
+        min = temp;
+        max = temp;
+        for (int i = 0; i &lt; HORAS - 1; i++) {
+            temp = entrada.nextInt();
+            if (temp &lt; min) {
                 min = temp;
-            } else if (temp > max) {
+            } else if (temp &gt; max) {
                 max = temp;
             }
         }
@@ -586,16 +628,15 @@ public class TemperaturasDia {
                             </p>
                         </div>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div style="margin-top: 12px;">
                         <div class="concept-card">
                             <h3>Alternativas de Corte</h3>
                             <p>
                                 <strong>Longitud conocida:</strong> el enunciado indica la cantidad de tuplas que se deben ingresar.
                             </p>
                             <p>
-                                <strong>Por centinela:</strong> el enunciado indica que se corta cuando, por ejemplo, la edad es <= 0.
+                                <strong>Por centinela:</strong> el enunciado indica que se corta cuando, por ejemplo, la edad es &le; 0.
                             </p>
-
                         </div>
                     </div>
 

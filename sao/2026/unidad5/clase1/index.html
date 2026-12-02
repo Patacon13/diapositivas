@@ -297,7 +297,7 @@
         }
 
         /* Tabla comparativa */
-        .reveal table {
+        .reveal table:not(.hljs-ln) {
             width: 100%;
             border-collapse: collapse;
             font-size: 14px;
@@ -307,7 +307,7 @@
             margin: 12px 0;
         }
 
-        .reveal table th {
+        .reveal table:not(.hljs-ln) th {
             background: #002B5B;
             color: white;
             padding: 10px 14px;
@@ -317,14 +317,56 @@
             font-size: 13.5px;
         }
 
-        .reveal table td {
+        .reveal table:not(.hljs-ln) td {
             padding: 10px 14px;
             border-bottom: 1px solid #E2E8F0;
             color: var(--text-main);
         }
 
-        .reveal table tr:nth-child(even) {
+        .reveal table:not(.hljs-ln) tr:nth-child(even) {
             background-color: #F8FAFC;
+        }
+
+        /* Código Anti-Fantasmeo en Resoluciones */
+        .reveal pre.code-resolucion {
+            margin: 0 !important;
+            padding: 0 !important;
+            position: relative !important;
+            overflow: hidden !important;
+            max-height: 430px !important;
+        }
+
+        .reveal pre.code-resolucion,
+        .reveal pre.code-resolucion code,
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            font-size: 13px !important;
+            line-height: 1.3 !important;
+            padding: 12px 16px !important;
+            background: #272822 !important;
+            box-sizing: border-box !important;
+        }
+
+        .reveal pre.code-resolucion code,
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            max-height: 430px !important;
+            overflow-y: auto !important;
+            overflow-x: auto !important;
+            display: block !important;
+            width: 100% !important;
+        }
+
+        .reveal pre.code-resolucion .hljs:not(:first-child).fragment {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            height: 100% !important;
+            margin: 0 !important;
+        }
+
+        .reveal pre.code-resolucion table.hljs-ln td {
+            padding-top: 1px !important;
+            padding-bottom: 1px !important;
+            line-height: 1.3 !important;
         }
     </style>
 </head>
@@ -752,24 +794,52 @@ int cantidad = pares.length; // 5 (¡sin paréntesis!)</code></pre>
             </section>
 
             <!-- =========================================================================
-                 SLIDE 8: PRÁCTICA GUIADA 1: BÚSQUEDA DE MAYOR EN UN RANGO
+                 SLIDE 8: PRÁCTICA GUIADA 1: BÚSQUEDA DE MAYOR EN UN RANGO (2 Pasos Verticales)
                  ========================================================================= -->
             <section>
-                <h2 class="slide-title">PRÁCTICA GUIADA 1: <span class="slide-subtitle">Mayor en un Rango</span></h2>
-                <div class="content-area">
-                    <p style="font-size: 15.5px; color: #475569; margin-bottom: 12px;">
-                        <strong>Problema:</strong> Escribir la función <code class="code-badge">int mayor(int[] arreglo, int inf, int sup)</code> que reciba un arreglo y dos índices de cota, retornando el valor más grande dentro del rango acotado <code class="code-badge">[inf, sup]</code>.
-                    </p>
-
-                    <div style="background: #1E293B; border-radius: 10px; overflow: hidden; border: 1px solid #334155; margin-bottom: 14px;">
-                        <div style="background: #0F172A; padding: 8px 14px; font-family: 'Fira Code', monospace; font-size: 12px; color: #94A3B8;">
-                            // Algoritmo con pivote inicial en el extremo inferior
+                <!-- 8.A Horizontal: Enunciado sin spoilers -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 1: <span class="slide-subtitle">Mayor en un Rango</span></h2>
+                    <div class="content-area">
+                        <div style="background: #FFFFFF; border: 2px solid #E2E8F0; border-left: 6px solid var(--cyan-accent); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;">
+                            <span style="display: block; text-align: left; font-size: 12.5px; font-weight: 700; color: var(--utn-blue); text-transform: uppercase; margin-bottom: 4px;">
+                                <i class="fa-solid fa-file-lines" style="color: var(--cyan-accent);"></i> Consigna del Problema
+                            </span>
+                            <p style="font-size: 16.5px; color: var(--text-main); margin: 0; line-height: 1.45;">
+                                Escribir la función <code class="code-badge">int mayor(int[] arreglo, int inf, int sup)</code> que reciba un arreglo y dos índices de cota, retornando el valor más grande dentro del rango acotado <code class="code-badge">[inf, sup]</code>.
+                            </p>
                         </div>
-                        <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 14px 18px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 13.5px;">public static int mayor(int[] arreglo, int inf, int sup) {
-    // Tomamos como candidato inicial al primer elemento del rango
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px; padding: 14px 18px;">
+                                <strong style="display: block; color: var(--utn-blue); font-size: 14.5px; margin-bottom: 6px;">Casos de Prueba</strong>
+                                <p style="font-size: 13.5px; color: #475569; margin: 0; line-height: 1.5;">
+                                    Para <code class="code-badge">A = {10, 12, 2, 0, 4, 35, 24}</code>:<br>
+                                    • <code class="code-badge">mayor(A, 0, 3)</code> &rarr; <code class="code-badge">12</code> (evalúa <code class="code-badge">{10, 12, 2, 0}</code>)<br>
+                                    • <code class="code-badge">mayor(A, 0, 6)</code> &rarr; <code class="code-badge">35</code>
+                                </p>
+                            </div>
+                            <div class="callout-box" style="margin: 0;">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <div>
+                                    <strong>¿Cómo inicializar el máximo?</strong>
+                                    <p>En lugar de asumir <code class="code-badge">max = 0</code> (que falla con números negativos), ¿qué elemento real del rango conviene tomar como candidato inicial?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8.B Vertical: Resolución Paso a Paso -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 1: <span class="slide-subtitle">Resolución Paso a Paso</span></h2>
+                    <div class="content-area">
+                        <div style="background: #1E293B; border-radius: 10px; overflow: hidden; border: 1px solid #334155; margin-bottom: 12px;">
+                            <pre class="code-resolucion"><code class="language-java" data-trim data-noescape data-line-numbers="1-3|5-10|11">public static int mayor(int[] arreglo, int inf, int sup) {
+    // 1. Tomamos como candidato inicial el primer elemento del rango
     int max = arreglo[inf];
-    
-    // Recorremos desde el siguiente casillero hasta el límite superior
+
+    // 2. Recorremos desde el siguiente casillero hasta sup (inclusive)
     for (int i = inf + 1; i &lt;= sup; i++) {
         if (arreglo[i] &gt; max) {
             max = arreglo[i];
@@ -777,109 +847,168 @@ int cantidad = pares.length; // 5 (¡sin paréntesis!)</code></pre>
     }
     return max;
 }</code></pre>
-                    </div>
+                        </div>
 
-                    <div class="callout-box">
-                        <i class="fa-solid fa-code"></i>
-                        <div>
-                            <strong>Ejemplo de ejecución</strong>
-                            <p>Para <code class="code-badge">A = {10, 12, 2, 0, 4, 35, 24}</code>: <br>
-                            • <code class="code-badge">mayor(A, 0, 3)</code> &rarr; Retorna <code class="code-badge">12</code> (evalúa {10, 12, 2, 0}).<br>
-                            • <code class="code-badge">mayor(A, 0, 6)</code> &rarr; Retorna <code class="code-badge">35</code>.</p>
+                        <div class="callout-box" style="margin-top: 0;">
+                            <i class="fa-solid fa-code"></i>
+                            <div>
+                                <strong>Pivote inicial en <code class="code-badge">arreglo[inf]</code></strong>
+                                <p>Al inicializar <code class="code-badge">max = arreglo[inf]</code> y empezar el bucle en <code class="code-badge">inf + 1</code>, el algoritmo funciona incluso si todos los elementos del arreglo son negativos.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
             </section>
 
             <!-- =========================================================================
-                 SLIDE 9: PRÁCTICA GUIADA 2: TODOS IGUALES (CORTE TEMPRANO)
+                 SLIDE 9: PRÁCTICA GUIADA 2: TODOS IGUALES (2 Pasos Verticales)
                  ========================================================================= -->
             <section>
-                <h2 class="slide-title">PRÁCTICA GUIADA 2: <span class="slide-subtitle">Verificar Homogeneidad</span></h2>
-                <div class="content-area">
-                    <p style="font-size: 15.5px; color: #475569; margin-bottom: 12px;">
-                        <strong>Problema:</strong> Escribir el método <code class="code-badge">boolean todosIguales(int[] vector)</code> que determine si todos los elementos de una colección son idénticos entre sí.
-                    </p>
-
-                    <div style="background: #1E293B; border-radius: 10px; overflow: hidden; border: 1px solid #334155; margin-bottom: 14px;">
-                        <div style="background: #0F172A; padding: 8px 14px; font-family: 'Fira Code', monospace; font-size: 12px; color: #94A3B8;">
-                            // Esquema de búsqueda de contraejemplo con bandera booleana
-                        </div>
-                        <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 14px 18px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 13.5px;">    public static boolean todosIguales(int[] vector) {
-        boolean respuesta=false;
-        if (vector == null || vector.length &lt;= 1) {
-            respuesta=true; // Un vector vacío o de 1 elemento es homogéneo
-        } else {         // Comparamos cada elemento contra el primero
-            int primero = vector[0], i = 0;
-            while (i &lt; vector.length &amp;&amp; primero == vector[i]) {
-                i++;
-            }
-            System.out.println("Cortó en el recorrido número: " + i);
-            if (i == vector.length) {
-                respuesta=true;
-            } 
-        }
-        return respuesta;
-    }</code></pre>
-                    </div>
-
-                    <div class="callout-box">
-                        <i class="fa-solid fa-bolt"></i>
-                        <div>
-                            <strong>Eficiencia algorítmica: Mejor Caso vs. Peor Caso</strong>
-                            <p>• <strong>Mejor caso O(1)</strong>: El segundo elemento ya es diferente (ej: <code class="code-badge">[1, 9, 1, 1]</code>), el método retorna en la primera vuelta.<br>
-                            • <strong>Peor caso O(N)</strong>: Todos son iguales o la diferencia está al final; requiere recorrer los <code class="code-badge">N</code> elementos.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================================================
-                 SLIDE 10: PRÁCTICA GUIADA 3: ROTACIÓN DE ELEMENTOS
-                 ========================================================================= -->
-            <section>
-                <h2 class="slide-title">PRÁCTICA GUIADA 3: <span class="slide-subtitle">Rotación de Vectores</span></h2>
-                <div class="content-area">
-                    <p style="font-size: 15.5px; color: #475569; margin-bottom: 12px;">
-                        <strong>Desafío:</strong> Desplazar circularmente los valores sin perder datos:
-                    </p>
-
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 12px;">
-                        <div style="background: white; border: 1px solid #E2E8F0; border-radius: 10px; padding: 14px;">
-                            <h4 style="font-size: 14.5px; color: var(--utn-blue); margin-bottom: 6px;"><i class="fa-solid fa-arrow-left"></i> Rotar a la Izquierda</h4>
-                            <p style="font-size: 12.5px; color: #64748B; margin-bottom: 8px;">
-                                El valor de la posición 0 pasa al último casillero. <br>
-                                <code class="code-badge">[1, 2, 3, 4] &rarr; [2, 3, 4, 1]</code>
+                <!-- 9.A Horizontal: Enunciado sin spoilers -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 2: <span class="slide-subtitle">Verificar Homogeneidad</span></h2>
+                    <div class="content-area">
+                        <div style="background: #FFFFFF; border: 2px solid #E2E8F0; border-left: 6px solid var(--utn-gold); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;">
+                            <span style="display: block; text-align: left; font-size: 12.5px; font-weight: 700; color: #92400E; text-transform: uppercase; margin-bottom: 4px;">
+                                <i class="fa-solid fa-equals" style="color: #D97706;"></i> Consigna del Problema
+                            </span>
+                            <p style="font-size: 16.5px; color: var(--text-main); margin: 0; line-height: 1.45;">
+                                Escribir el método <code class="code-badge">boolean todosIguales(int[] vector)</code> que determine si todos los elementos de una colección son idénticos entre sí.
                             </p>
-                            <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 10px 14px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 11.5px;">int aux = arr[0]; // Salvamos el 1ro
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px; padding: 14px 18px;">
+                                <strong style="display: block; color: var(--utn-blue); font-size: 14.5px; margin-bottom: 6px;">Casos de Ejemplo</strong>
+                                <p style="font-size: 13.5px; color: #475569; margin: 0; line-height: 1.5;">
+                                    • <code class="code-badge">{5, 5, 5, 5}</code> &rarr; <code class="code-badge">true</code><br>
+                                    • <code class="code-badge">{1, 9, 1, 1}</code> &rarr; <code class="code-badge">false</code> (corta en índice 1)<br>
+                                    • <code class="code-badge">{7}</code> o vacío &rarr; <code class="code-badge">true</code>
+                                </p>
+                            </div>
+                            <div class="callout-box" style="margin: 0;">
+                                <i class="fa-solid fa-bolt"></i>
+                                <div>
+                                    <strong>Pregunta de diseño</strong>
+                                    <p>Si el segundo elemento ya es distinto del primero, ¿tiene sentido seguir recorriendo el resto del vector? ¿Qué ciclo conviene usar?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9.B Vertical: Resolución Paso a Paso -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 2: <span class="slide-subtitle">Resolución Paso a Paso</span></h2>
+                    <div class="content-area">
+                        <div style="background: #1E293B; border-radius: 10px; overflow: hidden; border: 1px solid #334155; margin-bottom: 10px;">
+                            <pre class="code-resolucion"><code class="language-java" data-trim data-noescape data-line-numbers="1-4|5-10|11-15">public static boolean todosIguales(int[] vector) {
+    boolean respuesta = false;
+    if (vector == null || vector.length &lt;= 1) {
+        respuesta = true; // Vector vacío o de 1 elemento es homogéneo
+    } else {
+        int primero = vector[0], i = 0;
+        while (i &lt; vector.length &amp;&amp; primero == vector[i]) {
+            i++;
+        }
+        System.out.println("Cortó en el recorrido número: " + i);
+        if (i == vector.length) {
+            respuesta = true;
+        }
+    }
+    return respuesta;
+}</code></pre>
+                        </div>
+
+                        <div class="callout-box" style="margin-top: 0;">
+                            <i class="fa-solid fa-bolt"></i>
+                            <div>
+                                <strong>Eficiencia algorítmica: Mejor Caso vs. Peor Caso</strong>
+                                <p>• <strong>Mejor caso O(1)</strong>: El segundo elemento ya difiere (<code class="code-badge">[1, 9, 1, 1]</code>), el <code class="code-badge">while</code> corta de inmediato.<br>
+                                • <strong>Peor caso O(N)</strong>: Todos son iguales; recorre los <code class="code-badge">N</code> elementos y llega a <code class="code-badge">i == vector.length</code>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 10: PRÁCTICA GUIADA 3: ROTACIÓN DE ELEMENTOS (2 Pasos Verticales)
+                 ========================================================================= -->
+            <section>
+                <!-- 10.A Horizontal: Enunciado sin spoilers -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 3: <span class="slide-subtitle">Rotación de Vectores</span></h2>
+                    <div class="content-area">
+                        <div style="background: #FFFFFF; border: 2px solid #E2E8F0; border-left: 6px solid var(--cyan-accent); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;">
+                            <span style="display: block; text-align: left; font-size: 12.5px; font-weight: 700; color: var(--utn-blue); text-transform: uppercase; margin-bottom: 4px;">
+                                <i class="fa-solid fa-arrows-rotate" style="color: var(--cyan-accent);"></i> Consigna del Desafío
+                            </span>
+                            <p style="font-size: 16px; color: var(--text-main); margin: 0; line-height: 1.45;">
+                                Implementar dos algoritmos para desplazar circularmente los elementos de un arreglo <strong>sin perder ningún dato</strong>: rotación a la izquierda y rotación a la derecha.
+                            </p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 14px;">
+                            <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px; padding: 16px;">
+                                <h4 style="font-size: 15.5px; color: var(--utn-blue); margin-bottom: 6px;"><i class="fa-solid fa-arrow-left"></i> Rotar a la Izquierda</h4>
+                                <p style="font-size: 13.5px; color: #1E40AF; margin: 0;">
+                                    El primer valor pasa al último casillero:<br>
+                                    <code class="code-badge">[1, 2, 3, 4] &rarr; [2, 3, 4, 1]</code>
+                                </p>
+                            </div>
+                            <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 12px; padding: 16px;">
+                                <h4 style="font-size: 15.5px; color: #166534; margin-bottom: 6px;"><i class="fa-solid fa-arrow-right"></i> Rotar a la Derecha</h4>
+                                <p style="font-size: 13.5px; color: #15803D; margin: 0;">
+                                    El último valor pasa a la posición 0:<br>
+                                    <code class="code-badge">[1, 2, 3, 4] &rarr; [4, 1, 2, 3]</code>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="callout-box" style="margin-top: 0;">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <div>
+                                <strong>Pregunta clave</strong>
+                                <p>¿En qué orden debemos recorrer los índices (<code class="code-badge">i++</code> vs. <code class="code-badge">i--</code>) en cada caso para no sobreescribir el vecino antes de copiarlo?</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10.B Vertical: Resolución Paso a Paso -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA 3: <span class="slide-subtitle">Resolución Paso a Paso</span></h2>
+                    <div class="content-area">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 12px;">
+                            <div style="background: white; border: 1px solid #E2E8F0; border-radius: 10px; padding: 14px;">
+                                <h4 style="font-size: 14.5px; color: var(--utn-blue); margin-bottom: 8px;"><i class="fa-solid fa-arrow-left"></i> Rotar a la Izquierda (Ascendente)</h4>
+                                <pre class="code-resolucion"><code class="language-java" data-trim data-noescape data-line-numbers="1|2-4|5">int aux = arr[0]; // Salvamos el 1ro
 for (int i = 0; i &lt; arr.length - 1; i++) {
     arr[i] = arr[i + 1]; // Corremos izq
 }
 arr[arr.length - 1] = aux; // Restauramos</code></pre>
-                        </div>
+                            </div>
 
-                        <div style="background: white; border: 1px solid #E2E8F0; border-radius: 10px; padding: 14px;">
-                            <h4 style="font-size: 14.5px; color: var(--utn-blue); margin-bottom: 6px;"><i class="fa-solid fa-arrow-right"></i> Rotar a la Derecha</h4>
-                            <p style="font-size: 12.5px; color: #64748B; margin-bottom: 8px;">
-                                El último valor pasa a la posición inicial 0. <br>
-                                <code class="code-badge">[1, 2, 3, 4] &rarr; [4, 1, 2, 3]</code>
-                            </p>
-                            <pre style="margin: 0; padding: 0 !important; position: relative !important; overflow: hidden !important;"><code class="language-java" style="padding: 10px 14px !important; display: block; box-sizing: border-box; background: #272822 !important; font-size: 11.5px;">int aux = arr[arr.length - 1]; // Salvamos
+                            <div style="background: white; border: 1px solid #E2E8F0; border-radius: 10px; padding: 14px;">
+                                <h4 style="font-size: 14.5px; color: var(--utn-blue); margin-bottom: 8px;"><i class="fa-solid fa-arrow-right"></i> Rotar a la Derecha (Descendente)</h4>
+                                <pre class="code-resolucion"><code class="language-java" data-trim data-noescape data-line-numbers="1|2-4|5">int aux = arr[arr.length - 1]; // Salvamos
 for (int i = arr.length - 1; i &gt; 0; i--) {
     arr[i] = arr[i - 1]; // Corremos der
 }
 arr[0] = aux; // Restauramos</code></pre>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="callout-box">
-                        <i class="fa-solid fa-lightbulb"></i>
-                        <div>
-                            <strong>La variable auxiliar es imprescindible</strong>
-                            <p>Si intentamos desplazar directamente sin respaldar <code class="code-badge">arr[0]</code> o el último valor, el dato se sobreescribirá y quedará destruido permanentemente.</p>
+                        <div class="callout-box" style="margin-top: 0;">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <div>
+                                <strong>La variable auxiliar es imprescindible</strong>
+                                <p>Si intentamos desplazar directamente sin respaldar <code class="code-badge">arr[0]</code> o el último valor, el dato se sobreescribirá y quedará destruido permanentemente.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
             </section>
 
             <!-- VERTICAL SLIDE: ONECOMPILER ROTAR (Deshabilitado temporalmente)
