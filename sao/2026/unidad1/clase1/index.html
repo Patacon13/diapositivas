@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SAO - Unidad 1 | Clase 1: Algoritmos y Pensamiento Computacional</title>
+
+    <!-- Reveal.js & Plugins CSS -->
+    <link rel="stylesheet" href="../../../../dist/reset.css" />
+    <link rel="stylesheet" href="../../../../dist/reveal.css" />
+    <link rel="stylesheet" href="../../../../dist/theme/white.css" id="theme" />
+    <link rel="stylesheet" href="../../../../dist/plugin/highlight/monokai.css" />
+    <link rel="stylesheet" href="../../../../dist/theme/tuti.css" />
+
+    <!-- Tipografías Oficiales & Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        .slide-title {
+            font-size: 36px !important;
+            font-weight: 800 !important;
+            color: var(--utn-blue) !important;
+            margin-bottom: 18px !important;
+            border-left: 8px solid var(--utn-gold);
+            padding-left: 18px;
+            text-transform: uppercase !important;
+            letter-spacing: -0.5px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .slide-subtitle {
+            color: var(--cyan-accent);
+            font-weight: 700;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            text-align: left;
+        }
+
+        /* Footer Institucional Fijo Global */
+        .branding-footer {
+            position: fixed !important;
+            bottom: 24px !important;
+            left: 35px !important;
+            color: #94A3B8 !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            letter-spacing: 1px !important;
+            z-index: 9999 !important;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        .branding-footer span {
+            color: var(--utn-gold) !important;
+        }
+
+        /* Conceptos 4 pilares */
+        .concepts-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: 100%;
+        }
+
+        .pillar-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-top: 5px solid var(--cyan-accent);
+            border-radius: 14px;
+            padding: 20px 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .pillar-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .pillar-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--utn-blue);
+            margin-bottom: 6px;
+            text-align: left !important;
+        }
+
+        .pillar-card p {
+            font-size: 13.5px;
+            color: var(--text-light);
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        /* Flujo Entrada -> Algoritmo -> Salida */
+        .eas-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 16px;
+            align-items: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .eas-box {
+            border-radius: 14px;
+            padding: 20px 18px;
+            text-align: left;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+        }
+
+        .eas-box h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-align: left !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .eas-box p {
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .eas-arrow {
+            font-size: 26px;
+            color: #94A3B8;
+            text-align: center;
+        }
+
+        /* Cita y Callout */
+        .quote-panel {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-left: 8px solid var(--cyan-accent);
+            border-radius: 14px;
+            padding: 22px 26px;
+            text-align: left;
+        }
+
+        .quote-panel p {
+            font-size: 24px !important;
+            line-height: 1.45 !important;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .quote-panel strong {
+            color: #0284C7;
+        }
+
+        .callout-box {
+            display: flex;
+            align-items: flex-start !important;
+            text-align: left !important;
+            gap: 14px;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 5px solid var(--cyan-accent);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 14px;
+        }
+
+        .callout-box i {
+            color: var(--cyan-accent);
+            font-size: 19px;
+            margin-top: 3px !important;
+            flex-shrink: 0;
+        }
+
+        .callout-box strong {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--utn-blue);
+            font-size: 14.5px;
+        }
+
+        .callout-box p {
+            margin: 0 !important;
+            font-size: 13.5px !important;
+            line-height: 1.4 !important;
+            color: var(--text-main);
+        }
+
+        .callout-box p strong {
+            display: inline !important;
+            color: inherit !important;
+            font-size: inherit !important;
+        }
+
+        /* Badges de cualidad */
+        .quality-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #DC2626;
+            color: #FFFFFF;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.22);
+        }
+
+        .quality-pill.blue {
+            background: #0284C7;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.22);
+        }
+
+        .quality-pill.green {
+            background: #059669;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.22);
+        }
+
+        /* Pasos Cordones / Mate */
+        .steps-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .step-mini-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .step-badge-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--utn-blue);
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .step-mini-card strong {
+            display: block;
+            font-size: 13.5px;
+            color: var(--utn-blue);
+            margin-bottom: 2px;
+        }
+
+        .step-mini-card span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.35;
+        }
+
+        /* Métodos Multiplicación */
+        .methods-grid-3 {
+            display: grid;
+            grid-template-columns: 0.85fr 1.25fr 1fr;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .method-card {
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            position: relative;
+        }
+
+        .method-tag {
+            background: var(--utn-blue);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        /* Entorno de desarrollo */
+        .dev-diagram {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 16px;
+            padding: 18px 22px;
+            display: grid;
+            grid-template-columns: 160px 1fr 160px;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .actor-card {
+            background: #FFFFFF;
+            border: 2px solid #CBD5E1;
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .dev-node {
+            background: #FFFFFF;
+            border: 2px solid var(--utn-blue);
+            border-radius: 10px;
+            padding: 8px 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--utn-blue);
+        }
+
+        .dev-node.accent {
+            background: #EFF6FF;
+            border-color: #0284C7;
+            color: #0369A1;
+        }
+
+        .dev-node.gold {
+            background: #FFFBEB;
+            border-color: #D97706;
+            color: #92400E;
+        }
+
+        .dev-node.green {
+            background: #ECFDF5;
+            border-color: #059669;
+            color: #065F46;
+        }
+
+        .code-badge {
+            font-family: 'Fira Code', monospace;
+            background: #F1F5F9;
+            color: #0284C7;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 600;
+            white-space: nowrap !important;
+            display: inline-block;
+        }
+
+        @media (max-aspect-ratio: 1/1), (max-width: 768px) {
+            .concepts-grid-4,
+            .methods-grid-3,
+            .steps-mini-grid,
+            .dev-diagram {
+                grid-template-columns: 1fr !important;
+                gap: 12px !important;
+            }
+            .eas-grid {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+            .eas-arrow i {
+                transform: rotate(90deg);
+            }
+            .slide-title { font-size: 26px !important; margin-bottom: 14px !important; border-left-width: 6px !important; padding-left: 12px !important; }
+            .reveal p, .reveal li { font-size: 15px !important; }
+            .quote-panel p { font-size: 18px !important; }
+            .branding-footer { bottom: 10px !important; left: 15px !important; font-size: 11px !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- =========================================================================
+                 SLIDE 1: PORTADA CANÓNICA TUTI
+                 ========================================================================= -->
+            <section data-background-color="#F8FAFC">
+                <div class="hero-container">
+                    <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop');"></div>
+                    <div class="hero-text">
+                        <h1 class="hero-title" style="text-align: left; font-size: 44px !important; margin-bottom: 12px !important;">SISTEMA DE AUTOMATIZACIÓN DE OFICINAS</h1>
+                        <h3 style="font-size: 22px; color: var(--cyan-accent); font-weight: 600; margin-bottom: 24px; text-align: left;">Unidad #1 - Introducción a la Programación (Clase 1: Algoritmos y Pensamiento Computacional)</h3>
+
+                        <div class="staff-list">
+                            <h4>Profesores:</h4>
+                            <ul>
+                                <li>Gastón Micheri</li>
+                                <li>Tomás Assenza</li>
+                            </ul>
+                        </div>
+
+                        <div class="staff-list">
+                            <h4>Tutores:</h4>
+                            <ul>
+                                <li>Agustín Ramello</li>
+                                <li>Micaela Assenza</li>
+                                <li>Lijandy Jimenez Armas</li>
+                                <li>Macarena Moya</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 2: CONCEPTOS FUNDAMENTALES
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">INTRODUCCIÓN A LA PROGRAMACIÓN: <span class="slide-subtitle">Conceptos</span></h2>
+                <div class="content-area">
+                    <p style="font-size: 17px; color: var(--text-light); margin-bottom: 18px;">
+                        Todo desarrollo de software parte de cuatro conceptos encadenados que conectan la necesidad humana con la computadora:
+                    </p>
+
+                    <div class="concepts-grid-4">
+                        <div class="pillar-card" style="border-top-color: #EF4444;">
+                            <div class="pillar-icon" style="background: #FEE2E2; color: #DC2626;">
+                                <i class="fa-solid fa-circle-question"></i>
+                            </div>
+                            <h3>1. Problemas</h3>
+                            <p>Situaciones reales o requerimientos que necesitamos resolver mediante procesamiento de información.</p>
+                        </div>
+
+                        <div class="pillar-card" style="border-top-color: var(--cyan-accent);">
+                            <div class="pillar-icon" style="background: #E0F2FE; color: #0284C7;">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <h3>2. Algoritmos</h3>
+                            <p>Secuencia lógica, finita y ordenada de pasos independientes del lenguaje para alcanzar la solución.</p>
+                        </div>
+
+                        <div class="pillar-card" style="border-top-color: #10B981;">
+                            <div class="pillar-icon" style="background: #D1FAE5; color: #059669;">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <h3>3. Programas</h3>
+                            <p>Implementación concreta de uno o más algoritmos en instrucciones ejecutables por la máquina.</p>
+                        </div>
+
+                        <div class="pillar-card" style="border-top-color: var(--utn-gold);">
+                            <div class="pillar-icon" style="background: #FEF3C7; color: #D97706;">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3>4. Lenguajes</h3>
+                            <p>Idiomas formales con sintaxis y semántica estricta (ej: Java) para comunicar algoritmos al equipo.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout-box">
+                        <i class="fa-solid fa-compass"></i>
+                        <div>
+                            <strong>Primero pensar, luego codificar</strong>
+                            <p>Antes de escribir una sola línea de Java, debemos definir con precisión qué resuelve el algoritmo y cuál es su alcance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 3: DISEÑO DE ALGORITMOS (ENTRADA -> ALGORITMO -> SALIDA)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">DISEÑO DE ALGORITMOS: <span class="slide-subtitle">Comprender el Alcance</span></h2>
+                <div class="content-area">
+                    <p style="font-size: 17px; color: var(--text-main); margin-bottom: 10px;">
+                        Para diseñar un algoritmo correcto, primero analizamos el contexto del problema y delimitamos sus fronteras:
+                    </p>
+
+                    <div style="display: flex; gap: 18px; margin-bottom: 18px; flex-wrap: wrap;">
+                        <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 16px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-circle-check" style="color: #0284C7;"></i>
+                            <span style="font-size: 15px; font-weight: 600;">Identificar los datos de entrada indispensables</span>
+                        </div>
+                        <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 16px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-circle-check" style="color: #059669;"></i>
+                            <span style="font-size: 15px; font-weight: 600;">Definir los datos de salida o resultados esperados</span>
+                        </div>
+                    </div>
+
+                    <div class="eas-grid">
+                        <div class="eas-box" style="background: #FEF2F2; border: 2px solid #FECACA;">
+                            <h3 style="color: #B91C1C;"><i class="fa-solid fa-arrow-right-to-bracket"></i> Entrada</h3>
+                            <p style="color: #7F1D1D;">Datos iniciales que recibe el sistema (teclado, archivos o parámetros).</p>
+                        </div>
+                        <div class="eas-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="eas-box" style="background: #F0FDF4; border: 2px solid #BBF7D0;">
+                            <h3 style="color: #166534;"><i class="fa-solid fa-gears"></i> Algoritmo</h3>
+                            <p style="color: #15803D;">Proceso lógico ordenado que transforma las entradas paso a paso.</p>
+                        </div>
+                        <div class="eas-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="eas-box" style="background: #FFFBEB; border: 2px solid #FDE68A;">
+                            <h3 style="color: #92400E;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salida</h3>
+                            <p style="color: #78350F;">Resultados finales emitidos por pantalla o entregados al usuario.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 4: DEFINICIÓN FORMAL DE ALGORITMO
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">DEFINICIÓN: <span class="slide-subtitle">¿Qué es un Algoritmo?</span></h2>
+                <div class="content-area">
+                    <div class="two-column" style="gap: 28px;">
+                        <div>
+                            <div class="quote-panel">
+                                <i class="fa-solid fa-quote-left" style="font-size: 32px; color: var(--cyan-accent); margin-bottom: 10px; display: block;"></i>
+                                <p>
+                                    Conjunto <strong>finito</strong> y <strong>ordenado</strong> de pasos, que ejecutados de manera correcta, permite obtener un resultado o resolver un determinado problema.
+                                </p>
+                            </div>
+
+                            <div class="callout-box">
+                                <i class="fa-solid fa-shoe-prints"></i>
+                                <div>
+                                    <strong>Algoritmos en la vida cotidiana</strong>
+                                    <p>Atarse los cordones, seguir una receta o armar un mueble requieren respetar el orden estricto de las acciones.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 14px; padding: 16px;">
+                            <span style="display: block; text-align: left; font-size: 13px; font-weight: 700; color: var(--utn-blue); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">
+                                <i class="fa-solid fa-list-ol" style="color: var(--cyan-accent);"></i> Ejemplo: Atarse los cordones (6 pasos)
+                            </span>
+                            <div class="steps-mini-grid">
+                                <div class="step-mini-card">
+                                    <div class="step-badge-num">1</div>
+                                    <div><strong>Cruzar extremos</strong><span>Tomar ambos cordones y pasar uno sobre el otro.</span></div>
+                                </div>
+                                <div class="step-mini-card">
+                                    <div class="step-badge-num">2</div>
+                                    <div><strong>Nudo base</strong><span>Pasar un extremo por debajo y ajustar firme.</span></div>
+                                </div>
+                                <div class="step-mini-card">
+                                    <div class="step-badge-num">3</div>
+                                    <div><strong>Primer lazo</strong><span>Formar una oreja doblando uno de los cordones.</span></div>
+                                </div>
+                                <div class="step-mini-card">
+                                    <div class="step-badge-num">4</div>
+                                    <div><strong>Rodear el lazo</strong><span>Envolver la base con el segundo cordón.</span></div>
+                                </div>
+                                <div class="step-mini-card">
+                                    <div class="step-badge-num">5</div>
+                                    <div><strong>Pasar por el ojal</strong><span>Introducir el segundo doblez por el hueco central.</span></div>
+                                </div>
+                                <div class="step-mini-card" style="border-color: #10B981; background: #ECFDF5;">
+                                    <div class="step-badge-num" style="background: #059669;">6</div>
+                                    <div><strong style="color: #065F46;">Ajustar moño</strong><span>Tirar de ambos lazos hasta asegurar el nudo.</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 5: ALGORITMO: MULTIPLICAR 2 NÚMEROS (EFICAZ)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">ALGORITMO: <span class="slide-subtitle">Multiplicar 2 Números (2 &times; 13)</span></h2>
+                <div class="content-area">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                        <p style="font-size: 18px; margin: 0;">
+                            Un mismo problema admite <strong>múltiples algoritmos</strong> válidos para calcular <code class="code-badge">2 &times; 13 = 26</code>:
+                        </p>
+                        <span class="quality-pill"><i class="fa-solid fa-bullseye"></i> EFICAZ</span>
+                    </div>
+
+                    <div class="methods-grid-3">
+                        <!-- Método 1: Tradicional -->
+                        <div class="method-card" style="border-color: #FCA5A5;">
+                            <div>
+                                <span class="method-tag">Método 1 • Tradicional</span>
+                                <div style="font-family: 'Fira Code', monospace; font-size: 26px; font-weight: 700; color: var(--utn-blue); display: inline-block; text-align: right; margin: 18px auto;">
+                                    <div>&nbsp;&nbsp;2</div>
+                                    <div>&times; 13</div>
+                                    <div style="border-top: 3px solid var(--utn-blue); margin: 6px 0;"></div>
+                                    <div style="color: #059669;">&nbsp;26</div>
+                                </div>
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-light); margin: 0; text-align: center;">Producto posicional dígito por dígito.</p>
+                        </div>
+
+                        <!-- Método 2: Sumas sucesivas -->
+                        <div class="method-card" style="border-color: #93C5FD;">
+                            <div>
+                                <span class="method-tag" style="background: #0284C7;">Método 2 • Sumas Sucesivas</span>
+                                <div style="font-family: 'Fira Code', monospace; font-size: 18px; font-weight: 600; color: var(--text-main); background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 14px 10px; margin: 14px 0; line-height: 1.6;">
+                                    2 + 2 + 2 + 2 + 2 + 2 + 2 +<br>
+                                    2 + 2 + 2 + 2 + 2 + 2 = <strong style="color: #059669;">26</strong>
+                                </div>
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-light); margin: 0; text-align: center;">13 repeticiones sumando 2: eficaz pero más lento.</p>
+                        </div>
+
+                        <!-- Método 3: Grilla Lineal (SVG) -->
+                        <div class="method-card" style="border-color: #FCD34D;">
+                            <div>
+                                <span class="method-tag" style="background: #D97706;">Método 3 • Grilla Lineal</span>
+                                <svg viewBox="0 0 260 135" style="width: 100%; max-width: 245px; height: auto; margin: 6px auto 0 auto; display: block;">
+                                    <!-- 2 líneas horizontales (factor 2) -->
+                                    <line x1="20" y1="45" x2="240" y2="45" stroke="#002B5B" stroke-width="2.5" />
+                                    <line x1="20" y1="78" x2="240" y2="78" stroke="#002B5B" stroke-width="2.5" />
+                                    <!-- 1 línea vertical izquierda (decena = 1) -->
+                                    <line x1="65" y1="18" x2="65" y2="105" stroke="#0284C7" stroke-width="2.5" />
+                                    <!-- 3 líneas verticales derecha (unidades = 3) -->
+                                    <line x1="150" y1="18" x2="150" y2="105" stroke="#D97706" stroke-width="2.5" />
+                                    <line x1="180" y1="18" x2="180" y2="105" stroke="#D97706" stroke-width="2.5" />
+                                    <line x1="210" y1="18" x2="210" y2="105" stroke="#D97706" stroke-width="2.5" />
+                                    <!-- Puntos de intersección izquierda (2) -->
+                                    <circle cx="65" cy="45" r="4.5" fill="#EF4444" />
+                                    <circle cx="65" cy="78" r="4.5" fill="#EF4444" />
+                                    <!-- Puntos de intersección derecha (6) -->
+                                    <circle cx="150" cy="45" r="4.5" fill="#059669" />
+                                    <circle cx="180" cy="45" r="4.5" fill="#059669" />
+                                    <circle cx="210" cy="45" r="4.5" fill="#059669" />
+                                    <circle cx="150" cy="78" r="4.5" fill="#059669" />
+                                    <circle cx="180" cy="78" r="4.5" fill="#059669" />
+                                    <circle cx="210" cy="78" r="4.5" fill="#059669" />
+                                    <!-- Etiquetas -->
+                                    <text x="65" y="126" text-anchor="middle" font-family="Fira Code, monospace" font-size="14" font-weight="700" fill="#EF4444">2</text>
+                                    <text x="180" y="126" text-anchor="middle" font-family="Fira Code, monospace" font-size="14" font-weight="700" fill="#059669">6 → 26</text>
+                                </svg>
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-light); margin: 0; text-align: center;">Conteo de cruces por orden decimal.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 6: ALGORITMO: PREPARAR EL MATE (EFICAZ, FINITO, PRECISO)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">ALGORITMO: <span class="slide-subtitle">Preparar el Mate</span></h2>
+                <div class="content-area">
+                    <div class="two-column" style="grid-template-columns: 1.55fr 0.75fr; gap: 28px;">
+                        <div class="steps-mini-grid">
+                            <div class="step-mini-card" style="border-top: 4px solid #10B981;">
+                                <div class="step-badge-num" style="background: #059669;">1</div>
+                                <div>
+                                    <strong>Colocar la yerba</strong>
+                                    <span>Cargar las dos terceras partes de la capacidad total del mate.</span>
+                                </div>
+                            </div>
+
+                            <div class="step-mini-card" style="border-top: 4px solid #0284C7;">
+                                <div class="step-badge-num" style="background: #0284C7;">2</div>
+                                <div>
+                                    <strong>Sacudir inclinado</strong>
+                                    <span>Tapar la boca con la palma, invertir y agitar para acomodar el polvo.</span>
+                                </div>
+                            </div>
+
+                            <div class="step-mini-card" style="border-top: 4px solid #F59E0B;">
+                                <div class="step-badge-num" style="background: #D97706;">3</div>
+                                <div>
+                                    <strong>Primera cebada (40 °C)</strong>
+                                    <span>Verter agua tibia en la zona más baja para humedecer sin quemar.</span>
+                                </div>
+                            </div>
+
+                            <div class="step-mini-card" style="border-top: 4px solid var(--utn-blue);">
+                                <div class="step-badge-num">4</div>
+                                <div>
+                                    <strong>Bombilla y cebar (80 °C)</strong>
+                                    <span>Tapar el pico al insertar la bombilla y luego cebar con agua caliente.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 16px; align-items: stretch;">
+                            <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px; padding: 14px; text-align: left;">
+                                <span class="quality-pill" style="width: 100%; justify-content: center; margin-bottom: 6px;">EFICAZ</span>
+                                <span style="display: block; font-size: 12.5px; color: #7F1D1D;">Logra el resultado esperado (un buen mate).</span>
+                            </div>
+                            <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px; padding: 14px; text-align: left;">
+                                <span class="quality-pill blue" style="width: 100%; justify-content: center; margin-bottom: 6px;">FINITO</span>
+                                <span style="display: block; font-size: 12.5px; color: #1E3A8A;">Tiene una cantidad acotada de pasos y finaliza.</span>
+                            </div>
+                            <div style="background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 12px; padding: 14px; text-align: left;">
+                                <span class="quality-pill green" style="width: 100%; justify-content: center; margin-bottom: 6px;">PRECISO</span>
+                                <span style="display: block; font-size: 12.5px; color: #065F46;">Indica temperaturas, cantidades y orden sin ambigüedad.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 7: ALGORITMO: DIBUJAR UN SOBRE ABIERTO (EFICIENCIA)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">ALGORITMO: <span class="slide-subtitle">Dibujar un Sobre Abierto</span></h2>
+                <div class="content-area">
+                    <div class="two-column" style="grid-template-columns: 0.95fr 1.25fr; gap: 28px;">
+                        <div style="background: #FFFBEB; border: 2px solid #FDE68A; border-radius: 16px; padding: 18px; text-align: center;">
+                            <svg viewBox="0 0 280 220" style="width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto;">
+                                <!-- Aristas del sobre -->
+                                <!-- Triángulo superior E-D-C -->
+                                <line x1="55" y1="85" x2="140" y2="25" stroke="#002B5B" stroke-width="3.5" stroke-linecap="round" />
+                                <line x1="140" y1="25" x2="225" y2="85" stroke="#002B5B" stroke-width="3.5" stroke-linecap="round" />
+                                <!-- Rectángulo E-C-B-A -->
+                                <line x1="55" y1="85" x2="225" y2="85" stroke="#002B5B" stroke-width="3.5" stroke-linecap="round" />
+                                <line x1="225" y1="85" x2="225" y2="185" stroke="#002B5B" stroke-width="3.5" stroke-linecap="round" />
+                                <line x1="225" y1="185" x2="55" y2="185" stroke="#002B5B" stroke-width="3.5" stroke-linecap="round" />
+                                <line x1="55" y1="185" x2="55" y2="85" stroke="#002B5B" stroke-width="3.5" stroke-linecap="round" />
+                                <!-- Diagonales A-C y B-E -->
+                                <line x1="55" y1="185" x2="225" y2="85" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+                                <line x1="225" y1="185" x2="55" y2="85" stroke="#0284C7" stroke-width="3" stroke-linecap="round" />
+
+                                <!-- Vértices -->
+                                <circle cx="55" cy="185" r="14" fill="#DC2626" />
+                                <text x="55" y="190" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">A</text>
+
+                                <circle cx="225" cy="185" r="14" fill="#DC2626" />
+                                <text x="225" y="190" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">B</text>
+
+                                <circle cx="225" cy="85" r="14" fill="#002B5B" />
+                                <text x="225" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">C</text>
+
+                                <circle cx="140" cy="25" r="14" fill="#002B5B" />
+                                <text x="140" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">D</text>
+
+                                <circle cx="55" cy="85" r="14" fill="#002B5B" />
+                                <text x="55" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">E</text>
+                            </svg>
+                            <span style="display: block; font-size: 12.5px; color: #92400E; margin-top: 8px; font-weight: 600;">
+                                Vértices de inicio/fin válidos: A y B (grado impar = 3)
+                            </span>
+                        </div>
+
+                        <div>
+                            <p style="font-size: 19px; font-weight: 600; color: var(--utn-blue); margin-bottom: 12px;">
+                                Desafío: Trazar la figura completa <em>sin levantar el lápiz</em> ni pasar 2 veces por el mismo trazo.
+                            </p>
+
+                            <div style="background: #1E293B; color: #F8FAFC; border-radius: 12px; padding: 14px 18px; font-family: 'Fira Code', monospace; font-size: 15px; line-height: 1.75; margin-bottom: 14px;">
+                                <div style="color: #38BDF8; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">Secuencias válidas (8 aristas):</div>
+                                (A, B, E, C, D, E, A, C, B)<br>
+                                (A, C, B, A, E, D, C, E, B)<br>
+                                (A, B, C, E, D, C, A, E, B)
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <span class="quality-pill"><i class="fa-solid fa-bolt"></i> EFICIENCIA</span>
+                                <span style="font-size: 14px; color: var(--text-light);">Cero trazos repetidos: recorre el grafo en la cantidad mínima exacta de movimientos.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 8: ALGORITMO: DE LA TERMINAL A LA FACULTAD (ABSTRACCIÓN)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">ALGORITMO: <span class="slide-subtitle">De la Terminal a la Facultad</span></h2>
+                <div class="content-area">
+                    <div class="two-column" style="grid-template-columns: 1.35fr 0.85fr; gap: 24px;">
+                        <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 16px; padding: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.04);">
+                            <span style="display: block; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-light); text-transform: uppercase; margin-bottom: 8px;">
+                                <i class="fa-solid fa-route" style="color: #0284C7;"></i> Modelo Abstracto de Rutas (Ciudad de Santa Fe)
+                            </span>
+                            <svg viewBox="0 0 520 255" style="width: 100%; height: auto; display: block;">
+                                <!-- Fondo esquemático -->
+                                <rect x="0" y="0" width="520" height="255" rx="12" fill="#F8FAFC" />
+                                <!-- Laguna Setúbal (derecha) -->
+                                <path d="M 415 0 Q 390 120 435 255 L 520 255 L 520 0 Z" fill="#E0F2FE" />
+                                <text x="468" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0284C7" transform="rotate(-90 468 135)">Laguna Setúbal</text>
+
+                                <!-- Ruta B (15 min - 4.8 km) -->
+                                <path d="M 95 210 L 95 95 L 340 52" fill="none" stroke="#94A3B8" stroke-width="5" stroke-dasharray="6,4" stroke-linecap="round" />
+                                <rect x="48" y="132" width="106" height="26" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+                                <text x="101" y="149" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">15 min • 4.8 km</text>
+
+                                <!-- Ruta C (15 min - 4.9 km) -->
+                                <path d="M 95 210 L 210 210 L 210 75 L 340 52" fill="none" stroke="#94A3B8" stroke-width="5" stroke-dasharray="6,4" stroke-linecap="round" />
+                                <rect x="165" y="132" width="106" height="26" rx="6" fill="#FFFFFF" stroke="#CBD5E1" />
+                                <text x="218" y="149" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">15 min • 4.9 km</text>
+
+                                <!-- Ruta Óptima Costanera / Almte Brown (12 min - 4.9 km) -->
+                                <path d="M 95 210 L 345 210 Q 375 135 340 52" fill="none" stroke="#0284C7" stroke-width="6.5" stroke-linecap="round" />
+                                <rect x="304" y="122" width="114" height="32" rx="8" fill="#0284C7" />
+                                <text x="361" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">12 min • 4.9 km</text>
+
+                                <!-- Origen: Terminal -->
+                                <circle cx="95" cy="210" r="10" fill="#DC2626" stroke="#FFFFFF" stroke-width="3" />
+                                <rect x="14" y="222" width="165" height="24" rx="6" fill="#FEE2E2" />
+                                <text x="96" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#991B1B">Terminal de Ómnibus</text>
+
+                                <!-- Destino: UTN FRSF -->
+                                <circle cx="340" cy="52" r="10" fill="#059669" stroke="#FFFFFF" stroke-width="3" />
+                                <rect x="235" y="14" width="175" height="24" rx="6" fill="#D1FAE5" />
+                                <text x="322" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#065F46">UTN FRSF (Lavaise 610)</text>
+                            </svg>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
+                            <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px; padding: 14px; text-align: left;">
+                                <span class="quality-pill blue" style="margin-bottom: 8px;"><i class="fa-solid fa-layer-group"></i> ABSTRACCIÓN</span>
+                                <p style="font-size: 13.5px; color: #1E3A8A; margin: 0; line-height: 1.4;">
+                                    Omitimos detalles irrelevantes (fachadas, árboles, comercios) y conservamos solo calles, sentidos, distancias y tiempos.
+                                </p>
+                            </div>
+
+                            <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px; padding: 14px; text-align: left;">
+                                <span class="quality-pill" style="margin-bottom: 8px;"><i class="fa-solid fa-gauge-high"></i> EFICIENCIA</span>
+                                <p style="font-size: 13.5px; color: #7F1D1D; margin: 0; line-height: 1.4;">
+                                    Entre varias rutas posibles que llegan al mismo destino, elegimos la de menor tiempo (12 min por Av. Almte. Brown).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 9: PSEUDOCÓDIGO Y DIAGRAMAS DE FLUJO
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">REPRESENTACIÓN: <span class="slide-subtitle">Pseudocódigo y Diagramas de Flujo</span></h2>
+                <div class="content-area">
+                    <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 8px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 14.5px; font-weight: 700; color: var(--utn-blue);">Problema: Calcular las raíces de una ecuación cuadrática</span>
+                        <span style="font-family: 'Fira Code', monospace; font-size: 15px; font-weight: 700; color: #0284C7;">x = (-b ± √(b² - 4ac)) / (2a)</span>
+                    </div>
+
+                    <div class="two-column" style="grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: stretch;">
+                        <!-- Pseudocódigo -->
+                        <div style="background: #1E293B; color: #F8FAFC; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <span style="display: block; text-align: left; font-size: 12px; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-align-left"></i> Pseudocódigo (Falso Lenguaje)
+                                </span>
+                                <ol style="font-family: 'Fira Code', monospace; font-size: 15.5px; color: #F8FAFC; line-height: 1.7; padding-left: 22px; margin: 0;">
+                                    <li style="color: #F8FAFC; font-size: 15.5px;">Obtener valor <span style="color: #38BDF8;">a</span></li>
+                                    <li style="color: #F8FAFC; font-size: 15.5px;">Obtener valor <span style="color: #38BDF8;">b</span></li>
+                                    <li style="color: #F8FAFC; font-size: 15.5px;">Obtener valor <span style="color: #38BDF8;">c</span></li>
+                                    <li style="color: #F8FAFC; font-size: 15.5px;"><span style="color: #4ADE80;">x = (-b ± √(b² - 4ac)) / (2a)</span></li>
+                                    <li style="color: #F8FAFC; font-size: 15.5px;">Imprimir <span style="color: #FCD34D;">x</span></li>
+                                </ol>
+                            </div>
+                            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #334155; font-size: 12.5px; color: #CBD5E1;">
+                                Mezcla lenguaje natural con convenciones algorítmicas sin atarse aún a la sintaxis estricta de Java.
+                            </div>
+                        </div>
+
+                        <!-- Diagrama de Flujo SVG -->
+                        <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 14px; padding: 12px 16px;">
+                            <span style="display: block; text-align: left; font-size: 12px; font-weight: 700; color: var(--utn-blue); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px;">
+                                <i class="fa-solid fa-diagram-next" style="color: var(--cyan-accent);"></i> Diagrama de Flujo (Simbología Estándar)
+                            </span>
+                            <svg viewBox="0 0 430 250" style="width: 100%; height: auto; display: block;">
+                                <defs>
+                                    <marker id="fc-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                        <polygon points="0 0, 8 3, 0 6" fill="#002B5B" />
+                                    </marker>
+                                </defs>
+                                <!-- Columna izquierda del diagrama -->
+                                <!-- Terminal Inicio -->
+                                <rect x="55" y="6" width="90" height="28" rx="14" fill="#D1FAE5" stroke="#059669" stroke-width="2" />
+                                <text x="100" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#065F46">Inicio</text>
+                                <line x1="100" y1="34" x2="100" y2="50" stroke="#002B5B" stroke-width="2" marker-end="url(#fc-arrow)" />
+
+                                <!-- Entrada a -->
+                                <polygon points="42,52 168,52 156,82 30,82" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+                                <text x="99" y="71" text-anchor="middle" font-family="Fira Code, monospace" font-size="11.5" font-weight="600" fill="#0369A1">Leer a</text>
+                                <line x1="100" y1="82" x2="100" y2="98" stroke="#002B5B" stroke-width="2" marker-end="url(#fc-arrow)" />
+
+                                <!-- Entrada b -->
+                                <polygon points="42,100 168,100 156,130 30,130" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+                                <text x="99" y="119" text-anchor="middle" font-family="Fira Code, monospace" font-size="11.5" font-weight="600" fill="#0369A1">Leer b</text>
+                                <line x1="100" y1="130" x2="100" y2="146" stroke="#002B5B" stroke-width="2" marker-end="url(#fc-arrow)" />
+
+                                <!-- Entrada c -->
+                                <polygon points="42,148 168,148 156,178 30,178" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+                                <text x="99" y="167" text-anchor="middle" font-family="Fira Code, monospace" font-size="11.5" font-weight="600" fill="#0369A1">Leer c</text>
+                                <line x1="100" y1="178" x2="100" y2="196" stroke="#002B5B" stroke-width="2" marker-end="url(#fc-arrow)" />
+
+                                <!-- Conector 1 abajo -->
+                                <circle cx="100" cy="212" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+                                <text x="100" y="217" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#92400E">1</text>
+
+                                <!-- Columna derecha del diagrama -->
+                                <!-- Conector 1 arriba -->
+                                <circle cx="315" cy="20" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+                                <text x="315" y="25" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#92400E">1</text>
+                                <line x1="315" y1="34" x2="315" y2="54" stroke="#002B5B" stroke-width="2" marker-end="url(#fc-arrow)" />
+
+                                <!-- Proceso cálculo -->
+                                <rect x="215" y="56" width="200" height="44" rx="6" fill="#FFFFFF" stroke="#002B5B" stroke-width="2" />
+                                <text x="315" y="75" text-anchor="middle" font-family="Fira Code, monospace" font-size="11" font-weight="700" fill="#002B5B">x = (-b ± √(b²-4ac))</text>
+                                <text x="315" y="91" text-anchor="middle" font-family="Fira Code, monospace" font-size="11" font-weight="700" fill="#002B5B">/ (2a)</text>
+                                <line x1="315" y1="100" x2="315" y2="122" stroke="#002B5B" stroke-width="2" marker-end="url(#fc-arrow)" />
+
+                                <!-- Salida Imprimir x -->
+                                <path d="M 250 124 L 380 124 L 380 156 Q 345 148 315 156 Q 285 164 250 156 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+                                <text x="315" y="144" text-anchor="middle" font-family="Fira Code, monospace" font-size="11.5" font-weight="700" fill="#92400E">Imprimir x</text>
+                                <line x1="315" y1="160" x2="315" y2="186" stroke="#002B5B" stroke-width="2" marker-end="url(#fc-arrow)" />
+
+                                <!-- Terminal Fin -->
+                                <rect x="270" y="188" width="90" height="28" rx="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+                                <text x="315" y="207" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#991B1B">Fin</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 10: ENTORNO DE DESARROLLO
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">ENTORNO DE DESARROLLO: <span class="slide-subtitle">Del Código al Usuario</span></h2>
+                <div class="content-area">
+                    <div class="dev-diagram">
+                        <!-- Programador -->
+                        <div class="actor-card" style="border-color: #93C5FD;">
+                            <i class="fa-solid fa-user-tie" style="font-size: 46px; color: #0284C7; margin-bottom: 8px;"></i>
+                            <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: var(--utn-blue);">PROGRAMADOR</div>
+                            <div style="font-size: 11.5px; color: var(--text-light); margin-top: 4px;">Diseña y escribe el algoritmo</div>
+                            <div style="margin-top: 10px; font-size: 12px; font-weight: 700; color: #0284C7;">USA &rarr;</div>
+                        </div>
+
+                        <!-- Flujo Central del Entorno -->
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;">
+                                <div class="dev-node accent">AMBIENTE DE DESARROLLO (IDE)</div>
+                                <div style="font-size: 11.5px; font-weight: 700; color: var(--text-light);">tiene &rarr;</div>
+                                <div class="dev-node green">COMPILADOR / JVM</div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;">
+                                <div style="font-size: 11.5px; font-weight: 700; color: var(--text-light); text-align: center;">&darr; tiene</div>
+                                <div></div>
+                                <div style="font-size: 11.5px; font-weight: 700; color: var(--text-light); text-align: center;">&darr; entiende / crea</div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;">
+                                <div class="dev-node">EDITOR DE CÓDIGO</div>
+                                <div style="font-size: 11.5px; font-weight: 700; color: var(--text-light);">traducido por &rarr;</div>
+                                <div class="dev-node gold">CÓDIGO EJECUTABLE</div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;">
+                                <div class="dev-node" style="border-style: dashed;">CÓDIGO FUENTE (.java)</div>
+                                <div style="font-size: 11.5px; font-weight: 700; color: var(--text-light);">escrito en &rarr;</div>
+                                <div class="dev-node" style="border-style: dashed;">LENGUAJE DE PROGRAMACIÓN</div>
+                            </div>
+                        </div>
+
+                        <!-- Usuario + IDE -->
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <div class="actor-card" style="border-color: #FCA5A5;">
+                                <i class="fa-solid fa-user" style="font-size: 42px; color: #DC2626; margin-bottom: 6px;"></i>
+                                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: var(--utn-blue);">USUARIO</div>
+                                <div style="font-size: 11.5px; color: var(--text-light); margin-top: 4px;">Ejecuta la aplicación instalada</div>
+                            </div>
+
+                            <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 8px 10px; text-align: center;">
+                                <i class="fa-solid fa-cubes" style="color: #10B981; font-size: 18px;"></i>
+                                <div style="font-size: 11.5px; font-weight: 700; color: var(--utn-blue);">Apache NetBeans</div>
+                                <div style="font-size: 10.5px; color: var(--text-light);">IDE oficial de la cátedra</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 11: CIERRE CANÓNICO TUTI
+                 ========================================================================= -->
+            <section data-background-color="#F8FAFC">
+                <div class="hero-container">
+                    <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop');"></div>
+                    <div class="hero-text">
+                        <h1 class="hero-title" style="font-size: 48px !important; text-align: left; margin-bottom: 10px !important;">¿PREGUNTAS?</h1>
+                        <h3 style="font-size: 20px; color: var(--text-main); font-weight: 600; margin-bottom: 15px; text-align: left;">Espacio de consultas y dudas</h3>
+                        <p style="font-size: 16px; color: var(--text-light); text-align: left; margin-bottom: 20px;">¡Muchas gracias por su atención!</p>
+
+                        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                            <a href="../index.html" style="display: inline-flex; align-items: center; gap: 8px; background: var(--utn-blue); color: white; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,43,91,0.2);">
+                                <i class="fa-solid fa-house"></i> Portal Unidad 1
+                            </a>
+                            <a href="../clase2/index.html" style="display: inline-flex; align-items: center; gap: 8px; background: var(--cyan-accent); color: #0F172A; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 4px 12px rgba(56,189,248,0.25);">
+                                Ir a Clase 2 <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="staff-list">
+                            <h4>Profesores:</h4>
+                            <ul>
+                                <li>Gastón Micheri</li>
+                                <li>Tomás Assenza</li>
+                            </ul>
+                        </div>
+
+                        <div class="staff-list">
+                            <h4>Tutores:</h4>
+                            <ul>
+                                <li>Agustín Ramello</li>
+                                <li>Micaela Assenza</li>
+                                <li>Lijandy Jimenez Armas</li>
+                                <li>Macarena Moya</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Branding footer persistente en todas las diapositivas -->
+    <div class="branding-footer">TUTI / UTN <span>SANTA FE</span></div>
+
+    <script src="../../../../dist/reveal.js"></script>
+    <script src="../../../../dist/plugin/highlight.js"></script>
+    <script src="../../../../dist/plugin/notes.js"></script>
+
+    <script>
+        function getCanvasSize() {
+            let isPortrait = window.innerHeight > window.innerWidth;
+            return {
+                width: isPortrait ? 720 : 1280,
+                height: isPortrait ? 1280 : 720
+            };
+        }
+
+        let initialSize = getCanvasSize();
+
+        Reveal.initialize({
+            width: initialSize.width,
+            height: initialSize.height,
+            margin: 0.08,
+            minScale: 0.2,
+            maxScale: 2.0,
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            controls: true,
+            progress: true,
+            center: true,
+            plugins: [ RevealHighlight, RevealNotes ]
+        });
+
+        window.addEventListener('resize', () => {
+            let newSize = getCanvasSize();
+            Reveal.configure({
+                width: newSize.width,
+                height: newSize.height
+            });
+        });
+    </script>
+</body>
+</html>

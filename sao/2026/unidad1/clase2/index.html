@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SAO - Unidad 1 | Clase 2: Lenguajes, Java/JVM, IDE y Primeros Pasos</title>
+
+    <!-- Reveal.js & Plugins CSS -->
+    <link rel="stylesheet" href="../../../../dist/reset.css" />
+    <link rel="stylesheet" href="../../../../dist/reveal.css" />
+    <link rel="stylesheet" href="../../../../dist/theme/white.css" id="theme" />
+    <link rel="stylesheet" href="../../../../dist/plugin/highlight/monokai.css" />
+    <link rel="stylesheet" href="../../../../dist/theme/tuti.css" />
+
+    <!-- Tipografías Oficiales & Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        .slide-title {
+            font-size: 35px !important;
+            font-weight: 800 !important;
+            color: var(--utn-blue) !important;
+            margin-bottom: 18px !important;
+            border-left: 8px solid var(--utn-gold);
+            padding-left: 18px;
+            text-transform: uppercase !important;
+            letter-spacing: -0.5px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .slide-subtitle {
+            color: var(--cyan-accent);
+            font-weight: 700;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            text-align: left;
+        }
+
+        /* Footer Institucional Fijo Global */
+        .branding-footer {
+            position: fixed !important;
+            bottom: 24px !important;
+            left: 35px !important;
+            color: #94A3B8 !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            letter-spacing: 1px !important;
+            z-index: 9999 !important;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        .branding-footer span {
+            color: var(--utn-gold) !important;
+        }
+
+        /* Arquitectura Anti-Fantasmeo en Bloques de Código */
+        .reveal pre {
+            position: relative !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            background: #272822 !important;
+            max-height: 455px !important;
+            margin: 0 auto !important;
+        }
+
+        .reveal pre code,
+        .reveal pre .hljs:not(:first-child).fragment {
+            display: block !important;
+            padding: 12px 16px !important;
+            background: #272822 !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            max-height: 455px !important;
+            overflow-y: auto !important;
+            overflow-x: auto !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 193, 7, 0.45) rgba(15, 23, 42, 0.6);
+        }
+
+        .reveal pre .hljs:not(:first-child).fragment {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            height: 100% !important;
+            margin: 0 !important;
+        }
+
+        .reveal pre table.hljs-ln td {
+            padding-top: 1.5px !important;
+            padding-bottom: 1.5px !important;
+            line-height: 1.35 !important;
+        }
+
+        /* Código inline */
+        .code-badge {
+            font-family: 'Fira Code', monospace;
+            background: #F1F5F9;
+            color: #0284C7;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 600;
+            white-space: nowrap !important;
+            display: inline-block;
+        }
+
+        /* Callout Box Estandarizado */
+        .callout-box {
+            display: flex;
+            align-items: flex-start !important;
+            text-align: left !important;
+            gap: 14px;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 5px solid var(--cyan-accent);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 14px;
+        }
+
+        .callout-box i {
+            color: var(--cyan-accent);
+            font-size: 19px;
+            margin-top: 3px !important;
+            flex-shrink: 0;
+        }
+
+        .callout-box strong {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--utn-blue);
+            font-size: 14.5px;
+        }
+
+        .callout-box p {
+            margin: 0 !important;
+            font-size: 13.5px !important;
+            line-height: 1.4 !important;
+            color: var(--text-main);
+        }
+
+        .callout-box p strong {
+            display: inline !important;
+            color: inherit !important;
+            font-size: inherit !important;
+        }
+
+        /* Etapas de Creación de Programas */
+        .stages-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+        }
+
+        .stage-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .stage-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stage-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--utn-blue);
+            margin-bottom: 4px;
+            text-align: left !important;
+        }
+
+        .stage-card p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Pipeline JVM 5 pasos */
+        .jvm-pipeline {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+            gap: 10px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .jvm-step {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            padding: 18px 12px 14px 12px;
+            text-align: center;
+            position: relative;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .jvm-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .jvm-step h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--utn-blue);
+            margin: 8px 0 6px 0;
+            text-align: center !important;
+        }
+
+        .jvm-step p {
+            font-size: 12.5px;
+            color: var(--text-light);
+            line-height: 1.4;
+            text-align: center;
+            margin: 0;
+        }
+
+        .jvm-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94A3B8;
+            font-size: 20px;
+            padding-top: 14px;
+        }
+
+        /* Diagramas Intérprete / Compilador */
+        .translator-box {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+        }
+
+        .flow-pill {
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            color: #FFFFFF;
+        }
+
+        /* IDE Cards */
+        .ide-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .ide-card {
+            background: #0284C7;
+            color: #FFFFFF;
+            border-radius: 14px;
+            padding: 18px 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.2);
+        }
+
+        .ide-card i {
+            font-size: 28px;
+            color: #FEF08A;
+        }
+
+        .ide-card strong {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            letter-spacing: 0.4px;
+        }
+
+        .ide-card span {
+            font-size: 12px;
+            color: #E0F2FE;
+            line-height: 1.35;
+        }
+
+        /* Práctica Guiada Bomba */
+        .problem-statement-box {
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            border-left: 6px solid var(--cyan-accent);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .digit-cards-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        /* Tablas */
+        .reveal table:not(.hljs-ln) {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #E2E8F0;
+        }
+
+        .reveal table:not(.hljs-ln) th {
+            background: var(--utn-blue);
+            color: #FFFFFF;
+            padding: 10px 14px;
+            font-size: 14.5px;
+        }
+
+        .reveal table:not(.hljs-ln) td {
+            padding: 9px 14px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        @media (max-aspect-ratio: 1/1), (max-width: 768px) {
+            .stages-grid-6,
+            .ide-grid-5,
+            .digit-cards-3 {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+            .jvm-pipeline {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+            }
+            .jvm-arrow i {
+                transform: rotate(90deg);
+            }
+            .slide-title { font-size: 26px !important; margin-bottom: 14px !important; border-left-width: 6px !important; padding-left: 12px !important; }
+            .reveal p, .reveal li { font-size: 15px !important; }
+            .branding-footer { bottom: 10px !important; left: 15px !important; font-size: 11px !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- =========================================================================
+                 SLIDE 1: PORTADA CANÓNICA TUTI
+                 ========================================================================= -->
+            <section data-background-color="#F8FAFC">
+                <div class="hero-container">
+                    <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop');"></div>
+                    <div class="hero-text">
+                        <h1 class="hero-title" style="text-align: left; font-size: 44px !important; margin-bottom: 12px !important;">SISTEMA DE AUTOMATIZACIÓN DE OFICINAS</h1>
+                        <h3 style="font-size: 22px; color: var(--cyan-accent); font-weight: 600; margin-bottom: 24px; text-align: left;">Unidad #1 - Introducción a la Programación (Clase 2: Lenguajes, Java/JVM, IDE y Primeros Pasos)</h3>
+
+                        <div class="staff-list">
+                            <h4>Profesores:</h4>
+                            <ul>
+                                <li>Gastón Micheri</li>
+                                <li>Tomás Assenza</li>
+                            </ul>
+                        </div>
+
+                        <div class="staff-list">
+                            <h4>Tutores:</h4>
+                            <ul>
+                                <li>Agustín Ramello</li>
+                                <li>Micaela Assenza</li>
+                                <li>Lijandy Jimenez Armas</li>
+                                <li>Macarena Moya</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 2: AVISOS Y JUECES EN LÍNEA
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">JUECES EN LÍNEA: <span class="slide-subtitle">Entorno de Práctica y Evaluación</span></h2>
+                <div class="content-area">
+                    <div class="two-column" style="gap: 24px;">
+                        <div style="background: #FFFFFF; border: 2px solid #BFDBFE; border-left: 7px solid var(--utn-blue); border-radius: 14px; padding: 20px;">
+                            <span style="display: block; text-align: left; font-size: 12px; font-weight: 700; color: var(--cyan-accent); text-transform: uppercase; margin-bottom: 6px;">Plataforma Principal</span>
+                            <h3 style="font-size: 24px; color: var(--utn-blue); margin-bottom: 8px; text-align: left !important;">omegaUp</h3>
+                            <p style="font-size: 15px; color: var(--text-light); margin: 0;">
+                                Darse de alta siguiendo el instructivo publicado en el Campus Virtual (SIED). Lo utilizaremos para entrenar ejercicios y rendir las evaluaciones prácticas.
+                            </p>
+                        </div>
+
+                        <div style="background: #FFFFFF; border: 2px solid #E9D5FF; border-left: 7px solid #7C3AED; border-radius: 14px; padding: 20px;">
+                            <span style="display: block; text-align: left; font-size: 12px; font-weight: 700; color: #7C3AED; text-transform: uppercase; margin-bottom: 6px;">Entrenamiento Complementario</span>
+                            <h3 style="font-size: 24px; color: #5B21B6; margin-bottom: 8px; text-align: left !important;">beecrowd</h3>
+                            <p style="font-size: 15px; color: var(--text-light); margin: 0;">
+                                Juez en línea adicional recomendado para investigar y resolver problemas introductorios de lógica y programación en Java.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="callout-box" style="background: #FFFBEB; border-color: #FDE68A; border-left-color: #D97706;">
+                        <i class="fa-solid fa-circle-info" style="color: #D97706;"></i>
+                        <div>
+                            <strong style="color: #92400E;">Régimen de cursado y aprobación</strong>
+                            <p style="color: #78350F;">Las únicas instancias que determinan la regularidad y/o aprobación directa de la asignatura son el <strong>Trabajo Práctico (TP)</strong> y los <strong>Parciales</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 3: ETAPAS EN LA CREACIÓN DE PROGRAMAS
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">CREACIÓN DE PROGRAMAS: <span class="slide-subtitle">6 Etapas del Desarrollo</span></h2>
+                <div class="content-area">
+                    <div class="stages-grid-6">
+                        <div class="stage-card" style="border-top: 4px solid #16A34A;">
+                            <div class="stage-num" style="background: #16A34A;">1</div>
+                            <div>
+                                <h4>Análisis</h4>
+                                <p>Definir requisitos, entradas, salidas y alcance exacto del sistema.</p>
+                            </div>
+                        </div>
+
+                        <div class="stage-card" style="border-top: 4px solid #EF4444;">
+                            <div class="stage-num" style="background: #EF4444;">2</div>
+                            <div>
+                                <h4>Diseño</h4>
+                                <p>Planificar la estructura lógica mediante algoritmos, pseudocódigo y diagramas.</p>
+                            </div>
+                        </div>
+
+                        <div class="stage-card" style="border-top: 4px solid #0284C7;">
+                            <div class="stage-num" style="background: #0284C7;">3</div>
+                            <div>
+                                <h4>Desarrollo</h4>
+                                <p>Codificar el algoritmo en un lenguaje de programación (Java) y compilarlo.</p>
+                            </div>
+                        </div>
+
+                        <div class="stage-card" style="border-top: 4px solid #F59E0B;">
+                            <div class="stage-num" style="background: #F59E0B;">4</div>
+                            <div>
+                                <h4>Pruebas</h4>
+                                <p>Validar el funcionamiento con casos normales, bordes y depuración (debugging).</p>
+                            </div>
+                        </div>
+
+                        <div class="stage-card" style="border-top: 4px solid #D97706;">
+                            <div class="stage-num" style="background: #D97706;">5</div>
+                            <div>
+                                <h4>Implementación</h4>
+                                <p>Instalar, configurar y poner el sistema en producción para los usuarios.</p>
+                            </div>
+                        </div>
+
+                        <div class="stage-card" style="border-top: 4px solid #DB2777;">
+                            <div class="stage-num" style="background: #DB2777;">6</div>
+                            <div>
+                                <h4>Mantenimiento</h4>
+                                <p>Corregir defectos no detectados y evolucionar el software ante nuevos requisitos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 4: LENGUAJES DE PROGRAMACIÓN (DEFINICIÓN)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">LENGUAJES DE PROGRAMACIÓN: <span class="slide-subtitle">Definición</span></h2>
+                <div class="content-area">
+                    <div style="background: #F0FDF4; border: 2px solid #86EFAC; border-radius: 14px; padding: 16px 22px; margin-bottom: 18px;">
+                        <p style="font-size: 19px; color: #14532D; margin: 0; line-height: 1.45;">
+                            Son <strong>lenguajes formales</strong> que se componen de un conjunto acotado de palabras (generalmente en inglés) y reglas <strong>sintácticas</strong> y <strong>semánticas</strong> estrictas.
+                        </p>
+                    </div>
+
+                    <div class="two-column" style="gap: 24px; align-items: stretch;">
+                        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                            <div style="width: 40px; height: 40px; border-radius: 10px; background: #EFF6FF; color: #0284C7; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 10px;">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 style="font-size: 20px; color: var(--utn-blue); margin-bottom: 8px; text-align: left !important;">Codificación</h3>
+                            <p style="font-size: 15px; color: var(--text-light); margin-bottom: 8px;">
+                                Cuando escribimos las acciones de un algoritmo en un lenguaje específico, estamos <strong>codificando</strong>.
+                            </p>
+                            <p style="font-size: 15px; color: var(--text-main); margin: 0;">
+                                Como resultado obtenemos el <strong style="color: #0284C7;">código fuente</strong> de la aplicación.
+                            </p>
+                        </div>
+
+                        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                            <div style="width: 40px; height: 40px; border-radius: 10px; background: #ECFDF5; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 10px;">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h3 style="font-size: 20px; color: var(--utn-blue); margin-bottom: 8px; text-align: left !important;">Compilación / Traducción</h3>
+                            <p style="font-size: 15px; color: var(--text-light); margin: 0;">
+                                Luego de escribir nuestro código fuente, un programa traductor (compilador o intérprete) verifica la sintaxis y convierte las instrucciones en los <strong style="color: #059669;">1 y 0 binarios</strong> que ejecuta el procesador.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 5: CLASIFICACIÓN DE LENGUAJES DE PROGRAMACIÓN
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">LENGUAJES: <span class="slide-subtitle">Clasificación por Nivel</span></h2>
+                <div class="content-area">
+                    <div class="two-column" style="grid-template-columns: 0.75fr 1.25fr; gap: 24px; margin-bottom: 14px;">
+                        <div style="background: #FEF2F2; border: 2px solid #FCA5A5; border-radius: 14px; padding: 20px; text-align: center;">
+                            <i class="fa-solid fa-sitemap" style="font-size: 32px; color: #DC2626; margin-bottom: 8px;"></i>
+                            <h3 style="font-size: 20px; color: #991B1B; margin-bottom: 6px;">Lenguajes de Programación</h3>
+                            <p style="font-size: 13.5px; color: #7F1D1D; text-align: center; margin: 0;">Se clasifican según su cercanía al hardware o al razonamiento humano.</p>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <div style="background: #F3E8FF; border-left: 6px solid #7C3AED; border-radius: 10px; padding: 12px 16px;">
+                                <strong style="color: #5B21B6; font-size: 16px;">1. Lenguaje de Máquina</strong>
+                                <span style="display: block; font-size: 13.5px; color: #4C1D95;">Instrucciones directas en binario (<code class="code-badge">0</code> y <code class="code-badge">1</code>) dependientes de cada CPU.</span>
+                            </div>
+
+                            <div style="background: #FFFBEB; border-left: 6px solid #D97706; border-radius: 10px; padding: 12px 16px;">
+                                <strong style="color: #92400E; font-size: 16px;">2. Lenguaje de Bajo Nivel (Ensamblador)</strong>
+                                <span style="display: block; font-size: 13.5px; color: #78350F;">Usa mnemónicos simbólicos (<code class="code-badge">MOV</code>, <code class="code-badge">ADD</code>) cercanos a la arquitectura.</span>
+                            </div>
+
+                            <div style="background: #E0F2FE; border-left: 6px solid #0284C7; border-radius: 10px; padding: 12px 16px;">
+                                <strong style="color: #0369A1; font-size: 16px;">3. Lenguaje de Alto Nivel</strong>
+                                <span style="display: block; font-size: 13.5px; color: #0C4A6E;">Cercano al humano, portable y expresivo: <strong>Java</strong>, C, C++, Python, Pascal, Cobol.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 19%;">Categoría</th>
+                                <th style="width: 17%;">Abstracción</th>
+                                <th style="width: 16%;">Portabilidad</th>
+                                <th style="width: 24%;">Ejemplo de Instrucción</th>
+                                <th style="width: 24%;">Ejemplos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>De máquina</strong></td>
+                                <td>Nula (0 y 1)</td>
+                                <td>Nula (CPU fija)</td>
+                                <td><code class="code-badge">10110000 01100001</code></td>
+                                <td>Binario nativo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bajo nivel</strong></td>
+                                <td>Muy baja</td>
+                                <td>Baja</td>
+                                <td><code class="code-badge">MOV AX, 1</code></td>
+                                <td>Assembly (ASM)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Alto nivel</strong></td>
+                                <td>Alta</td>
+                                <td>Alta</td>
+                                <td><code class="code-badge">x = x + 2;</code></td>
+                                <td>Java, C, C++, Python</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 6: TRADUCTORES (INTÉRPRETE VS COMPILADOR - FLUJO)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">TRADUCTORES: <span class="slide-subtitle">Intérprete vs. Compilador</span></h2>
+                <div class="content-area">
+                    <div class="two-column" style="gap: 24px; align-items: stretch;">
+                        <!-- Intérprete -->
+                        <div class="translator-box" style="border-top: 5px solid #7C3AED;">
+                            <h3 style="font-size: 19px; color: #5B21B6; margin-bottom: 12px; text-align: left !important;">
+                                <i class="fa-solid fa-play"></i> 1. Intérprete (Línea a Línea)
+                            </h3>
+                            <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 6px; align-items: center; margin-bottom: 12px;">
+                                <div class="flow-pill" style="background: #DC2626;">Programa Fuente</div>
+                                <div style="color: #64748B;">&rarr;</div>
+                                <div class="flow-pill" style="background: #7C3AED;">Intérprete</div>
+                                <div style="color: #64748B;">&rarr;</div>
+                                <div class="flow-pill" style="background: #16A34A;">Ejecución</div>
+                            </div>
+                            <div style="background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--text-main);">
+                                <strong style="color: #0284C7;">Ciclo inmediato:</strong> Traduce y ejecuta una sentencia por vez. Si encuentra un fallo, emite el mensaje de error y el programador edita el fuente.
+                            </div>
+                        </div>
+
+                        <!-- Compilador -->
+                        <div class="translator-box" style="border-top: 5px solid #D97706;">
+                            <h3 style="font-size: 19px; color: #92400E; margin-bottom: 12px; text-align: left !important;">
+                                <i class="fa-solid fa-gears"></i> 2. Compilador (Todo el Programa)
+                            </h3>
+                            <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 6px; align-items: center; margin-bottom: 12px;">
+                                <div class="flow-pill" style="background: #DC2626;">Programa Fuente</div>
+                                <div style="color: #64748B;">&rarr;</div>
+                                <div class="flow-pill" style="background: #7C3AED;">Compilador</div>
+                                <div style="color: #64748B;">&rarr;</div>
+                                <div class="flow-pill" style="background: #D97706;">Código Objeto</div>
+                            </div>
+                            <div style="background: #FFFBEB; border: 1px dashed #FCD34D; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--text-main);">
+                                <strong style="color: #B45309;">Verificación previa:</strong> Analiza todo el código antes de ejecutar. Si hay errores de sintaxis, no genera el archivo objeto hasta corregirlos.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="callout-box">
+                        <i class="fa-solid fa-code-branch"></i>
+                        <div>
+                            <strong>Modelos híbridos (como Java y C#)</strong>
+                            <p>Combinan un compilador intermedio (que valida sintaxis y produce <em>bytecode</em>) con una máquina virtual que interpreta y optimiza ese código en cualquier sistema operativo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 7: COMPARACIÓN FORMAL INTÉRPRETE VS COMPILADOR
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">TRADUCTORES: <span class="slide-subtitle">Cuadro Comparativo</span></h2>
+                <div class="content-area">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">Característica</th>
+                                <th style="width: 39%;">Intérprete</th>
+                                <th style="width: 39%;">Compilador</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Forma de traducción</strong></td>
+                                <td>Traduce y ejecuta línea por línea durante la ejecución.</td>
+                                <td>Traduce todo el programa completo antes de ejecutarlo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Archivo resultante</strong></td>
+                                <td>No genera ejecutable independiente; requiere el intérprete.</td>
+                                <td>Genera código objeto/ejecutable independiente del compilador.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Detección de errores</strong></td>
+                                <td>Los errores aparecen en la línea exacta al llegar a ella.</td>
+                                <td>Los errores de sintaxis se reportan tras analizar todo el código.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ejemplos típicos</strong></td>
+                                <td>Python, JavaScript, PHP, Ruby.</td>
+                                <td>C, C++, Go, Rust, Fortran.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Uso frecuente</strong></td>
+                                <td>Scripting, prototipado rápido y web.</td>
+                                <td>Sistemas operativos, videojuegos y alto rendimiento.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 8: JAVA: LENGUAJE PORTABLE Y SEGURO (JVM)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">JAVA: <span class="slide-subtitle">Lenguaje Portable y Seguro (JVM)</span></h2>
+                <div class="content-area">
+                    <div class="jvm-pipeline">
+                        <div class="jvm-step" style="border-color: #FCA5A5;">
+                            <div class="jvm-badge" style="background: #EF4444;">01</div>
+                            <h4>CÓDIGO FUENTE</h4>
+                            <p>El compilador lee y procesa el archivo <code class="code-badge">.java</code> escrito por el desarrollador.</p>
+                        </div>
+                        <div class="jvm-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                        <div class="jvm-step" style="border-color: #86EFAC;">
+                            <div class="jvm-badge" style="background: #10B981;">02</div>
+                            <h4>COMPILADOR</h4>
+                            <p>Traduce la sintaxis con <code class="code-badge">javac</code>, verifica errores y prepara la conversión.</p>
+                        </div>
+                        <div class="jvm-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                        <div class="jvm-step" style="border-color: #FDE68A;">
+                            <div class="jvm-badge" style="background: #F59E0B;">03</div>
+                            <h4>BYTECODE</h4>
+                            <p>Genera un archivo intermedio <code class="code-badge">.class</code> portable entre distintos sistemas.</p>
+                        </div>
+                        <div class="jvm-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                        <div class="jvm-step" style="border-color: #DDD6FE;">
+                            <div class="jvm-badge" style="background: #8B5CF6;">04</div>
+                            <h4>INTÉRPRETE</h4>
+                            <p>La Máquina Virtual (<strong>JVM</strong>) interpreta el bytecode de forma local y segura.</p>
+                        </div>
+                        <div class="jvm-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                        <div class="jvm-step" style="border-color: #93C5FD;">
+                            <div class="jvm-badge" style="background: #0284C7;">05</div>
+                            <h4>RESULTADO</h4>
+                            <p>La aplicación se ejecuta correctamente y emite la salida por pantalla.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout-box" style="margin-top: 22px;">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <div>
+                            <strong>"Write Once, Run Anywhere" (Escribí una vez, ejecutá en cualquier lugar)</strong>
+                            <p>El mismo archivo <code class="code-badge">.class</code> corre en Windows, Linux o macOS sin recompilar, siempre que exista una JVM instalada.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 9: IDE (ENTORNO DE DESARROLLO INTEGRADO)
+                 ========================================================================= -->
+            <section>
+                <h2 class="slide-title">ENTORNO DE DESARROLLO: <span class="slide-subtitle">IDE (Apache NetBeans)</span></h2>
+                <div class="content-area">
+                    <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 14px; padding: 14px 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+                        <div>
+                            <strong style="font-size: 18px; color: var(--utn-blue);">IDE — Integrated Development Environment</strong>
+                            <p style="font-size: 14.5px; color: var(--text-light); margin: 2px 0 0 0;">
+                                Herramienta integral que reúne en un mismo espacio todo lo que necesita el programador:
+                            </p>
+                        </div>
+                        <span style="background: var(--utn-blue); color: var(--utn-gold); padding: 6px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; white-space: nowrap;">Apache NetBeans</span>
+                    </div>
+
+                    <div class="ide-grid-5">
+                        <div class="ide-card">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <strong>CODIFICAR</strong>
+                            <span>Editor con autocompletado y resaltado sintáctico.</span>
+                        </div>
+                        <div class="ide-card" style="background: #0369A1;">
+                            <i class="fa-solid fa-gears"></i>
+                            <strong>COMPILAR</strong>
+                            <span>Traducción directa y detección inmediata de sintaxis.</span>
+                        </div>
+                        <div class="ide-card" style="background: #002B5B;">
+                            <i class="fa-solid fa-bug-slash"></i>
+                            <strong>DEPURAR</strong>
+                            <span>Ejecución paso a paso, breakpoints e inspección.</span>
+                        </div>
+                        <div class="ide-card" style="background: #0369A1;">
+                            <i class="fa-solid fa-play"></i>
+                            <strong>EJECUTAR</strong>
+                            <span>Lanzamiento y consola interactiva integrada.</span>
+                        </div>
+                        <div class="ide-card">
+                            <i class="fa-solid fa-book"></i>
+                            <strong>DOCUMENTAR</strong>
+                            <span>Comentarios estructurados y Javadoc del proyecto.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 10: PRIMER PROGRAMA EN JAVA (HOLA NETBEANS + SCANNER) + SANDBOX
+                 ========================================================================= -->
+            <section>
+                <!-- 10.A Horizontal: Anatomía del primer programa -->
+                <section>
+                    <h2 class="slide-title">PRIMER PROGRAMA EN JAVA: <span class="slide-subtitle">Entrada con Scanner</span></h2>
+                    <div class="content-area">
+                        <pre style="max-width: 960px;"><code class="language-java" data-trim data-noescape data-line-numbers="1|3-4|5-6|8-11">import java.util.Scanner; // 1. Importar herramienta de lectura
+
+public class PrimerProyecto {
+    public static void main(String[] args) {
+        int nroLegajo;
+        Scanner entrada = new Scanner(System.in); // 2. Vincular teclado
+
+        System.out.println("¿Me dices tu número de legajo?");
+        nroLegajo = entrada.nextInt(); // 3. Capturar entero ingresado
+
+        System.out.println("¡Ingreso de " + nroLegajo + " al NetBeans!");
+    }
+}</code></pre>
+
+                        <div class="callout-box">
+                            <i class="fa-solid fa-keyboard"></i>
+                            <div>
+                                <strong>Anatomía mínima ejecutable (Guía Práctica 1 — Ejercicio 1)</strong>
+                                <p>Toda aplicación de consola parte del método <code class="code-badge">main</code>. Usamos <code class="code-badge">System.out.println</code> para mostrar mensajes y <code class="code-badge">Scanner</code> para leer datos desde el teclado.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10.B Vertical: Compilador Interactivo 1 -->
+                <section id="slide-compiler-1" data-background-color="#0F172A">
+                    <div class="compiler-window">
+                        <div class="header">
+                            <span><i class="fa-solid fa-terminal" style="color: var(--utn-gold);"></i> OneCompiler Java — Primer Proyecto con Scanner (Ingresá tu legajo en STDIN)</span>
+                            <button onclick="sendCodeWithRetries('oc-editor-1', codePrimerProyecto, 'java', 'Main.java')">
+                                <i class="fa-solid fa-arrow-rotate-right"></i> Reiniciar Código
+                            </button>
+                        </div>
+                        <iframe id="oc-editor-1" src="https://onecompiler.com/embed/java?listenToEvents=true&theme=dark&hideLanguageSelection=true&hideTitle=true"></iframe>
+                    </div>
+                </section>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 11: PRÁCTICA GUIADA (3 PASOS VERTICALES): DESACTIVADOR DE BOMBA
+                 ========================================================================= -->
+            <section>
+                <!-- 11.A Horizontal: Enunciado sin spoilers -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA: <span class="slide-subtitle">Desactivador de Bomba (Guía 1)</span></h2>
+                    <div class="content-area">
+                        <div class="problem-statement-box">
+                            <span style="display: block; text-align: left; font-size: 12.5px; font-weight: 700; color: var(--utn-blue); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">
+                                <i class="fa-solid fa-bomb" style="color: #EF4444;"></i> Consigna del Ejercicio Integrador
+                            </span>
+                            <p style="font-size: 16px; color: var(--text-main); margin: 0; line-height: 1.45;">
+                                Recibir un número entero positivo de <strong>3 cifras</strong> (por ejemplo <code class="code-badge">342</code>) e imprimir sus dígitos en <strong>orden inverso</strong> separados por guion medio (<code class="code-badge">2-4-3</code>).
+                            </p>
+                        </div>
+
+                        <div class="digit-cards-3">
+                            <div style="background: #EFF6FF; border: 2px solid #BFDBFE; border-radius: 12px; padding: 12px 14px; text-align: left;">
+                                <span style="display: block; text-align: left; font-size: 12px; font-weight: 700; color: #1E40AF; text-transform: uppercase;">1. Última cifra (Unidades)</span>
+                                <p style="font-size: 13.5px; color: #1D4ED8; margin: 4px 0 0 0;">El resto de dividir por 10 extrae el último dígito: <code class="code-badge">342 % 10 = 2</code>.</p>
+                            </div>
+                            <div style="background: #FFFBEB; border: 2px solid #FDE68A; border-radius: 12px; padding: 12px 14px; text-align: left;">
+                                <span style="display: block; text-align: left; font-size: 12px; font-weight: 700; color: #92400E; text-transform: uppercase;">2. Cifra central (Decenas)</span>
+                                <p style="font-size: 13.5px; color: #B45309; margin: 4px 0 0 0;">Dividiendo entero por 10 quitamos las unidades: <code class="code-badge">(342 / 10) % 10 = 4</code>.</p>
+                            </div>
+                            <div style="background: #F0FDF4; border: 2px solid #BBF7D0; border-radius: 12px; padding: 12px 14px; text-align: left;">
+                                <span style="display: block; text-align: left; font-size: 12px; font-weight: 700; color: #166534; text-transform: uppercase;">3. Primera cifra (Centenas)</span>
+                                <p style="font-size: 13.5px; color: #15803D; margin: 4px 0 0 0;">División entera por 100 aísla el dígito inicial: <code class="code-badge">342 / 100 = 3</code>.</p>
+                            </div>
+                        </div>
+
+                        <div class="callout-box" style="margin-top: 2px;">
+                            <i class="fa-solid fa-lightbulb" style="color: #D97706;"></i>
+                            <div>
+                                <strong>Análisis previo antes de programar</strong>
+                                <p>¿En qué orden debemos concatenar las variables al imprimir para obtener <code class="code-badge">2-4-3</code> a partir de <code class="code-badge">342</code>?</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11.B Vertical: Resolución Paso a Paso -->
+                <section>
+                    <h2 class="slide-title">PRÁCTICA GUIADA: <span class="slide-subtitle">Resolución Paso a Paso</span></h2>
+                    <div class="content-area">
+                        <pre style="max-width: 980px;"><code class="language-java" data-trim data-noescape data-line-numbers="1-3|5-8|10-12">Scanner entrada = new Scanner(System.in);
+System.out.print("Ingrese el código de desactivación de la bomba: ");
+int codigo = entrada.nextInt();
+
+// 1. Aislamos cada cifra con división entera (/) y módulo (%)
+int unidades = codigo % 10;          // 342 % 10  -&gt; 2
+int decenas  = (codigo / 10) % 10;   // 34  % 10  -&gt; 4
+int centenas = codigo / 100;         // 342 / 100 -&gt; 3
+
+// 2. Salida concatenada en orden inverso
+System.out.println("El código de desactivación real es "
+    + unidades + "-" + decenas + "-" + centenas);</code></pre>
+
+                        <div class="callout-box">
+                            <i class="fa-solid fa-divide"></i>
+                            <div>
+                                <strong>División entera vs. operador módulo (%)</strong>
+                                <p>En Java, dividir dos <code class="code-badge">int</code> trunca la parte decimal (<code class="code-badge">342 / 10 == 34</code>). Combinar <code class="code-badge">/</code> y <code class="code-badge">%</code> permite descomponer cualquier entero dígito a dígito.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11.C Vertical: Compilador Interactivo 2 -->
+                <section id="slide-compiler-2" data-background-color="#0F172A">
+                    <div class="compiler-window">
+                        <div class="header">
+                            <span><i class="fa-solid fa-terminal" style="color: var(--utn-gold);"></i> OneCompiler Java — Desactivador de Bomba (Ingresá un número de 3 cifras en STDIN)</span>
+                            <button onclick="sendCodeWithRetries('oc-editor-2', codeBomba, 'java', 'Main.java')">
+                                <i class="fa-solid fa-arrow-rotate-right"></i> Reiniciar Código
+                            </button>
+                        </div>
+                        <iframe id="oc-editor-2" src="https://onecompiler.com/embed/java?listenToEvents=true&theme=dark&hideLanguageSelection=true&hideTitle=true"></iframe>
+                    </div>
+                </section>
+            </section>
+
+            <!-- =========================================================================
+                 SLIDE 12: CIERRE CANÓNICO TUTI
+                 ========================================================================= -->
+            <section data-background-color="#F8FAFC">
+                <div class="hero-container">
+                    <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop');"></div>
+                    <div class="hero-text">
+                        <h1 class="hero-title" style="font-size: 48px !important; text-align: left; margin-bottom: 10px !important;">¿PREGUNTAS?</h1>
+                        <h3 style="font-size: 20px; color: var(--text-main); font-weight: 600; margin-bottom: 15px; text-align: left;">Espacio de consultas y dudas</h3>
+                        <p style="font-size: 16px; color: var(--text-light); text-align: left; margin-bottom: 20px;">¡Muchas gracias por su atención!</p>
+
+                        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                            <a href="../index.html" style="display: inline-flex; align-items: center; gap: 8px; background: var(--utn-blue); color: white; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,43,91,0.2);">
+                                <i class="fa-solid fa-house"></i> Portal Unidad 1
+                            </a>
+                            <a href="../clase1/index.html" style="display: inline-flex; align-items: center; gap: 8px; background: #64748B; color: white; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none;">
+                                <i class="fa-solid fa-arrow-left"></i> Volver a Clase 1
+                            </a>
+                        </div>
+
+                        <div class="staff-list">
+                            <h4>Profesores:</h4>
+                            <ul>
+                                <li>Gastón Micheri</li>
+                                <li>Tomás Assenza</li>
+                            </ul>
+                        </div>
+
+                        <div class="staff-list">
+                            <h4>Tutores:</h4>
+                            <ul>
+                                <li>Agustín Ramello</li>
+                                <li>Micaela Assenza</li>
+                                <li>Lijandy Jimenez Armas</li>
+                                <li>Macarena Moya</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Branding footer persistente en todas las diapositivas -->
+    <div class="branding-footer">TUTI / UTN <span>SANTA FE</span></div>
+
+    <script src="../../../../dist/reveal.js"></script>
+    <script src="../../../../dist/plugin/highlight.js"></script>
+    <script src="../../../../dist/plugin/notes.js"></script>
+
+    <script>
+        const codePrimerProyecto = `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int nroLegajo;
+        Scanner entrada = new Scanner(System.in);
+
+        System.out.println("¿Me dices tu número de legajo?");
+        if (entrada.hasNextInt()) {
+            nroLegajo = entrada.nextInt();
+        } else {
+            nroLegajo = 42100; // Valor de ejemplo si no se ingresó por STDIN
+        }
+
+        System.out.println("¡Ingreso de " + nroLegajo + " al programa Java!");
+    }
+}`;
+
+        const codeBomba = `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        int codigo = entrada.hasNextInt() ? entrada.nextInt() : 342;
+
+        int unidades = codigo % 10;
+        int decenas  = (codigo / 10) % 10;
+        int centenas = codigo / 100;
+
+        System.out.println("Código ingresado: " + codigo);
+        System.out.println("El código de desactivación real es "
+            + unidades + "-" + decenas + "-" + centenas);
+    }
+}`;
+
+        // Aplanamiento sincrónico para móviles / portrait ANTES de Reveal.initialize()
+        const isMobileOrVertical = window.innerWidth < 768 || window.innerHeight > window.innerWidth;
+        if (isMobileOrVertical) {
+            document.querySelectorAll('[id^="slide-compiler-"]').forEach(el => el.remove());
+            const slidesContainer = document.querySelector('.slides');
+            document.querySelectorAll('.slides > section > section').forEach(sec => {
+                const parent = sec.parentNode;
+                slidesContainer.insertBefore(sec, parent);
+            });
+            document.querySelectorAll('.slides > section').forEach(sec => {
+                if (sec.children.length === 0) {
+                    sec.remove();
+                }
+            });
+        }
+
+        function getCanvasSize() {
+            let isPortrait = window.innerHeight > window.innerWidth;
+            return {
+                width: isPortrait ? 720 : 1280,
+                height: isPortrait ? 1280 : 720
+            };
+        }
+
+        let initialSize = getCanvasSize();
+
+        Reveal.initialize({
+            width: initialSize.width,
+            height: initialSize.height,
+            margin: 0.08,
+            minScale: 0.2,
+            maxScale: 2.0,
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            controls: true,
+            progress: true,
+            center: true,
+            plugins: [ RevealHighlight, RevealNotes ]
+        });
+
+        window.addEventListener('resize', () => {
+            let newSize = getCanvasSize();
+            Reveal.configure({
+                width: newSize.width,
+                height: newSize.height
+            });
+        });
+
+        function sendCode(iframeId, code, language = 'java', fileName = 'Main.java') {
+            const iframe = document.getElementById(iframeId);
+            if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage({
+                    eventType: 'populateCode',
+                    language: language,
+                    files: [{ name: fileName, content: code }]
+                }, '*');
+            }
+        }
+
+        function sendCodeWithRetries(iframeId, code, language = 'java', fileName = 'Main.java') {
+            const send = () => sendCode(iframeId, code, language, fileName);
+            send();
+            setTimeout(send, 200);
+            setTimeout(send, 500);
+            setTimeout(send, 1000);
+            setTimeout(send, 2000);
+            setTimeout(send, 3500);
+        }
+
+        Reveal.on('slidechanged', event => {
+            if (event.currentSlide) {
+                if (event.currentSlide.id === 'slide-compiler-1') {
+                    sendCodeWithRetries('oc-editor-1', codePrimerProyecto, 'java', 'Main.java');
+                } else if (event.currentSlide.id === 'slide-compiler-2') {
+                    sendCodeWithRetries('oc-editor-2', codeBomba, 'java', 'Main.java');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
