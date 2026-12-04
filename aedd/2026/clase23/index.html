@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>AEDD - Clase 23: Simulacro de Parcial 4 - UTN FRSF</title>
+
+    <!-- Estilos Base Reveal.js -->
+    <link rel="stylesheet" href="../../../dist/reset.css" />
+    <link rel="stylesheet" href="../../../dist/reveal.css" />
+    <link rel="stylesheet" href="../../../dist/theme/white.css" id="theme" />
+    <link rel="stylesheet" href="../../../dist/plugin/highlight/monokai.css" />
+
+    <!-- Tema AEDD (Extiende utn-core.css) -->
+    <link rel="stylesheet" href="../../../dist/theme/aedd.css" />
+
+    <!-- Tipografías Oficiales e Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --utn-blue: #002B5B;
+            --utn-gold: #FFC107;
+            --bg-neutral: #F8FAFC;
+            --text-main: #1E293B;
+            --text-light: #64748B;
+            --danger-red: #EF4444;
+            --warning-amber: #F59E0B;
+            --success-green: #10B981;
+            --cyan-accent: #38BDF8;
+        }
+
+        .reveal { font-family: 'Inter', sans-serif; background-color: #FFFFFF; }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Poppins', sans-serif; text-transform: none; margin: 0; }
+        .reveal p, .reveal li { font-size: 19px; color: var(--text-main); line-height: 1.45; text-align: left; }
+
+        .slide-title {
+            font-size: 34px !important; font-weight: 700 !important; color: var(--utn-blue) !important;
+            margin-bottom: 14px !important; border-left: 12px solid var(--utn-gold);
+            padding-left: 20px; text-transform: uppercase !important; letter-spacing: -1px;
+            text-align: left; width: 100%;
+        }
+
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; align-items: stretch; }
+
+        .concept-card {
+            background: white; padding: 14px 18px; border-radius: 14px; border: 1px solid #E2E8F0;
+            border-left: 8px solid var(--utn-gold); box-shadow: 0 8px 24px rgba(0,0,0,0.04); text-align: left;
+        }
+        .concept-card h3 {
+            color: var(--utn-blue); font-size: 18px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
+        }
+
+        .tile {
+            background: var(--bg-neutral); padding: 14px 18px; border-radius: 14px;
+            border-bottom: 4px solid transparent; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+        }
+        .tile:hover { transform: translateY(-3px); border-bottom-color: var(--utn-gold); background: #FFF; box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+        .tile h3 { font-size: 17px; color: var(--utn-blue); margin-bottom: 6px; font-weight: 600; }
+        .tile p { font-size: 14.5px; color: var(--text-light); margin: 0; line-height: 1.4; }
+
+        /* Arquitectura Anti-Fantasmeo en Bloques de Codigo */
+        .reveal pre {
+            background: #272822 !important; padding: 0 !important; border-radius: 12px;
+            font-family: 'Fira Code', monospace; font-size: 13px; margin: 0; position: relative !important;
+            border-left: 6px solid var(--utn-gold); box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            width: 100%; box-sizing: border-box;
+            max-height: 465px !important;
+            overflow: hidden !important;
+            font-variant-ligatures: none;
+            font-feature-settings: "liga" 0, "calt" 0;
+        }
+        .reveal pre code,
+        .reveal pre .hljs:not(:first-child).fragment {
+            font-family: 'Fira Code', monospace;
+            font-size: inherit;
+            padding: 14px 18px !important;
+            background: #272822 !important;
+            max-height: 465px !important;
+            overflow-y: auto !important;
+            overflow-x: auto !important;
+            box-sizing: border-box !important;
+            width: 100%;
+            display: block;
+            font-variant-ligatures: none;
+            font-feature-settings: "liga" 0, "calt" 0;
+        }
+
+        .callout-box {
+            background: #EFF6FF; border: 1px solid #BFDBFE; border-left: 6px solid var(--utn-blue);
+            border-radius: 10px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px;
+        }
+        .callout-box i { color: var(--utn-blue); font-size: 18px; margin-top: 2px; }
+        .callout-box p { font-size: 14.5px; margin: 0; color: #1E3A8A; line-height: 1.45; }
+
+        .warning-box {
+            background: #FEF2F2; border: 1px solid #FECACA; border-left: 6px solid var(--danger-red);
+            border-radius: 10px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px;
+        }
+        .warning-box i { color: var(--danger-red); font-size: 18px; margin-top: 2px; }
+        .warning-box p { font-size: 14.5px; margin: 0; color: #991B1B; line-height: 1.45; }
+
+        .meta-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255, 193, 7, 0.16); border: 1px solid rgba(255, 193, 7, 0.45);
+            color: var(--utn-gold); padding: 6px 16px; border-radius: 999px;
+            font-size: 15px; font-weight: 600; margin-bottom: 18px;
+        }
+
+        @media (max-width: 767px), (orientation: portrait) {
+            .two-column { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ============================================================== -->
+            <!-- SLIDE 1: PORTADA INSTITUCIONAL AEDD -->
+            <!-- ============================================================== -->
+            <section data-background-gradient="radial-gradient(circle at 50% 50%, #272822 0%, #111111 100%)">
+                <div style="text-align: center;">
+                    <span class="meta-pill"><i class="fa-solid fa-flag-checkered"></i> ÚLTIMA CLASE — PRÁCTICA INTEGRADORA</span>
+                </div>
+                <h1 style="color: white; font-size: 66px; line-height: 1.05; margin-bottom: 20px;">
+                    Algoritmos y Estructuras de Datos<br>
+                    <span style="color: var(--utn-gold); font-weight: 300; font-size: 48px;">Clase 23: Simulacro de Parcial 4</span>
+                </h1>
+                <p style="color: rgba(255,255,255,0.75); margin-top: 34px; text-align: center; font-size: 21px;">
+                    Docentes de práctica: Tomás Assenza, Facundo Sanchez
+                </p>
+                <p style="color: rgba(255,255,255,0.4); margin-top: 10px; text-align: center; font-size: 16px; letter-spacing: 2px;">
+                    UTN - Facultad Regional Santa Fe (ISI)
+                </p>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SLIDE 2: DINÁMICA DEL SIMULACRO -->
+            <!-- ============================================================== -->
+            <section data-background-color="#FFFFFF">
+                <h2 class="slide-title">Reglas del Simulacro (Parcial 4 Real)</h2>
+                <div class="content-area" style="gap: 16px;">
+                    <div class="two-column">
+                        <div class="tile">
+                            <h3><i class="fa-solid fa-stopwatch" style="color: var(--utn-gold);"></i> Modalidad y Tiempos</h3>
+                            <p>Resolución individual en papel o editor plano durante <strong>55 minutos</strong>, sin compilador ni autocompletado. Luego hacemos puesta en común y prueba en vivo.</p>
+                        </div>
+                        <div class="tile">
+                            <h3><i class="fa-solid fa-file-lines" style="color: var(--cyan-accent);"></i> Examen de Referencia</h3>
+                            <p>Basado en el <strong>Parcial 3 AEDD - ISI - UTN Santa Fe (17/02/2022)</strong>. Evalúa listas enlazadas simples, diseño sin codificar y re-enlazado puro de punteros.</p>
+                        </div>
+                    </div>
+
+                    <div class="two-column">
+                        <div class="concept-card" style="border-left-color: var(--success-green);">
+                            <h3><i class="fa-solid fa-check-double" style="color: var(--success-green);"></i> Qué se evalúa</h3>
+                            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                                <li style="font-size: 15px;">Declaración correcta de nodos y punteros.</li>
+                                <li style="font-size: 15px;">Razonamiento algorítmico <strong>sin codificar</strong>.</li>
+                                <li style="font-size: 15px;">Manipulación de punteros sin pedir memoria nueva.</li>
+                            </ul>
+                        </div>
+                        <div class="concept-card" style="border-left-color: var(--danger-red);">
+                            <h3><i class="fa-solid fa-ban" style="color: var(--danger-red);"></i> Reglas de Cátedra en C++</h3>
+                            <ul style="margin: 6px 0 0 18px; padding: 0;">
+                                <li style="font-size: 15px;">Sin operadores ternarios (<code>?:</code>).</li>
+                                <li style="font-size: 15px;">Sin <code>break</code> ni <code>continue</code> dentro de bucles.</li>
+                                <li style="font-size: 15px;"><strong>Single return:</strong> único <code>return</code> al final de cada función.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SLIDE 3: CONTEXTO GENERAL DEL ENUNCIADO -->
+            <!-- ============================================================== -->
+            <section data-background-color="#F8FAFC">
+                <div class="inciso-header">
+                    <span class="inciso-badge">1</span>
+                    <h2 class="slide-title" style="margin-bottom: 0 !important;">Contexto: Ventas de Vehículos Eléctricos</h2>
+                    <span class="points-badge">Parcial 4</span>
+                </div>
+                <div class="content-area" style="gap: 14px;">
+                    <div class="texto-enunciado">
+                        <p style="font-size: 17.5px; margin-bottom: 10px;">
+                            Una empresa de ventas de vehículos eléctricos, con varias sucursales en la provincia, tiene una <strong>lista enlazada dinámica simple</strong> con la siguiente información almacenada en cada nodo:
+                        </p>
+                        <ul style="margin: 0 0 10px 24px;">
+                            <li style="font-size: 16.5px;"><strong>Código de la sucursal:</strong> valor entero en <code>1..100</code></li>
+                            <li style="font-size: 16.5px;"><strong>Monto total vendido durante el mes:</strong> valor flotante</li>
+                            <li style="font-size: 16.5px;"><strong>Cantidad unidades vendidas:</strong> valor entero en <code>1..10000</code></li>
+                            <li style="font-size: 16.5px;"><strong>Ciudad:</strong> cadena de hasta <code>30</code> caracteres</li>
+                        </ul>
+                        <p style="font-size: 16.5px; margin: 0;">
+                            Esta lista contiene sus nodos <strong>ordenados por monto total vendido de mayor a menor</strong>, e incluye únicamente las sucursales que tuvieron ventas en el mes.
+                        </p>
+                    </div>
+
+                    <div class="callout-box">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <p>
+                            <strong>Lectura atenta:</strong> Antes de codificar, identificá los tipos exactos (<code>float</code> para el monto, <code>char[31]</code> para la ciudad), el orden inicial (mayor a menor) y la ventaja de encapsular los datos en un <code>struct</code> separado del <code>Nodo</code>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SLIDE 4: INCISO A (ENUNCIADO + SOLUCIÓN VERTICAL) -->
+            <!-- ============================================================== -->
+            <section>
+                <!-- 4.A Horizontal: Enunciado Inciso a) -->
+                <section data-background-color="#F8FAFC">
+                    <div class="inciso-header">
+                        <span class="inciso-badge">a</span>
+                        <h2 class="slide-title" style="margin-bottom: 0 !important;">Declaración de Estructuras</h2>
+                        <span class="points-badge">Inciso a</span>
+                    </div>
+                    <div class="content-area" style="gap: 18px;">
+                        <div class="texto-enunciado">
+                            <p style="font-size: 20px; line-height: 1.55;">
+                                Declarar las estructuras de datos necesarias para almacenar una lista con estas características, y una variable <code>Principio</code>, que pueda utilizarse para apuntar al comienzo de la misma.
+                            </p>
+                        </div>
+
+                        <div class="concept-card">
+                            <h3><i class="fa-solid fa-magnifying-glass"></i> Puntos clave a verificar</h3>
+                            <p style="font-size: 15px; margin: 0;">
+                                ¿Cuántos bytes necesita una cadena C de hasta 30 caracteres? ¿Qué tipo corresponde al monto total vendido? ¿En qué valor debe quedar inicializada <code>Principio</code>?
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4.B Vertical: Solución C++ Inciso a) -->
+                <section data-background-color="#FFFFFF">
+                    <div class="inciso-header">
+                        <span class="inciso-badge">a</span>
+                        <h2 class="slide-title" style="margin-bottom: 0 !important;">Solución: Estructuras de Datos</h2>
+                    </div>
+                    <div class="content-area" style="gap: 14px;">
+                        <pre><code class="cpp" data-trim data-noescape data-line-numbers="1-6|8-13|15-16">
+struct Sucursal {
+    int codigo;             // 1..100
+    float montoTotal;       // monto vendido durante el mes
+    int cantUnidades;       // 1..10000
+    char ciudad[31];        // hasta 30 caracteres + '\0'
+};
+
+struct Nodo {
+    Sucursal info;
+    Nodo* sig;
+};
+
+typedef Nodo* ListaSucursales;
+
+// Variable solicitada para apuntar al comienzo
+ListaSucursales Principio = NULL;
+                        </code></pre>
+                        <div class="callout-box">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <p>
+                                Separar <code>Sucursal</code> de <code>Nodo</code> mantiene limpio el enlace (<code>info</code> + <code>sig</code>) y permite modularizar comparaciones entre dos sucursales en funciones auxiliares como <code>vaAntes(const Sucursal&amp; a, const Sucursal&amp; b)</code>.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SLIDE 5: INCISO B (ENUNCIADO + ESTRATEGIAS VERTICAL) -->
+            <!-- ============================================================== -->
+            <section>
+                <!-- 5.A Horizontal: Enunciado Inciso b) -->
+                <section data-background-color="#F8FAFC">
+                    <div class="inciso-header">
+                        <span class="inciso-badge">b</span>
+                        <h2 class="slide-title" style="margin-bottom: 0 !important;">Diseño sin Codificar</h2>
+                        <span class="points-badge">Inciso b</span>
+                    </div>
+                    <div class="content-area" style="gap: 14px;">
+                        <div class="texto-enunciado">
+                            <p style="font-size: 17.5px; margin-bottom: 10px;">
+                                Suponiendo que tenemos la lista ya cargada con información, y la recibimos en la función <code>ItemB()</code>, explique brevemente con sus palabras —<strong>sin codificar</strong>— dos formas diferentes de cumplir con el siguiente requerimiento:
+                            </p>
+                            <p style="font-size: 17.5px; font-weight: 600; color: var(--utn-blue); margin: 0;">
+                                Modificar el contenido de la lista recibida en la función, para que la misma quede ordenada por monto total vendido de menor a mayor (si existen dos o más nodos con el mismo monto total vendido, los mismos deben aparecer ordenados según su código de sucursal —también de menor a mayor—).
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5.B Vertical: Dos Estrategias sin codificar -->
+                <section data-background-color="#FFFFFF">
+                    <div class="inciso-header">
+                        <span class="inciso-badge">b</span>
+                        <h2 class="slide-title" style="margin-bottom: 0 !important;">Dos Estrategias Diferentes (Sin Código)</h2>
+                    </div>
+                    <div class="content-area" style="gap: 16px;">
+                        <div class="two-column">
+                            <div class="concept-card" style="border-left-color: var(--utn-blue);">
+                                <h3><i class="fa-solid fa-shuffle" style="color: var(--utn-blue);"></i> Forma 1: Desenganchar y Reubicar (In-Place)</h3>
+                                <ol style="margin: 8px 0 0 18px; padding: 0;">
+                                    <li style="font-size: 14.5px; margin-bottom: 6px;">Recorrer la lista original tomando un nodo por vez y desenganchándolo del resto, sin pedir memoria nueva.</li>
+                                    <li style="font-size: 14.5px; margin-bottom: 6px;">Reinsertarlo sobre la cabecera reconstruida en orden ascendente por <code>montoTotal</code> y, ante igualdad, por <code>codigo</code> ascendente.</li>
+                                    <li style="font-size: 14.5px;">Como la lista venía de mayor a menor, casi cada nodo entra directo en la cabecera (O(1)), avanzando solo en los empates.</li>
+                                </ol>
+                            </div>
+
+                            <div class="concept-card" style="border-left-color: var(--utn-gold);">
+                                <h3><i class="fa-solid fa-layer-group" style="color: var(--warning-amber);"></i> Forma 2: Pila Auxiliar (LIFO) + Desempate</h3>
+                                <ol style="margin: 8px 0 0 18px; padding: 0;">
+                                    <li style="font-size: 14.5px; margin-bottom: 6px;">Recorrer la lista recibida (ordenada de mayor a menor monto) e ir apilando cada sucursal en una <strong>Pila</strong> auxiliar.</li>
+                                    <li style="font-size: 14.5px; margin-bottom: 6px;">Al desapilar, los elementos salen invertidos: ordenados por monto de <strong>menor a mayor</strong>.</li>
+                                    <li style="font-size: 14.5px;">Reconstruir la lista con los nodos desapilados, ajustando los subgrupos con igual monto para que queden por <code>codigo</code> ascendente.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="callout-box">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <p>
+                                <strong>Conexión con el inciso c):</strong> Las restricciones de <code>c)</code> prohíben usar pilas, vectores, listas auxiliares o algoritmos de ordenamiento sobre listas. Por eso en el código debemos implementar la <strong>Forma 1</strong> usando únicamente punteros sobre los nodos recibidos.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SLIDE 6: INCISO C (ENUNCIADO + AUXILIARES + ITEMB + SANDBOX) -->
+            <!-- ============================================================== -->
+            <section>
+                <!-- 6.A Horizontal: Enunciado Inciso c) -->
+                <section data-background-color="#F8FAFC">
+                    <div class="inciso-header">
+                        <span class="inciso-badge">c</span>
+                        <h2 class="slide-title" style="margin-bottom: 0 !important;">Codificación con Restricciones</h2>
+                        <span class="points-badge">Inciso c</span>
+                    </div>
+                    <div class="content-area" style="gap: 14px;">
+                        <div class="texto-enunciado">
+                            <p style="font-size: 17px; margin-bottom: 8px;">
+                                Codificar la función <code>ItemB()</code> respetando las siguientes restricciones:
+                            </p>
+                            <ul style="margin: 0 0 0 22px;">
+                                <li style="font-size: 16px; margin-bottom: 4px;">La lista recibida como parámetro <strong>se debe modificar</strong> para cumplir con el requerimiento del ítem b).</li>
+                                <li style="font-size: 16px; margin-bottom: 4px;"><strong>Sin agregar ni quitar nodos</strong> (nunca solicitar memoria para nodos nuevos).</li>
+                                <li style="font-size: 16px; margin-bottom: 4px;"><strong>No se pueden utilizar listas auxiliares.</strong></li>
+                                <li style="font-size: 16px; margin-bottom: 4px;"><strong>No se pueden utilizar algoritmos de ordenamiento</strong> sobre listas.</li>
+                                <li style="font-size: 16px;"><strong>No se pueden utilizar otras estructuras de datos</strong> (vectores, pilas, etc.). Sólo la lista recibida y punteros sobre la misma.</li>
+                            </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <p>
+                                <strong>Cuidado con los empates:</strong> No alcanza con invertir los punteros de la lista (<em>reverse</em> puro). Si dos sucursales empatan en <code>montoTotal</code>, un <em>reverse</em> simple no garantiza que queden ordenadas por <code>codigo</code> ascendente.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6.B Vertical 1: Funciones Auxiliares -->
+                <section data-background-color="#FFFFFF">
+                    <div class="inciso-header">
+                        <span class="inciso-badge">c</span>
+                        <h2 class="slide-title" style="margin-bottom: 0 !important;">Solución (1/2): Comparación y Reubicación</h2>
+                    </div>
+                    <div class="content-area">
+                        <pre style="font-size: 12.5px;"><code class="cpp" data-trim data-noescape data-line-numbers="1-9|11-25">
+bool vaAntes(const Sucursal&amp; a, const Sucursal&amp; b) {
+    bool resultado = false;
+    if (a.montoTotal &lt; b.montoTotal) {
+        resultado = true;
+    } else if (a.montoTotal == b.montoTotal &amp;&amp; a.codigo &lt; b.codigo) {
+        resultado = true;
+    }
+    return resultado;
+}
+
+void reubicarOrdenado(ListaSucursales&amp; lista, Nodo* nodo) {
+    if (lista == NULL || vaAntes(nodo-&gt;info, lista-&gt;info)) {
+        nodo-&gt;sig = lista;
+        lista = nodo;
+    } else {
+        Nodo* actual = lista;
+        while (actual-&gt;sig != NULL &amp;&amp;
+               !vaAntes(nodo-&gt;info, actual-&gt;sig-&gt;info)) {
+            actual = actual-&gt;sig;
+        }
+        nodo-&gt;sig = actual-&gt;sig;
+        actual-&gt;sig = nodo;
+    }
+}
+                        </code></pre>
+                    </div>
+                </section>
+
+                <!-- 6.C Vertical 2: ItemB() Modularizada -->
+                <section data-background-color="#FFFFFF">
+                    <div class="inciso-header">
+                        <span class="inciso-badge">c</span>
+                        <h2 class="slide-title" style="margin-bottom: 0 !important;">Solución (2/2): <code>ItemB()</code> In-Place</h2>
+                    </div>
+                    <div class="content-area" style="gap: 14px;">
+                        <pre style="font-size: 13px;"><code class="cpp" data-trim data-noescape data-line-numbers="1-3|5-10">
+void ItemB(ListaSucursales&amp; Principio) {
+    Nodo* resto = Principio;
+    Principio = NULL;
+
+    while (resto != NULL) {
+        Nodo* mover = resto;
+        resto = resto-&gt;sig;
+        mover-&gt;sig = NULL;
+        reubicarOrdenado(Principio, mover);
+    }
+}
+                        </code></pre>
+
+                        <div class="callout-box">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <p>
+                                <strong>Cumplimiento 100% de restricciones:</strong> No hay ningún <code>new</code> ni <code>delete</code>, ni vectores ni listas auxiliares. Sólo punteros (<code>resto</code>, <code>mover</code>, <code>actual</code>) re-enlazando los mismos nodos sobre <code>Principio</code>.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6.D Vertical 3: Sandbox Interactivo OneCompiler -->
+                <section id="slide-compiler-1">
+                    <h2 class="slide-title" style="font-size: 26px !important; margin-bottom: 10px !important;">Prueba en Vivo: OneCompiler C++</h2>
+                    <div class="compiler-window">
+                        <div class="header">
+                            <span><i class="fa-solid fa-code"></i> OneCompiler - Simulacro Parcial 4 (Lee STDIN)</span>
+                            <button onclick="sendCodeWithRetries('oc-editor-1', cppCodeSimulacro, 'cpp', 'main.cpp')">Restaurar Código</button>
+                        </div>
+                        <iframe id="oc-editor-1" src="https://onecompiler.com/embed/cpp?listenToEvents=true&theme=dark&hideLanguageSelection=true&hideTitle=true"></iframe>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SLIDE 7: CHECKLIST ANTI-DESAPROBADO -->
+            <!-- ============================================================== -->
+            <section data-background-color="#FFFFFF">
+                <h2 class="slide-title">Checklist: Trampas Clásicas de Parcial 4</h2>
+                <div class="content-area" style="gap: 14px;">
+                    <div class="two-column">
+                        <div class="tile">
+                            <h3><i class="fa-solid fa-memory" style="color: var(--danger-red);"></i> 1. Usar <code>new</code> o <code>delete</code> en <code>ItemB</code></h3>
+                            <p>El enunciado prohíbe agregar o quitar nodos. Nunca pidas memoria nueva ni liberes nodos: sólo re-enlazá sus punteros <code>-&gt;sig</code>.</p>
+                        </div>
+                        <div class="tile">
+                            <h3><i class="fa-solid fa-retweet" style="color: var(--warning-amber);"></i> 2. Hacer un <em>reverse</em> puro</h3>
+                            <p>Invertir la lista sin chequear desempates deja mal ordenadas las sucursales que comparten el mismo <code>montoTotal</code>.</p>
+                        </div>
+                    </div>
+                    <div class="two-column">
+                        <div class="tile">
+                            <h3><i class="fa-solid fa-link-slash" style="color: var(--utn-blue);"></i> 3. No cortar <code>mover-&gt;sig = NULL</code></h3>
+                            <p>Antes de reubicar un nodo, guardá <code>resto = resto-&gt;sig;</code> y desconectá <code>mover-&gt;sig = NULL;</code> para evitar ciclos infinitos.</p>
+                        </div>
+                        <div class="tile">
+                            <h3><i class="fa-solid fa-ampersand" style="color: var(--success-green);"></i> 4. Olvidar el <code>&amp;</code> en <code>Principio</code></h3>
+                            <p>Si pasás <code>ListaSucursales Principio</code> por valor en lugar de referencia (<code>&amp;</code>), la nueva cabecera no se refleja fuera de <code>ItemB()</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================== -->
+            <!-- SLIDE 8: CIERRE INSTITUCIONAL -->
+            <!-- ============================================================== -->
+            <section data-background-gradient="radial-gradient(circle at 50% 50%, #272822 0%, #111111 100%)">
+                <div class="section-title-layout">
+                    <h2>¿DUDAS O CONSULTAS?</h2>
+                    <p>¡Muchos éxitos en el Parcial 4 y en el cierre de AEDD!</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Footer Institucional Único -->
+    <div class="branding-footer">AEDD / UTN <span>SANTA FE</span></div>
+
+    <script src="../../../dist/reveal.js"></script>
+    <script src="../../../dist/plugin/notes.js"></script>
+    <script src="../../../dist/plugin/highlight.js"></script>
+
+    <script>
+        const cppCodeSimulacro = `#include <iostream>
+#include <cstring>
+using namespace std;
+
+struct Sucursal {
+    int codigo;             // 1..100
+    float montoTotal;       // monto vendido durante el mes
+    int cantUnidades;       // 1..10000
+    char ciudad[31];        // hasta 30 caracteres + '\\0'
+};
+
+struct Nodo {
+    Sucursal info;
+    Nodo* sig;
+};
+
+typedef Nodo* ListaSucursales;
+
+bool vaAntes(const Sucursal& a, const Sucursal& b) {
+    bool resultado = false;
+    if (a.montoTotal < b.montoTotal) {
+        resultado = true;
+    } else if (a.montoTotal == b.montoTotal && a.codigo < b.codigo) {
+        resultado = true;
+    }
+    return resultado;
+}
+
+void reubicarOrdenado(ListaSucursales& lista, Nodo* nodo) {
+    if (lista == NULL || vaAntes(nodo->info, lista->info)) {
+        nodo->sig = lista;
+        lista = nodo;
+    } else {
+        Nodo* actual = lista;
+        while (actual->sig != NULL &&
+               !vaAntes(nodo->info, actual->sig->info)) {
+            actual = actual->sig;
+        }
+        nodo->sig = actual->sig;
+        actual->sig = nodo;
+    }
+}
+
+void ItemB(ListaSucursales& Principio) {
+    Nodo* resto = Principio;
+    Principio = NULL;
+
+    while (resto != NULL) {
+        Nodo* mover = resto;
+        resto = resto->sig;
+        mover->sig = NULL;
+        reubicarOrdenado(Principio, mover);
+    }
+}
+
+void agregarAlFinal(ListaSucursales& lista, const Sucursal& s) {
+    Nodo* nuevo = new Nodo;
+    nuevo->info = s;
+    nuevo->sig = NULL;
+    if (lista == NULL) {
+        lista = nuevo;
+    } else {
+        Nodo* aux = lista;
+        while (aux->sig != NULL) {
+            aux = aux->sig;
+        }
+        aux->sig = nuevo;
+    }
+}
+
+void cargarLista(ListaSucursales& lista, int n) {
+    for (int i = 0; i < n; i++) {
+        Sucursal s;
+        cin >> s.codigo >> s.montoTotal >> s.cantUnidades >> s.ciudad;
+        agregarAlFinal(lista, s);
+    }
+}
+
+void imprimirLista(ListaSucursales lista) {
+    Nodo* aux = lista;
+    while (aux != NULL) {
+        cout << "Suc " << aux->info.codigo
+             << " | $" << aux->info.montoTotal
+             << " | " << aux->info.cantUnidades << " u."
+             << " | " << aux->info.ciudad << "\\n";
+        aux = aux->sig;
+    }
+}
+
+void liberarLista(ListaSucursales& lista) {
+    while (lista != NULL) {
+        Nodo* borrar = lista;
+        lista = lista->sig;
+        delete borrar;
+    }
+}
+
+/* Ejemplo STDIN (ordenada de mayor a menor monto):
+5
+12 950000.5 19 SantaFe
+30 500000.0 10 Rosario
+8 500000.0 11 Rafaela
+45 250000.0 5 Reconquista
+3 120000.0 2 Esperanza
+*/
+int main() {
+    ListaSucursales Principio = NULL;
+    int n;
+    cin >> n;
+    cargarLista(Principio, n);
+
+    ItemB(Principio);
+    cout << "Lista reordenada:\\n";
+    imprimirLista(Principio);
+
+    liberarLista(Principio);
+    return 0;
+}`;
+
+        // =========================================================================
+        // REGLA CRÍTICA DE ORDEN DE EJECUCIÓN (Anti-Blank-Slide en Móviles/Vertical)
+        // =========================================================================
+        const isMobilePortrait = window.innerWidth < 768 || (window.innerHeight > window.innerWidth);
+        if (isMobilePortrait) {
+            document.querySelectorAll('[id^="slide-compiler-"]').forEach(el => el.remove());
+            document.querySelectorAll('section > section').forEach(sec => {
+                const parent = sec.parentNode;
+                if (parent && parent.children.length === 1) {
+                    while (sec.firstChild) {
+                        parent.appendChild(sec.firstChild);
+                    }
+                    sec.remove();
+                }
+            });
+        }
+
+        // =========================================================================
+        // Canvas Adaptativo
+        // =========================================================================
+        function getCanvasSize() {
+            let isPortrait = window.innerHeight > window.innerWidth;
+            return {
+                width: isPortrait ? 720 : 1280,
+                height: isPortrait ? 1280 : 720
+            };
+        }
+
+        let initialSize = getCanvasSize();
+
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            width: initialSize.width,
+            height: initialSize.height,
+            margin: 0.08,
+            minScale: 0.2,
+            maxScale: 2.0,
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            plugins: [ RevealHighlight, RevealNotes ]
+        });
+
+        window.addEventListener('resize', () => {
+            let newSize = getCanvasSize();
+            Reveal.configure({ width: newSize.width, height: newSize.height });
+        });
+
+        // =========================================================================
+        // Protocolo de Inyección OneCompiler C++ con Reintentos
+        // =========================================================================
+        function sendCode(iframeId, code, language = 'cpp', fileName = 'main.cpp') {
+            const iframe = document.getElementById(iframeId);
+            if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage({
+                    eventType: 'populateCode',
+                    language: language,
+                    files: [{ name: fileName, content: code }]
+                }, '*');
+            }
+        }
+
+        function sendCodeWithRetries(iframeId, code, language = 'cpp', fileName = 'main.cpp') {
+            const send = () => sendCode(iframeId, code, language, fileName);
+            send();
+            setTimeout(send, 200);
+            setTimeout(send, 500);
+            setTimeout(send, 1000);
+            setTimeout(send, 2000);
+            setTimeout(send, 3500);
+        }
+
+        function checkCompilerSlides(slide) {
+            if (!slide) return;
+            if (slide.id === 'slide-compiler-1') {
+                sendCodeWithRetries('oc-editor-1', cppCodeSimulacro, 'cpp', 'main.cpp');
+            }
+        }
+
+        Reveal.on('slidechanged', event => {
+            checkCompilerSlides(event.currentSlide);
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                checkCompilerSlides(Reveal.getCurrentSlide());
+            }, 600);
+        });
+    </script>
+</body>
+</html>
