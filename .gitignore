@@ -1,0 +1,4 @@
+# Evitar subir plantillas DOCX con firmas/PII o caché de Python
+.agents/skills/certificados-utn/resources/*.docx
+**/__pycache__/
+*.pyc
