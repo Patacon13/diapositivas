@@ -13,24 +13,30 @@ Flujo automatizado para emitir constancias de asistencia a examen de **UTN FRSF 
 
 ## Recursos y scripts incluidos
 
+- Plantilla base genérica (sin firma ni PII): [template_base.docx](./resources/template_base.docx)
+  - Incluye encabezado/pie institucional UTN FRSF, marcadores `MERGEFIELD Nombre` y `MERGEFIELD DNI`, y placeholders genéricos (`<ASIGNATURA>`, `<DIA>`, `<MES>`, `<Nombre del Docente>`, `<Cargo> - <Cátedra>`).
 - Generador de PDFs: [generar_certificados.py](./scripts/generar_certificados.py)
 - Verificador y envío en lote (reutiliza `outlook-utn`): [certificados_mailer.py](./scripts/certificados_mailer.py)
 
 > [!CAUTION]
-> **No commitear plantillas `.docx` con firmas o datos personales en el repositorio.** Cada docente debe guardar su propia plantilla localmente fuera del repo (por defecto en `%USERPROFILE%\.gemini\antigravity\scratch\certificados_utn\template.docx`, o pasarla con `--template` / `CERTIFICADOS_TEMPLATE`).
+> **NO subir a GitHub ninguna plantilla `.docx` con firma o datos personales (PII).**  
+> La plantilla personalizada de cada docente **siempre** debe generarse y guardarse **fuera del repositorio** (por defecto en `%USERPROFILE%\.gemini\antigravity\scratch\certificados_utn\template.docx`, o en una ruta propia pasada con `--template` / `CERTIFICADOS_TEMPLATE`).
 
 ---
 
-## Requisitos y autenticación
+## Requisitos y configuración inicial (primera vez)
 
 1. **Windows + Microsoft Word** (necesario para convertir `.docx` a PDF vía Word COM preservando márgenes y firma).
 2. **Python 3.9+ y `requests`** (`pip install requests`).
-3. **Plantilla `.docx` local del docente:** debe incluir los marcadores XML `MERGEFIELD Nombre` y `MERGEFIELD DNI` (o el texto plano `<Nombre>` y `<DNI>`), junto con el encabezado, pie, datos de la cátedra y firma personal. Guardarla fuera del repo, por ejemplo en `%USERPROFILE%\.gemini\antigravity\scratch\certificados_utn\template.docx` (o definir `CERTIFICADOS_TEMPLATE`).
-4. **Sesión de Outlook institucional (`outlook-utn`):** si todavía no autenticaste tu cuenta `@frsf.utn.edu.ar` (o expiró el token), seguir la configuración de [outlook-utn](../outlook-utn/SKILL.md):
+3. **Sesión de Outlook institucional (`outlook-utn`):** si todavía no autenticaste tu cuenta `@frsf.utn.edu.ar` (o expiró el token), seguir la configuración de [outlook-utn](../outlook-utn/SKILL.md):
    ```powershell
    python -u "<OUTLOOK_SKILL_DIR>\scripts\outlook_client.py" auth
    ```
    *(Podés verificar la sesión activa en cualquier momento con `outlook_client.py whoami`).*
+4. **Generar tu plantilla personal local (fuera del repo):**
+   Antes de emitir certificados por primera vez, necesitás una plantilla local con tu firma y datos de cátedra en `%USERPROFILE%\.gemini\antigravity\scratch\certificados_utn\template.docx`. Hay dos formas:
+   - **Pedírselo al agente (Antigravity):** pasale tu imagen de firma (idealmente PNG con fondo transparente) junto con tu nombre, cargo, asignatura y fecha. El agente toma [template_base.docx](./resources/template_base.docx), arma una **copia local fuera del repo** reemplazando los placeholders (`<ASIGNATURA>`, `<DIA>`, `<MES>`, `<Nombre del Docente>`, `<Cargo> - <Cátedra>`), inserta la imagen de la firma sobre la línea de firma y verifica visualmente el resultado en PDF.
+   - **Armarla en Word:** copiar `template_base.docx` fuera del repo, completar materia/fecha/docente, insertar la firma y guardar sin tocar los `MERGEFIELD Nombre` y `MERGEFIELD DNI`.
 
 ---
 
